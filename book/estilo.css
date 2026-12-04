@@ -111,7 +111,8 @@ main div.sourceCode, main pre:not(.sourceCode, .mermaid-js) {
   border-radius: 5px;
   background: #f4f4f4;
 }
-main div.sourceCode > pre.code-with-copy { margin-right: 2.5rem; }
+main div.sourceCode > pre.code-with-copy { padding-right: 2.5rem; }
+main pre.code-with-copy > code { overflow-x: auto; }
 main pre:not(.sourceCode, .mermaid-js) { padding: 1em; overflow-x: auto; }
 .cell-output-display {
   --mermaid-node-bg-color: var(--claro);

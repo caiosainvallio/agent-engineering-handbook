@@ -71,6 +71,15 @@ async function main(){
           await page.fill('#k','6')
           assert.match(await page.locator('#result').innerText(),/inteiros/)
         }
+        if(file==='codigo.html'){
+          const block = page.locator('pre.code-with-copy').first()
+          assert.ok(await block.evaluate(pre=>{
+            const code = pre.querySelector('code')
+            const button = pre.querySelector('.code-copy-button')
+            return code.getBoundingClientRect().right <= button.getBoundingClientRect().left &&
+              (code.scrollWidth <= code.clientWidth || getComputedStyle(code).overflowX === 'auto')
+          }), 'O botão de copiar precisa deixar o código legível e acessível')
+        }
         if(file==='rag.html' && width===390){
           const frame = graphs.first()
           const toggle = page.getByRole('button',{name:'Ampliar diagrama'}).first()
