@@ -39,6 +39,12 @@ async function main(){
           await page.screenshot({path:process.env.SHOTS+'/'+width+'-'+file+'.png'})
         }
       }
+      if(width===1280){
+        await page.goto(base)
+        await page.locator('#quarto-search input').fill('learnability')
+        await page.locator('.aa-Item a').first().click()
+        assert.equal(new URL(page.url()).pathname.split('/').pop(),'curadoria.html')
+      }
       assert.equal(diagrams,17)
       assert.deepEqual(errors,[])
       console.log(width,pages.length,'pages',diagrams,'diagrams')

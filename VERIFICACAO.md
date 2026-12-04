@@ -11,6 +11,7 @@ A conversa de trabalho forneceu a síntese inicial. O inventário do NotebookLM 
 - Python 3.14.3 e Quarto 1.6.40. O comando `make build` gerou 23 páginas, índice de busca e 13 pacotes.
 - A verificação percorreu 1.404 referências locais, incluindo links repetidos da navegação, arquivos e âncoras. Os 79 destinos HTTPS distintos citados nas páginas responderam HTTP 200 após redirecionamentos. Isso mede disponibilidade no momento da consulta. Não certifica o conteúdo de cada destino.
 - Chrome em 1280 × 880 e 390 × 880. As 23 páginas abriram sem transbordamento horizontal da página e os 17 diagramas produziram nós SVG nas duas larguras. Houve inspeção visual por amostra, abertura de solução em RAG e teste da calculadora com valores iniciais, k igual a um e entrada inválida.
+- A busca por “learnability” abriu o capítulo de curadoria na visualização de desktop.
 - Quatro testes automatizados cobrem probabilidades por enumeração, entradas inválidas, o verificador de revisões e rejeição de uma skill incompleta. O laboratório aceitou os dois controles válidos e rejeitou os três inválidos.
 
 ## Skills
