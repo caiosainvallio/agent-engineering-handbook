@@ -1,0 +1,56 @@
+# RAG da indexação à resposta
+
+[Lecture 3 · CS329Z]{.kicker}
+
+O texto certo existe no acervo, mas o agente cita uma versão antiga. Para corrigir o erro, descubra em qual etapa a versão vigente desapareceu.
+
+Na ingestão, guarde origem, seção, versão, acesso e vigência. Divida por unidades que mantenham a regra junto das exceções. *Contextual retrieval* acrescenta contexto ao trecho antes de indexar. *Late chunking* calcula representações no contexto longo antes de agregá-las por trecho. RAPTOR cria resumos hierárquicos. Graph RAG ajuda quando a pergunta atravessa relações entre entidades. Ambos exigem manutenção quando uma fonte muda.
+
+BM25 valoriza correspondência lexical, útil para códigos. Um *dual encoder* como DPR aproxima pergunta e trecho em espaço vetorial. Índices aproximados como HNSW trocam parte da recuperação por velocidade. ColBERT preserva interação tardia entre tokens. Um *cross-encoder* lê o par em conjunto e costuma ser reservado para reordenar poucos candidatos.
+
+## Combinar e decidir se basta
+
+Em Reciprocal Rank Fusion, some, para cada lista onde o trecho aparece, 1/(c + posição), com posições a partir de 1. Para c = 60, um trecho em segundo nas duas listas recebe 2/62 e supera outro que só aparece em primeiro, com 1/61. A fusão dispensa escalas de score comparáveis. Ainda é preciso verificar vigência.
+
+```{mermaid}
+flowchart TD
+Consulta --> BM25 --> RRF
+Consulta --> Denso --> RRF
+RRF --> Reranker --> Suporte
+Suporte -->|suficiente| Citar
+Suporte -->|lacuna e saldo| Reformular --> Consulta
+Suporte -->|limite| Abster
+```
+
+|Pergunta|Medida|Interpretação|
+|---|---|---|
+|Há algum acerto?|Hit@k|Fração de consultas com algum relevante|
+|Quanto recuperei?|Recall@k|Fração dos relevantes presentes|
+|Qual a primeira posição útil?|MRR|Média do inverso da posição, zero se ausente|
+|A ordem reflete relevância gradual?|nDCG@k|Ganho descontado normalizado pelo ideal|
+|O texto sustenta a conclusão?|Faithfulness|Apoio por afirmação|
+|A conclusão confere?|Correctness|Comparação com referência independente|
+
+## Diagnóstico por substituição
+
+Uma frase como “o prazo foi estendido até sexta” perde sentido se a divisão separar campus, data da publicação e edição. Indexe o trecho com esse contexto e preserve o original para citação. Para treinar um recuperador denso, um negativo difícil pode ser uma cláusula quase idêntica de outro campus. Revise os rótulos para que uma segunda resposta válida não vire negativo.
+
+Faça três execuções com o mesmo gerador. Use a busca normal, depois os melhores trechos em ordem ideal e por fim apenas a evidência mínima. Se só a última funcionar, investigue distração e conflitos. Se todas falharem, revise a referência e o contrato de geração antes de substituir o índice.
+
+## Aplicação comentada
+
+Separe falhas de cobertura, ranking e geração. Injete o trecho ideal no gerador para estimar quanto melhorar a busca ajudaria. Em *agentic RAG*, Self-RAG aprende decisões de busca e crítica, CRAG avalia a recuperação e aciona correções, e Search-R1 aprende busca iterativa por reforço. Antes de adicionar um loop, experimente uma reformulação limitada. Pare quando não surgirem fontes novas e informe a lacuna.
+
+## Exercício
+
+Há quatro trechos relevantes. Os três primeiros resultados são irrelevante, relevante e relevante. Calcule hit, recall e contribuição ao MRR. Explique como a resposta ainda pode falhar.
+
+::: {.callout-tip collapse="true"}
+## Conferir uma solução
+
+Hit@3 vale 1, recall@3 vale 0,5 e a contribuição ao MRR vale 0,5. Pode faltar justamente a exceção. Amplie a seção ou peça esclarecimento e avalie suporte e correção separadamente.
+:::
+
+## Para aprofundar
+
+[Vídeo](https://youtu.be/psLc-46GqY0) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf) · [Referências da sessão](referencias.qmd#fonte-rag) · [Aplicar a skill `evaluate-agent-retrieval`](pratica.qmd#evaluate-agent-retrieval)

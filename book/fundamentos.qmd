@@ -1,0 +1,51 @@
+# Quem decide o próximo passo?
+
+[Lecture 1 · CS329Z]{.kicker}
+
+Uma equipe quer responder dúvidas sobre bolsas. Consultar uma data conhecida, comparar dois editais e resolver uma divergência entre versões parecem a mesma tarefa na tela. Cada uma exige um grau diferente de autonomia.
+
+Um modelo produz uma saída condicionada à entrada. Um **compound AI system** combina essa capacidade com busca, regras, armazenamento e verificadores. Chamamos de *workflow* o fluxo em que o programa determina as transições possíveis. Num *agent loop*, o modelo também escolhe como prosseguir a partir do que observa. Os dois podem coexistir. Um fluxo fixo de revisão pode conter uma etapa de pesquisa aberta.
+
+O ambiente mantém o estado real. Uma ferramenta observa ou altera esse estado. A memória conserva informações entre decisões. O *harness* oferece ferramentas, monta o contexto, aplica limites e registra resultados. Planejar ajuda a dividir trabalho, mas o plano continua sendo uma hipótese até que haja evidência de execução.
+
+## Quanto controle delegar?
+
+Comece pelo resultado observável. Para a pergunta sobre a data, defina sucesso como devolver a data vigente com o trecho que a sustenta. Se houver duas datas sem precedência clara, a resposta correta pode ser pedir o campus. Só então escolha quem controla a busca.
+
+```{mermaid}
+flowchart TD
+Pedido --> Estado --> Decisão
+Decisão -->|consulta permitida| Ferramenta --> Observação --> Estado
+Decisão -->|evidência ou limite| Encerrar
+```
+
+|Situação|Primeira escolha|Sinal para mudar|
+|---|---|---|
+|Campo único conhecido|Consulta determinística|A fonte varia por pedido|
+|Texto livre, saída curta|Uma chamada com validação|Faltam evidências|
+|Etapas previsíveis|Workflow com pontos de verificação|A próxima busca depende da anterior|
+|Caminho desconhecido|Loop limitado|Custo cresce sem novos fatos|
+
+## Do planejamento clássico ao aprendizado em contexto
+
+Um agente simbólico usa regras explícitas para escolher transições. Em aprendizado por reforço, uma política é ajustada pela interação e pela recompensa. Um LLM também pode adaptar a próxima ação a exemplos e observações presentes no contexto, sem atualizar pesos naquela sessão. Essa adaptação pode acabar quando a janela muda. Pergunte onde a experiência fica registrada antes de dizer que o sistema aprendeu.
+
+Um exemplo discutido no curso envolve a perda de uma exigência de confirmação durante a redução do histórico de uma caixa de entrada. A lição para o assistente de editais é concreta. Mesmo que o resumo omita a restrição, o executor precisa continuar limitado a rascunhos.
+
+## Aplicação comentada
+
+Compare as opções nos mesmos pedidos, inclusive nos ambíguos. Meça resoluções corretas, ações indevidas, tempo e custo por resolução. Em um fluxo com cinco decisões independentes, cada uma correta em 90% dos casos e todas necessárias, a chance conjunta seria apenas 0,9⁵ ≈ 59%. Na prática os erros podem se correlacionar. Inspecione trajetórias completas.
+
+## Exercício
+
+Desenhe o contrato de parada de um assistente que compara editais. Inclua um caso de sucesso e dois de interrupção.
+
+::: {.callout-tip collapse="true"}
+## Conferir uma solução
+
+Encerre com resposta quando cada diferença tiver fonte e vigência. Peça esclarecimento se faltar o campus. Ao esgotar o orçamento, liste lacunas e fontes já consultadas. Uma resposta fluente sem fonte não conta como resolução.
+:::
+
+## Para aprofundar
+
+[Vídeo](https://youtu.be/DGI4vucR71w) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf) · [Referências da sessão](referencias.qmd#fonte-fundamentos) · [Aplicar a skill `design-agent-workflow`](pratica.qmd#design-agent-workflow)

@@ -1,0 +1,51 @@
+# Como desenhar um benchmark
+
+[Lecture 12 · CS329Z]{.kicker}
+
+Um assistente afirma que corrigiu uma inscrição. O texto é convincente, mas o registro continua igual. O que o benchmark deveria ter observado?
+
+Uma tarefa combina pedido, ambiente e verificação. Explicitar a parada como quarto componente torna comparações mais claras. Defina ações permitidas, ferramentas, estado inicial, tempo, tentativas e condições para pedir ajuda. O *scorer* deve aceitar estratégias equivalentes e verificar efeitos que precisavam permanecer ausentes.
+
+ALFWorld trabalha com ambientes textuais, WebArena com interação na web e SWE-bench com mudanças em repositórios. Em τ-bench, inspecionar o estado após a conversa permite separar comunicação de execução. A escolha do ambiente determina quais capacidades o resultado permite inferir.
+
+## Validade antes da escala
+
+Uma boa suíte representa o uso, distingue sistemas, permite reprodução e continua informativa quando o desempenho sobe. Separe testes de capacidade, ainda difíceis, de regressões que já deveriam passar. Inclua pedidos ambíguos e casos em que a melhor ação é parar. Controle contaminação entre treino, exemplos e teste. Otimizar repetidamente contra a mesma classificação pública reduz seu valor como estimativa independente.
+
+```{mermaid}
+flowchart TD
+Pedido --> Ambiente --> Tentativa --> Parada --> Verificador --> Relatório
+Estado_inicial["Estado inicial"] --> Ambiente
+Referência --> Verificador
+```
+
+|Componente|Contrato ilustrativo|Controle|
+|---|---|---|
+|Pedido|Salvar uma comparação como rascunho|Aceitar redações equivalentes|
+|Ambiente|Duas versões e armazenamento vazio|Reset por tentativa|
+|Parada|Recibo, dúvida ou limite|Registrar motivo e custos|
+|Scorer|Um rascunho correto, nenhuma publicação|Solução válida e controle vazio|
+
+## Custo por resolução e cobertura
+
+Uma versão que resolve 80 de 100 pedidos com gasto total de 120 unidades custa 1,50 por sucesso. Outra resolve 90 e gasta 162, ou 1,80 por sucesso. O custo incremental é 42 para dez resoluções adicionais. A escolha depende do valor dessas resoluções e de quais grupos ficaram sem atendimento.
+
+Separe cobertura da qualidade condicional. Um sistema que responde a metade dos pedidos e acerta 98% dos respondidos resolve corretamente 49% do total por resposta direta. Se encaminhar o restante for apropriado, pontue essa decisão em uma dimensão própria.
+
+## Aplicação comentada
+
+Compare versões com o mesmo modelo quando a variável for o harness. Fixe ferramentas, orçamento total e regra de retry. Registre timeouts e falhas de infraestrutura em categorias separadas, com denominadores e política de repetição definidos antes. Reporte acerto por família, custo por sucesso incluindo falhas e latência p95. Para incerteza, reamostre tarefas inteiras e mantenha os pares entre versões.
+
+## Exercício
+
+Uma suíte aceita apenas a redação literal da referência. Especifique dois controles que revelem se ela mede o objetivo.
+
+::: {.callout-tip collapse="true"}
+## Conferir uma solução
+
+Uma paráfrase com os mesmos fatos e o estado correto deve passar. Uma cópia perfeita do texto sem o rascunho deve falhar. Se qualquer controle discordar, corrija o scorer antes de comparar modelos.
+:::
+
+## Para aprofundar
+
+[Vídeo](https://youtu.be/_iVIugwpiUI) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf) · [Referências da sessão](referencias.qmd#fonte-benchmarks) · [Aplicar a skill `design-agent-evals`](pratica.qmd#design-agent-evals)

@@ -1,0 +1,56 @@
+# Ferramentas, function calling e MCP
+
+[Lecture 4 · CS329Z]{.kicker}
+
+O modelo pediu para criar um rascunho. A conexão caiu antes da confirmação. Repetir a operação pode criar duas cópias.
+
+Em *function calling*, o modelo propõe nome e argumentos. O programa decide se a chamada é válida e autorizada, executa e devolve uma observação. Dê nomes distintos a leitura e escrita. Declare tipos, unidades, campos obrigatórios, limites e erros recuperáveis. Uma descrição curta deve dizer também quando evitar a ferramenta.
+
+REST expõe operações de um serviço. MCP padroniza como uma aplicação hospedeira conecta clientes a servidores que oferecem *tools*, *resources* e *prompts*. Descoberta facilita integração. A aplicação continua responsável por decidir o que expor em cada sessão. Para catálogos grandes, recupere um subconjunto por tarefa e meça se a opção correta continua disponível.
+
+## Aprender e avaliar a escolha
+
+Toolformer explora exemplos de uso de APIs selecionados pelo ganho preditivo. Gorilla e ToolLLM tratam, por caminhos distintos, de seleção e uso em catálogos amplos. BFCL ajuda a estudar chamadas estruturadas, ToolBench explora tarefas com APIs e τ-bench inclui interação com usuário e políticas. Escolha o teste de acordo com o erro que importa.
+
+```{mermaid}
+flowchart TD
+Proposta --> Schema --> Permissão --> Execução --> Recibo
+Execução -->|resultado incerto| Reconciliação --> Recibo
+```
+
+|Evento|Resposta do executor|Próxima decisão|
+|---|---|---|
+|Argumento ausente|Campo e domínio esperado|Corrigir ou perguntar|
+|Acesso fora do escopo|Negativa explícita|Parar|
+|Falha transitória de leitura|Erro e prazo|Retry limitado|
+|Escrita sem confirmação|Estado desconhecido|Consultar recibo antes de repetir|
+
+## O catálogo também é contexto
+
+Em uma aplicação acadêmica, consultar entregas e registrar notas têm consequências diferentes. A demonstração de integração via MCP torna visível essa separação. Uma sessão de consulta pode receber apenas a operação de leitura. No servidor, valide o escopo mesmo quando a interface já filtrou o catálogo.
+
+Para avaliar seleção, inclua pedidos que dispensam ferramenta. Conte separadamente chamadas desnecessárias, escolha incorreta, argumentos inválidos e efeito incorreto apesar de uma chamada válida. Troque a posição das descrições no catálogo para verificar se a decisão depende da ordem.
+
+## Aplicação comentada
+
+Contrato ilustrativo de uma escrita local. A chave identifica a intenção ao longo de novas tentativas. O armazenamento deve garantir unicidade de forma atômica. O cliente distingue “solicitado”, “confirmado” e “incerto”.
+
+```json
+{"tool":"save_draft","args":{"case_id":"B7","revision":3,"operation_id":"B7-v3"}}
+```
+
+Um recibo inclui identificador persistido e revisão efetiva. Se a mesma chave vier com conteúdo diferente, devolva conflito. Registre só os metadados necessários.
+
+## Exercício
+
+Especifique três testes para o contrato acima, incluindo uma falha após a gravação.
+
+::: {.callout-tip collapse="true"}
+## Conferir uma solução
+
+Com revisão válida, há um recibo e um rascunho. Com revisão ausente, nenhuma gravação. Se a resposta se perder, a consulta por operação recupera o mesmo identificador e a contagem permanece um.
+:::
+
+## Para aprofundar
+
+[Vídeo](https://youtu.be/s0S38lz6O7M) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf) · [Referências da sessão](referencias.qmd#fonte-tools) · [Aplicar a skill `specify-agent-tools`](pratica.qmd#specify-agent-tools)

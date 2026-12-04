@@ -1,0 +1,51 @@
+# Otimizar contexto ou pesos
+
+[Lecture 9 · CS329Z]{.kicker}
+
+O classificador erra pedidos com exceção. Antes de treinar, verifique se a exceção chega à janela e se a referência está correta.
+
+Congele uma baseline, separe famílias de treino, desenvolvimento e teste e fixe orçamento de busca. *Bootstrapped few-shot* seleciona demonstrações de execuções bem avaliadas. OPRO usa candidatos e pontuações anteriores para propor instruções. TextGrad propaga críticas textuais por componentes. MIPROv2 propõe instruções e combina demonstrações por busca bayesiana. GEPA usa feedback de trajetórias para propor alterações e preservar candidatos fortes em subconjuntos distintos.
+
+A busca também pode ajustar código e estratégias experimentais, como em sistemas de pesquisa automatizada. Quanto mais variantes se testa, maior o risco de selecionar ruído. Registre candidatos rejeitados, orçamento gasto e uma avaliação final reservada.
+
+## Quando mudar pesos
+
+SFT imita demonstrações, inclusive seus defeitos. Na destilação, um professor fornece alvos. Em variantes *on-policy*, o aluno visita estados e recebe orientação nesses estados. RL precisa de ambiente, recompensa e novas execuções. PPO limita a mudança de política e costuma usar um crítico. GRPO estima vantagem relativa dentro de um grupo de respostas ao mesmo pedido. Se todas recebem a mesma recompensa, falta contraste nesse grupo.
+
+```{mermaid}
+flowchart TD
+Erro --> Diagnóstico --> Contexto --> Validação
+Diagnóstico --> Dados --> Treino --> Validação
+Validação -->|candidato congelado| Teste --> Decisão
+```
+
+|Sinal|Intervenção inicial|Controle|
+|---|---|---|
+|Evidência ausente|Corrigir retrieval|Teste com evidência ideal|
+|Regra obscura|Instrução e exemplos|Ablação sem exemplos|
+|Padrão estável em escala|Avaliar SFT|Custo de manutenção|
+|Feedback executável|Considerar RL|Validade da recompensa|
+
+## Ler uma fronteira de Pareto
+
+Uma candidata pode dominar em pedidos comuns e outra em exceções. GEPA aproveita feedback textual e mantém alternativas competitivas para diferentes exemplos. Uma fronteira de Pareto exclui soluções dominadas nos critérios considerados. Ela não escolhe sozinha o compromisso de produto.
+
+A demonstração de MIPROv2 com Iris ilustra a escolha conjunta de instruções e exemplos. Para reproduzir o raciocínio em outra classificação, registre o conjunto usado para propor candidatos, o usado para escolhê-los e o que permaneceu fechado. Se alternar prompts e pesos, como em BetterTogether, reavalie a contribuição de cada fase.
+
+## Aplicação comentada
+
+Se uma variante economiza 0,002 unidade monetária por pedido e custa 200 para treinar, o equilíbrio simplificado ocorre em 100 mil pedidos. Inclua manutenção, inferência, regressões e vida útil. Para o classificador, compare primeiro instrução, exemplos e ambos, no mesmo conjunto de desenvolvimento. Preserve casos raros ao escolher entre custo e acerto.
+
+## Exercício
+
+Uma nova política ganha três pontos no desenvolvimento após 80 tentativas. Qual evidência falta para promovê-la?
+
+::: {.callout-tip collapse="true"}
+## Conferir uma solução
+
+Congele a candidata, avalie de forma pareada no teste intacto e apresente variação por família, incerteza, custo e falhas críticas. Se o teste orientar nova mudança, reserve outra amostra para a decisão final.
+:::
+
+## Para aprofundar
+
+[Vídeo](https://youtu.be/e_m99aR7_3Q) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf) · [Referências da sessão](referencias.qmd#fonte-otimizacao) · [Aplicar a skill `optimize-agent-policy`](pratica.qmd#optimize-agent-policy)

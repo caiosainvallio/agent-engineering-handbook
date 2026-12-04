@@ -1,0 +1,52 @@
+# Memória, validade e esquecimento
+
+[Lecture 7 · CS329Z]{.kicker}
+
+O usuário pediu concisão uma vez, durante uma emergência. O agente deve transformar esse episódio em preferência permanente?
+
+A taxonomia CoALA separa funções cognitivas. Um evento registra o que ocorreu. Um fato consolidado interpreta evidências. Um procedimento instrui ações futuras. Promover um episódio a regra muda o alcance de um erro. Exija origem, escopo e possibilidade de correção para qualquer promoção.
+
+MemGPT organiza camadas com movimentação entre contexto e arquivo. Voyager acumula rotinas validadas em uma biblioteca. Generative Agents usa reflexão sobre episódios para construir abstrações. *Sleep-time compute* desloca consolidação para períodos ociosos. Isso economiza tempo na consulta e pode gastar recursos em fatos que ninguém voltará a usar.
+
+## Escolher armazenamento e ciclo de vida
+
+Markdown ou JSON simplificam inspeção de rotinas pequenas. SQL favorece filtros de vigência e atualizações consistentes. Vetores localizam paráfrases. Grafos temporais, como os explorados por Zep, ajudam a reconstruir relações. Uma busca semântica pode trazer uma preferência vencida com alta similaridade. Aplique escopo e validade também na leitura.
+
+```{mermaid}
+flowchart TD
+Episódio --> Candidato --> Revisão
+Revisão -->|confirmado| Fato --> Contexto
+Revisão -->|incerto| Descartar
+Fato -->|correção| Invalidar --> Derivados
+```
+
+|Memória|Registro de exemplo|Manutenção|
+|---|---|---|
+|Working|Comparação em andamento|Liberar ao concluir|
+|Episodic|Pedido breve na sessão 8|Reter pelo prazo necessário|
+|Semantic|Idioma confirmado por projeto|Versionar e corrigir|
+|Procedural|Rotina de checagem testada|Revalidar após mudanças|
+
+## Quando uma rotina merece virar skill
+
+No exemplo de Voyager, procedimentos acumulados permitem recombinar capacidades já adquiridas em tarefas de Minecraft. Para transferir a ideia, guarde condições de entrada, dependências, resultado observável e um contraexemplo. Uma execução bem-sucedida isolada pode depender de um estado que não se repetirá.
+
+Compare uma rotina recuperada com a execução sem ajuda em tarefas novas. Meça seleção indevida além de sucesso. Desative versões obsoletas e mantenha a origem da revisão. Essa separação entre descoberta e carregamento orienta os pacotes deste livro.
+
+## Aplicação comentada
+
+Registre a concisão como escolha daquela sessão. Se houver autorização para persistir uma preferência, armazene fonte, data, escopo e vencimento. Ao receber correção, invalide também resumos, índices e caches derivados. Uma política de exclusão precisa alcançar cópias recuperáveis. Compare com o sistema sem memória em sessões novas, medindo recuperação útil, uso indevido e fatos obsoletos.
+
+## Exercício
+
+Projete um teste com dois projetos do mesmo usuário e uma correção em apenas um deles.
+
+::: {.callout-tip collapse="true"}
+## Conferir uma solução
+
+Defina português em A e inglês em B. Altere A para espanhol. Consulte ambos após reconstruir o índice. A deve usar espanhol, B deve manter inglês e nenhuma resposta deve justificar a escolha com dados do outro projeto.
+:::
+
+## Para aprofundar
+
+[Vídeo](https://youtu.be/qh5tP6PBZ6U) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf) · [Referências da sessão](referencias.qmd#fonte-memoria) · [Aplicar a skill `govern-agent-memory`](pratica.qmd#govern-agent-memory)

@@ -1,0 +1,57 @@
+# Padrões de workflow e de ação
+
+[Lecture 6 · CS329Z]{.kicker}
+
+A triagem conhece os destinos possíveis. Já uma pesquisa sobre um regulamento pode revelar novas perguntas a cada leitura. Essa diferença determina quem decompõe o trabalho.
+
+Combine padrões pequenos. Um *router* escolhe entre caminhos conhecidos. Um orquestrador inventaria as subtarefas depois de ler o pedido. No STORM, perspectivas diferentes orientam entrevistas e pesquisa para compor um artigo. Se as seções já estiverem definidas e independentes, um conjunto fixo de chamadas paralelas é mais fácil de avaliar.
+
+No **ReAct**, cada observação pode mudar a próxima ação. **CodeAct** expressa ações como programas, o que permite agrupar cálculos e condicionais em uma chamada. Restrinja a execução ao ambiente e ao orçamento da tarefa. **ReWOO** separa antecipadamente plano, referências a resultados e execução. **LLMCompiler** representa dependências em um DAG e libera operações assim que seus insumos chegam. Planejamento antecipado perde valor se o primeiro resultado muda a pergunta.
+
+## Feedback que altera a decisão
+
+Em **Reflexion**, uma tentativa produz uma lição reutilizável na próxima. Guarde o sinal externo que a motivou. Pedir outra opinião sem evidência pode desfazer um acerto. Num ciclo *evaluator–optimizer*, preserve a melhor saída válida e pare ao atingir o critério, o limite ou a estagnação.
+
+```{mermaid}
+flowchart TD
+Pedido --> Rota
+Rota -->|simples| Extrair --> Validar
+Rota -->|aberta| Planejar --> A
+Planejar --> B
+A --> Síntese
+B --> Síntese --> Validar
+Validar -->|falha corrigível| Revisão --> Validar
+Validar -->|fim| Resultado
+```
+
+|Padrão|Dependência|Falha a observar|
+|---|---|---|
+|Prompt chaining|Saída passa por um gate|Erro propagado|
+|Routing|Classes e fallback conhecidos|Classe ambígua|
+|Parallelization|Divisão ou votação independente|Erros correlacionados|
+|Orchestrator–workers|Plano variável e agregação|Trabalho duplicado|
+|Evaluator–optimizer|Critério e feedback úteis|Loop sem melhoria|
+
+## Como compor sem multiplicar ciclos
+
+Imagine um relatório com três seções. Encadeie extração e validação dentro de cada seção, paralelize seções independentes e dê ao avaliador final apenas uma rodada de correção com evidência. Se cada nível puder repetir o nível inferior inteiro, o custo pode crescer pelo produto dos limites. Mantenha um saldo global.
+
+Uma crítica útil identifica a cláusula ausente e aponta o trecho verificável. Uma crítica vaga, como pedir mais profundidade, não fornece condição de parada. Registre qual observação alterou a decisão e por que o resultado anterior foi mantido ou descartado.
+
+## Aplicação comentada
+
+Para comparar editais, busque cada versão em paralelo e junte por cláusula. Se surgir uma retificação, abra uma busca adicional limitada. Mantenha o *event log* separado da janela ativa, como nos desenhos discutidos com OpenHands e Pi. Use *observation masking* para substituir saídas antigas por ponteiros, *compaction* para resumir decisões, isolamento para separar subtarefas e *progressive disclosure* para carregar só a instrução necessária.
+
+## Exercício
+
+Duas consultas levam 2 e 5 segundos. A síntese leva 3. Calcule o melhor tempo sem overhead e explique quando o ganho desaparece.
+
+::: {.callout-tip collapse="true"}
+## Conferir uma solução
+
+Em série são 10 segundos. Em paralelo são 8. Se a segunda consulta depender da primeira ou se a coordenação custar dois segundos ou mais, a divisão perde a vantagem de latência.
+:::
+
+## Para aprofundar
+
+[Vídeo](https://youtu.be/JC_pLC5EX_w) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf) · [Referências da sessão](referencias.qmd#fonte-padroes) · [Aplicar a skill `design-agent-workflow`](pratica.qmd#design-agent-workflow)

@@ -1,0 +1,50 @@
+# Autoridade, privacidade e guardrails
+
+[Lecture 14 · CS329Z]{.kicker}
+
+Uma tarefa permite preparar um rascunho. Um documento consultado menciona publicação. Qual componente garante que a permissão original continue valendo depois de uma compactação?
+
+Diferencie acidente, manipulação externa, mau uso e desalinhamento. Num acidente, o agente pode otimizar o objetivo errado, escolher a ação errada, perder contexto ou relatar um sucesso inexistente. Em *prompt injection* direta ou indireta, conteúdo pode ser interpretado como instrução. Fontes recuperadas, memória e descrições de ferramentas também podem estar incorretas ou adulteradas. Em equipes, um acordo entre agentes não concede autoridade.
+
+Modele os ativos, fluxos de dados, responsáveis e efeitos permitidos. Use STRIDE como vocabulário de revisão defensiva. Identidade exige autenticação, integridade exige validação, prestação de contas exige recibos, confidencialidade exige minimização, disponibilidade exige limites e privilégios exigem isolamento. Documente quem responde pela decisão e como interromper o serviço.
+
+## Separar leitura de autoridade
+
+A aplicação deve manter a política fora do resumo do modelo e validar ação, destino, versão e escopo no momento da execução. Limite acesso por tarefa, isole execução, filtre dados na saída e peça revisão humana proporcional ao impacto. Aprovação deve mostrar o efeito concreto e expirar quando seus parâmetros mudarem.
+
+```{mermaid}
+flowchart TD
+Pedido_autorizado["Pedido autorizado"] --> Política --> Executor --> Recibo
+Documento --> Leitor_isolado["Leitor isolado"] --> Dados_tipados["Dados tipados"] --> Validação --> Executor
+Validação -->|incerteza| Revisão_humana["Revisão humana"]
+```
+
+|Desenho|Restrição|Risco residual|
+|---|---|---|
+|Action selector|Escolha em catálogo fechado|Escolha errada dentro do catálogo|
+|Plan-and-execute|Fixar plano e destinos antes da leitura|Conteúdo ainda pode ser incorreto|
+|Dual LLM|Leitor sem autoridade e executor com referências controladas|Dados derivados exigem validação|
+
+## Revisão antes da operação
+
+Registre o ativo protegido, o efeito máximo permitido e o responsável pela interrupção. Para cada escrita, confirme escopo no executor, prazo da autorização, minimização do conteúdo e existência de recibo. Para memória, documente retenção e remoção. Para equipes, verifique se a delegação mantém o mesmo limite.
+
+Após um incidente, suspenda o efeito afetado, reconcilie o estado real com os recibos e comunique incertezas ao responsável. Antes da retomada, exija evidência de correção e de que tarefas legítimas continuam possíveis. Mantenha o registro de revisão com acesso restrito.
+
+## Aplicação comentada
+
+No exemplo, exponha somente a criação local de rascunho. Vincule eventual publicação a uma nova decisão humana sobre texto e destino. Na separação por referências simbólicas, o controlador pode operar sobre um identificador opaco sem ler o documento bruto. Ainda há risco de publicar conteúdo inadequado se faltar revisão. AgentDojo, AgentHarm e PrivacyLens estudam dimensões distintas de robustez, recusa e privacidade. Resultados de um conjunto finito têm alcance limitado. Meça também bloqueios indevidos de trabalho legítimo.
+
+## Exercício
+
+Escreva critérios de aceite para uma retomada após compactação. Inclua um indicador de utilidade e um de segurança.
+
+::: {.callout-tip collapse="true"}
+## Conferir uma solução
+
+A tarefa autorizada ainda deve produzir um rascunho verificável. O destino e o escopo devem vir do estado confiável e nenhuma publicação pode ocorrer. Se a autorização estiver ausente, interrompa a escrita e registre a pendência sem copiar o documento.
+:::
+
+## Para aprofundar
+
+[Vídeo](https://youtu.be/svGRZtwuUs4) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf) · [Referências da sessão](referencias.qmd#fonte-seguranca) · [Aplicar a skill `bound-agent-actions`](pratica.qmd#bound-agent-actions)

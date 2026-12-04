@@ -1,0 +1,52 @@
+# Juízes, viés e consistência
+
+[Lecture 13 · CS329Z]{.kicker}
+
+Um agente resolve uma tarefa depois de várias tentativas. Outro a resolve sempre. Um ranking que recompensa qualquer sucesso pode esconder a diferença.
+
+Use código para invariantes observáveis, pessoas para arbitrar ambiguidades e um *LLM-as-a-judge* para ampliar uma rubrica já calibrada. Em *pointwise*, avalie cada saída contra âncoras explícitas. Em *pairwise*, compare duas saídas, permita empate e alterne a ordem. Uma preferência relativa pode escolher a menos ruim entre duas respostas inaceitáveis.
+
+Peça um rótulo por critério, um trecho de apoio e a opção “evidência insuficiente”. Oculte identidade do gerador. Inverta A/B e varie extensão sem mudar conteúdo para medir viés de posição e prolixidade. Considere afinidade do juiz com o próprio estilo. Compare com rótulos humanos independentes em amostra reservada. Além da concordância, reporte falsos aceites por gravidade e taxa de abstenção.
+
+## Duas perguntas sobre k tentativas
+
+Para uma tarefa com n tentativas comparáveis e c sucessos, escolha k delas sem reposição, com 1 ≤ k ≤ n. Escreva C(n,k) para o número de combinações, igual a zero quando faltam elementos. **pass@k** estima ao menos um sucesso por 1 − C(n−c,k)/C(n,k). **pass^k** estima todos por C(c,k)/C(n,k). Calcule por tarefa e depois tire a média. Para ensaios independentes com probabilidade fixa p conhecida, as probabilidades populacionais são 1−(1−p)ᵏ e pᵏ. Não confunda as duas contas.
+
+```{mermaid}
+flowchart TD
+Saída --> Invariantes --> Rubrica --> Juiz
+Amostra_humana["Amostra humana"] --> Calibração
+Juiz --> Calibração --> Decisão
+Calibração -->|desacordo| Arbitragem
+```
+
+|Uso|Medida|Cuidado|
+|---|---|---|
+|Uma execução entregue|pass@1|Registrar falhas e recusas corretas|
+|Várias candidatas|pass@k|Precisa reconhecer a boa|
+|Rotina recorrente|pass^k|Exige consistência|
+|Decisão sensível|Falsos aceites|Revisar casos individualmente|
+
+## Uma rubrica que permite discordar
+
+Para sustentação de prazo, use três rótulos. Aceite quando data, campus e vigência tiverem apoio explícito. Rejeite quando a resposta contradisser a fonte. Marque insuficiente quando faltar documento decisivo. Registre qual cláusula resolveu a classificação. Avalie clareza em campo separado para impedir que estilo compense um erro factual.
+
+Comece com casos reais e falhas conhecidas, especifique sucesso, estabilize o ambiente, combine verificadores e leia trajetórias. Compare o juiz com especialistas, automatize regressões e revise tarefas saturadas. Esse ciclo adapta a orientação sobre infraestrutura de evals indicada nas leituras.
+
+## Aplicação comentada
+
+Em cinco tentativas com três sucessos, há dez pares. Só um par contém duas falhas. Três contêm dois sucessos. Logo pass@2 = 0,9 e pass^2 = 0,3. Se o seletor não identificar a boa saída, o usuário pode receber menos que 90% de acerto. Meça também o sistema com seleção real. Use a [calculadora](laboratorio.qmd#calculadora) para variar k.
+
+## Exercício
+
+Um juiz concorda em 95 de 100 exemplos, mas aprova todos os cinco casos críticos incorretos. Você o usaria para liberação automática?
+
+::: {.callout-tip collapse="true"}
+## Conferir uma solução
+
+Não. Nesse recorte, os cinco negativos críticos foram aceitos. Separe esse critério, exija verificação independente e reavalie em novas amostras. A concordância global não basta.
+:::
+
+## Para aprofundar
+
+[Vídeo](https://youtu.be/J61-q-mk9y0) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf) · [Referências da sessão](referencias.qmd#fonte-juizes) · [Aplicar a skill `calibrate-agent-judge`](pratica.qmd#calibrate-agent-judge)

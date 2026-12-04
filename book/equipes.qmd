@@ -1,0 +1,52 @@
+# Coordenação entre agentes
+
+[Lecture 8 · CS329Z]{.kicker}
+
+Dois agentes conseguem ler editais em paralelo. Se ambos puderem alterar a mesma comparação, quem resolve uma divergência e quem responde pela versão final?
+
+Desenhe as dependências antes da equipe. Tarefas separáveis permitem contextos menores e investigação concorrente. Em cadeias sequenciais, cada passagem perde nuances e acrescenta espera. Estudos de escala e ambientes colaborativos como CooperBench discutem falhas de compromisso, duplicação e conflitos. Compare com um único agente sob o mesmo orçamento total.
+
+Em *agent-as-tool*, o chamador retém controle e recebe um resultado. No *handoff*, outro agente assume a interação e precisa conhecer objetivo, limites e pendências. Um *message board* permite publicação assíncrona por tópico. Um *task ledger* registra dono, estado, dependências e evidência de conclusão. Comunicação direta ajuda em esclarecimentos, mas cresce rapidamente com a equipe.
+
+## Interoperabilidade e isolamento
+
+MCP conecta a ferramentas e recursos. A2A descreve interação entre agentes, incluindo descoberta de capacidades por *agent cards* e acompanhamento de tarefas. Nenhum protocolo decide sozinho quem pode alterar o resultado. Em código, worktrees separam arquivos em edição. Ainda é preciso integrar e testar as mudanças em conjunto.
+
+```{mermaid}
+flowchart TD
+Coordenador --> Leitor_A["Leitor A"] --> Evidências
+Coordenador --> Leitor_B["Leitor B"] --> Evidências
+Evidências --> Integrador --> Conferência
+Conferência -->|conflito| Coordenador
+```
+
+|Topologia|Coordenação|Custo típico|
+|---|---|---|
+|Independente|Agregação no fim|Redundância|
+|Centralizada|Um responsável distribui|Fila no coordenador|
+|Descentralizada|Pares negociam|Mensagens e divergência|
+|Híbrida|Plano central e diálogo local|Regras de precedência|
+
+## Qual informação precisa circular?
+
+AutoGen ilustra diálogo direto, MetaGPT ajuda a pensar em publicação por papéis e DyLAN explora seleção dinâmica de participantes. Uma memória compartilhada também pode separar pedidos, interações e conclusões reutilizáveis, como na organização em grafos de G-Memory. Cada escolha altera o volume de mensagens e a facilidade de atribuir uma decisão.
+
+Com cinco participantes há dez pares possíveis de comunicação direta. Uma estrela com um coordenador e quatro leitores tem quatro ligações. Essa conta descreve canais possíveis. Meça tráfego e tempo de espera reais antes de atribuir vantagem à topologia.
+
+## Aplicação comentada
+
+Atribua cada edital a um leitor com acesso somente ao seu material. A entrega contém cláusula, versão, evidência e lacuna. Só o integrador escreve a comparação. Se versões divergirem, ele consulta a regra de vigência ou marca conflito. Limite rodadas. Meça tempo de parede, tokens de todos os participantes, retrabalho e conflitos sem resolução.
+
+## Exercício
+
+Uma equipe cai de 12 para 8 minutos, dobra o custo e mantém o acerto. Defina quando adotá-la.
+
+::: {.callout-tip collapse="true"}
+## Conferir uma solução
+
+Se o prazo obrigatório for dez minutos e o custo couber no orçamento, valide a cauda da distribuição antes de adotar. Sem exigência de prazo ou ganho de qualidade, mantenha o agente único.
+:::
+
+## Para aprofundar
+
+[Vídeo](https://youtu.be/TlX_ft_PQIM) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf) · [Referências da sessão](referencias.qmd#fonte-equipes) · [Aplicar a skill `coordinate-agent-team`](pratica.qmd#coordinate-agent-team)

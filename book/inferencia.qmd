@@ -1,0 +1,50 @@
+# Inferência e Context Engineering
+
+[Lecture 2 · CS329Z]{.kicker}
+
+O agente leva oito segundos para começar a responder e mais dois para terminar. Cortar a resposta pela metade resolveria o atraso inicial?
+
+A tokenização divide texto em unidades cujo custo varia com idioma, código e modelo. No Transformer, a atenção relaciona posições. A atenção plena tem custo quadrático em comprimento para a matriz de pares no prefill. Variantes lineares ou híbridas mudam esse compromisso. Uma janela anunciada como longa ainda pode perder evidência no meio (*lost in the middle*).
+
+O pré-treino aprende regularidades. O pós-treino ajusta comportamento por demonstração e feedback. Em inferência, *temperature* redistribui probabilidades e *top-p* restringe a massa amostrada. Reduzir variação ajuda na extração, sem assegurar repetibilidade. *Constrained decoding* pode impor JSON válido. O domínio ainda precisa validar se a data existe e pertence ao edital.
+
+## Onde se gasta tempo
+
+No **prefill**, processa-se a entrada. No **decode**, tokens saem em sequência. O KV cache reutiliza representações de posições anteriores. Quando o serviço permite reuso entre pedidos, um prefixo estável pode reduzir trabalho. Meça cache frio e quente separadamente. Fila, rede e ferramentas também entram no tempo até o primeiro token.
+
+```{mermaid}
+flowchart TD
+Entrada --> Prefill --> Primeiro_token["Primeiro token"] --> Decode --> Resposta
+Prefixo_estável["Prefixo estável"] --> Cache --> Prefill
+```
+
+|Sintoma|Experimento|Métrica|
+|---|---|---|
+|Início lento|Reduzir anexos e estabilizar prefixo|Tempo até primeiro token|
+|Final lento|Limitar saída e repetições|Tokens por segundo e tempo total|
+|Restrição esquecida|Fixar invariantes e variar posição da evidência|Acerto por posição|
+|Problema ambíguo|Amostras adicionais com verificador|Ganho por unidade de custo|
+
+## Separar custo computacional de custo de memória
+
+Em cargas comuns, o prefill explora paralelismo e pode ser limitado pelo processamento. No decode com lotes pequenos, mover pesos e estados pela memória pode dominar. O perfil depende de hardware, lote e comprimento. Em *speculative decoding*, um modelo ou mecanismo mais barato propõe uma sequência que o modelo alvo verifica em bloco. O ganho cai quando poucas propostas são aceitas.
+
+Para investigar *context rot*, prepare versões do mesmo pedido com anexos irrelevantes em quantidade crescente. Mantenha a resposta e a evidência constantes. Registre o ponto em que o acerto cai, mesmo quando tudo cabe na janela. A capacidade útil para essa tarefa pode ser menor que o limite nominal.
+
+## Aplicação comentada
+
+Para uma janela hipotética de 8 mil tokens, reserve 1.500 para saída, 1.000 para regras e objetivo, 2.000 para evidência e 500 para a próxima observação. Sobram 3.000 para histórico. Preserve decisões pendentes, máscaras com ponteiros e o escopo autorizado. Refaça o teste depois de compactar. Mais *test-time compute* só compensa se houver como reconhecer uma solução melhor.
+
+## Exercício
+
+Estime o efeito de reduzir dois segundos de decode pela metade no caso de abertura. Proponha uma segunda medição.
+
+::: {.callout-tip collapse="true"}
+## Conferir uma solução
+
+O total cai de dez para nove segundos se a taxa permanecer igual. O início continua em oito. Compare o mesmo pedido com anexos curtos e longos, mantendo modelo, saída e estado de cache sob controle.
+:::
+
+## Para aprofundar
+
+[Vídeo](https://youtu.be/Vr1NzH8bT44) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf) · [Referências da sessão](referencias.qmd#fonte-inferencia) · [Aplicar a skill `budget-agent-context`](pratica.qmd#budget-agent-context)

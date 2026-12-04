@@ -1,0 +1,51 @@
+# Andrew Ng e a passagem do protótipo à operação
+
+[Andrew Ng · CS329Z]{.kicker}
+
+Quando vale investir em uma suíte formal? Quando a equipe começa a corrigir uma falha e a reintroduzir outra sem perceber, já há casos concretos para automatizar.
+
+Na conversa com Diyi Yang, Andrew Ng discute o valor de experimentar desenhos concorrentes cedo e de mudar o método quando o sistema amadurece. Um protótipo barato revela se o problema dominante é intenção ambígua, ferramenta inadequada ou perda de contexto. Construir infraestrutura para uma hipótese ainda incerta pode atrasar essa descoberta.
+
+Tarefas verificáveis dão feedback frequente. Decisões de produto e arquitetura dependem de prioridades implícitas, horizontes e custos de erro. Escolher armazenamento, por exemplo, exige saber quem consulta, quais relações importam e que consistência é necessária. Uma resposta bem escrita pode omitir exatamente essas restrições.
+
+## Tornar o julgamento inspecionável
+
+Peça a uma pessoa experiente que resolva alguns casos e descreva as evidências decisivas. Compare o primeiro desvio observável do agente com esse processo. Em problemas sem solução conhecida, declare hipóteses concorrentes e registre o que as faria mudar. Preserve fundamentos praticando a explicação das escolhas e revisando resultados de forma proporcional ao risco.
+
+```{mermaid}
+flowchart TD
+Protótipos --> Casos_reais["Casos reais"] --> Primeiro_desvio["Primeiro desvio"] --> Hipótese --> Experimento
+Experimento -->|melhora confirmada| Regressão
+Experimento -->|incerto| Casos_reais
+```
+
+|Momento|Trabalho prioritário|Saída|
+|---|---|---|
+|Exploração|Comparar alternativas em ambiente isolado|Exemplos lado a lado|
+|Platô|Classificar erros por componente|Fila por impacto|
+|Operação|Automatizar regressões e amostrar traces|Critério de reversão|
+|Mudança de uso|Rever distribuição e rubrica|Novos casos reservados|
+
+## Um ritual de revisão para a equipe
+
+Coloque lado a lado dois protótipos, a solução de uma pessoa experiente e os efeitos observados. Peça a cada revisor que indique a primeira decisão que mudaria. Se discordarem sobre o resultado desejado, resolva o requisito antes de escolher um modelo. Se concordarem sobre o resultado e divergirem sobre o caminho, aceite estratégias equivalentes.
+
+Para preservar aprendizado, peça a quem conduz a mudança que explique um caso de falha sem auxílio do agente e proponha o próximo experimento. A intensidade da revisão humana deve acompanhar reversibilidade, impacto e força dos testes disponíveis.
+
+## Aplicação comentada
+
+Em 40 comparações fictícias, oito falharam. Cinco não recuperaram a retificação, duas perderam o campus e uma publicou sem autorização. Suspenda primeiro a escrita indevida pelo impacto. Para a falha frequente, forneça manualmente a retificação e repita. Se quatro respostas melhorarem, há evidência para investir na busca. O ganho observado é local à amostra.
+
+## Exercício
+
+Crie um registro de erro que permita a outra pessoa reproduzir a decisão de prioridade.
+
+::: {.callout-tip collapse="true"}
+## Conferir uma solução
+
+Inclua versão, pedido minimizado, resultado esperado, efeito observado, primeiro desvio, gravidade, frequência, hipótese, controle, responsável e teste de regressão. Separe o diagnóstico confirmado da suspeita.
+:::
+
+## Para aprofundar
+
+[Vídeo](https://youtu.be/aDHf1r6ZZRA) · [Referências da sessão](referencias.qmd#fonte-andrew-ng) · [Aplicar a skill `triage-agent-errors`](pratica.qmd#triage-agent-errors)
