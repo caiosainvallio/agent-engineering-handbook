@@ -17,6 +17,11 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def members(folder):
+    return {folder.name + "/" + p.name: p for p in sorted(folder.iterdir())
+            if p.suffix in {".md", ".py", ".csv"} and p.is_file()}
+
+
 def skill(folder):
     name = folder.name
     raw = (folder / "SKILL.md").read_text()
@@ -34,12 +39,20 @@ def skill(folder):
     require(len(fields("template.md")) >= 3 and fields("template.md") == fields("example.md"),
             f"{name}: inconsistent record")
     require("https://" in (folder/"references.md").read_text(), f"{name}: sources")
-    for file in folder.glob("*.md"):
+    files = set(members(folder).values())
+    pending, seen = [folder/"SKILL.md"], set()
+    while pending:
+        file = pending.pop()
+        if file in seen:
+            continue
+        require(file in files and not file.is_symlink(), f"Invalid package member {file}")
+        seen.add(file)
+        if file.suffix != ".md":
+            continue
         for url in re.findall(r"\]\(([^)]+)\)", file.read_text()):
-            if url.startswith("https://"):
-                continue
-            target = (folder/url).resolve()
-            require(target.is_relative_to(folder.resolve()) and target.is_file(), f"{file}: {url}")
+            if not url.startswith("https://"):
+                pending.append(folder/url)
+    require(seen == files, f"{name}: unreachable resources {files-seen}")
 
 
 class Page(HTMLParser):
@@ -75,11 +88,16 @@ def html(names):
             if u.fragment and target in pages:
                 require(unquote(u.fragment) in pages[target].ids, f"{p.name}: {link}")
             count += 1
+    expected_kits = {n+".zip" for n in names}
+    require({p.name for p in (OUT/"kits").glob("*.zip")} == expected_kits,
+            "Unexpected published archives. Move obsolete generated ZIPs out of book/_book/kits.")
     for name in names:
         with ZipFile(OUT/"kits"/(name+".zip")) as z:
             require(z.testzip() is None, name)
-            for file in (ROOT/"skills"/name).glob("*.md"):
-                require(z.read(name+"/"+file.name) == file.read_bytes(), name)
+            files = members(ROOT/"skills"/name)
+            require(sorted(z.namelist()) == sorted(files), name)
+            for key, file in files.items():
+                require(z.read(key) == file.read_bytes(), key)
     print(f"{len(pages)} pages, {count} local references, {len(names)} verified archives")
 
 
@@ -91,14 +109,17 @@ def main():
     kits = BOOK/"kits"
     kits.mkdir(exist_ok=True)
     for folder in sorted((ROOT/"skills").iterdir()):
-        if not folder.is_dir():
+        if not folder.is_dir() or folder.name.startswith((".", "__")):
             continue
         skill(folder)
         names.append(folder.name)
         with ZipFile(kits/(folder.name+".zip"), "w") as z:
-            for file in sorted(folder.glob("*.md")):
-                z.writestr(ZipInfo(folder.name+"/"+file.name), file.read_bytes())
-    require(len(names) == 13, "Check skill coverage")
+            for key, file in members(folder).items():
+                z.writestr(ZipInfo(key), file.read_bytes())
+    require(set(names) == {"agent-architecture", "agent-evals"}, "Check skill coverage")
+    library = (BOOK/"pratica.qmd").read_text()
+    require(set(re.findall(r"\]\(kits/([^/]+)\.zip\)", library)) == set(names),
+            "Update skill downloads")
     coverage = (BOOK/"mapa.qmd").read_text()
     labels = [f"Lecture {i}" for i in range(1,16)] + ["Andrew Ng", "Terminal-Bench"]
     for label in labels:

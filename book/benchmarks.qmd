@@ -110,4 +110,4 @@ Uma paráfrase com os mesmos fatos e o estado correto deve passar. Uma cópia pe
 
 **Material principal e aplicação**
 
-[Vídeo](https://youtu.be/_iVIugwpiUI) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf) · [Referências da sessão](referencias.qmd#fonte-benchmarks) · [Aplicar a skill `design-agent-evals`](pratica.qmd#design-agent-evals)
+[Vídeo](https://youtu.be/_iVIugwpiUI) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf) · [Referências da sessão](referencias.qmd#fonte-benchmarks) · [Aplicar a skill `agent-evals`](pratica.qmd#agent-evals)

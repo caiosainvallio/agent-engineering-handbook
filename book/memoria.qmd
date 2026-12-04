@@ -109,4 +109,4 @@ Defina português em A e inglês em B. Altere A para espanhol. Consulte ambos ap
 
 **Material principal e aplicação**
 
-[Vídeo](https://youtu.be/qh5tP6PBZ6U) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf) · [Referências da sessão](referencias.qmd#fonte-memoria) · [Aplicar a skill `govern-agent-memory`](pratica.qmd#govern-agent-memory)
+[Vídeo](https://youtu.be/qh5tP6PBZ6U) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf) · [Referências da sessão](referencias.qmd#fonte-memoria) · [Aplicar a skill `agent-architecture`](pratica.qmd#agent-architecture)

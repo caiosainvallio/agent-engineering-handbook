@@ -109,4 +109,4 @@ Inclua versão, pedido minimizado, resultado esperado, efeito observado, primeir
 
 **Material principal e aplicação**
 
-[Vídeo](https://youtu.be/aDHf1r6ZZRA) · [Referências da sessão](referencias.qmd#fonte-andrew-ng) · [Aplicar a skill `triage-agent-errors`](pratica.qmd#triage-agent-errors)
+[Vídeo](https://youtu.be/aDHf1r6ZZRA) · [Referências da sessão](referencias.qmd#fonte-andrew-ng) · [Aplicar a skill `agent-evals`](pratica.qmd#agent-evals)

@@ -128,4 +128,4 @@ Hit@3 vale 1, recall@3 vale 0,5 e a contribuição ao MRR vale 0,5. Pode faltar 
 
 **Material principal e aplicação**
 
-[Vídeo](https://youtu.be/psLc-46GqY0) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf) · [Referências da sessão](referencias.qmd#fonte-rag) · [Aplicar a skill `evaluate-agent-retrieval`](pratica.qmd#evaluate-agent-retrieval)
+[Vídeo](https://youtu.be/psLc-46GqY0) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf) · [Referências da sessão](referencias.qmd#fonte-rag) · [Aplicar a skill `agent-architecture`](pratica.qmd#agent-architecture)

@@ -118,4 +118,4 @@ Leia o último estado durável, confira se a aprovação corresponde à revisão
 
 **Material principal e aplicação**
 
-[Vídeo](https://youtu.be/q0Q-Hy8TTps) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf) · [Referências da sessão](referencias.qmd#fonte-frameworks) · [Aplicar a skill `design-agent-workflow`](pratica.qmd#design-agent-workflow)
+[Vídeo](https://youtu.be/q0Q-Hy8TTps) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf) · [Referências da sessão](referencias.qmd#fonte-frameworks) · [Aplicar a skill `agent-architecture`](pratica.qmd#agent-architecture)

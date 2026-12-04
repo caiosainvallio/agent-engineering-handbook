@@ -117,4 +117,4 @@ Prepare duas versões e uma retificação. Permita busca direta ou navegação p
 
 **Material principal e aplicação**
 
-[Vídeo](https://youtu.be/HbgZFwWj4vY) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf) · [Referências da sessão](referencias.qmd#fonte-dados) · [Aplicar a skill `curate-agent-data`](pratica.qmd#curate-agent-data)
+[Vídeo](https://youtu.be/HbgZFwWj4vY) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf) · [Referências da sessão](referencias.qmd#fonte-dados) · [Aplicar a skill `agent-evals`](pratica.qmd#agent-evals)

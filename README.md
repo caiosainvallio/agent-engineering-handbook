@@ -1,6 +1,6 @@
 # Agent Engineering Handbook
 
-Livro em português brasileiro e 13 skills portáveis para projetar, avaliar e operar agentes. Síntese independente das Lectures 1–15 do [Stanford CS329Z](https://cs329z.stanford.edu/) e dos encontros com Andrew Ng e com os criadores do Terminal-Bench. Sem vínculo editorial com Stanford.
+Livro em português brasileiro e duas skills portáveis para projetar, avaliar e operar agentes. Síntese independente das Lectures 1–15 do [Stanford CS329Z](https://cs329z.stanford.edu/) e dos encontros com Andrew Ng e com os criadores do Terminal-Bench. Sem vínculo editorial com Stanford.
 
 [Livro publicado](https://caiosainvallio.github.io/agent-engineering-handbook/) · [Mapa temático desta revisão](book/temas.qmd) · [Correspondência com as aulas](book/mapa.qmd) · [Skills](skills/README.md)
 
@@ -28,6 +28,8 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory book/_book
 Abra [o livro local](http://127.0.0.1:8000/). Para editar com atualização automática, use `make preview`. Sem Make, execute em ordem `python3 scripts/check.py`, `python3 -m unittest discover -s tests -v`, `python3 book/lab.py`, `quarto render book` e `python3 scripts/check.py --html`. Para reproduzir a partir do zero, use um checkout limpo. O procedimento reproduz o conteúdo e as verificações. Metadados do HTML podem variar por ambiente.
 
 ## Aplicar em um projeto
+
+Para desenhar o fluxo, limitar permissões ou revisar a memória, use [agent-architecture](skills/agent-architecture/SKILL.md). Para investigar falhas e decidir entre versões, use [agent-evals](skills/agent-evals/SKILL.md). O [guia de migração](skills/README.md) indica o destino das 13 entradas anteriores. Em um checkout antigo, mova os ZIPs obsoletos de `book/kits` e `book/_book/kits` para fora do projeto antes de reconstruir.
 
 Copie uma pasta de [skills](skills/README.md) ou baixe seu ZIP na biblioteca do livro. O inglês é uma decisão de portabilidade e descoberta entre Codex, Claude Code e Pi. Os exemplos são sintéticos. Adapte ferramentas e critérios às permissões e métricas locais. Nenhuma instalação global é necessária para ler o material.
 

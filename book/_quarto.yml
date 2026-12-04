@@ -2,7 +2,8 @@ project:
   type: book
   output-dir: _book
   resources:
-    - kits/**
+    - kits/agent-architecture.zip
+    - kits/agent-evals.zip
     - lab.py
     - experimentos.js
     - orcamento.js

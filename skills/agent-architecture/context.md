@@ -1,0 +1,23 @@
+# Locate the first loss of evidence
+
+## Trigger
+
+Use when correctness or latency depends on which information reaches a model turn. For an unexplained aggregate score drop, first obtain a failing case. If the right evidence reaches the model intact, investigate generation or action selection before changing the index.
+
+## Procedure
+
+1. Pick one failing request and a nearby success. Record redacted evidence IDs, effective dates, caller scope and expected answer or abstention. Follow each required fact through source, authorization filter, retrieval, ranking, packing, summary and final claim. Skip stages absent from the project. Inspect the actual serialized input if available.
+2. Freeze model, corpus and settings. Substitute the correct authorized passage for the suspect input. A repaired answer implicates evidence delivery. Locate the first divergent stage before picking a fix. If both answers fail, check interpretation and the label. Do not infer a root cause from one stochastic replay.
+3. For retrieval or persistence use the relevant section of [evidence checks](evidence.md). For long turns calculate usable input as window minus reserved output and headroom for the next observation. Count fixed instructions, tool schemas, current request and active state before allocating evidence and history. Check provider limits separately. If essentials cannot fit, split or defer the task.
+4. Keep permissions and unfinished commitments in authoritative state. Replace bulky completed observations with scoped handles. Retain a stable reusable prefix where supported. Revalidate access and versions on resume. Compare cold and warm latency separately from tool waits.
+5. Propose or implement the smallest change at the failing stage. Give a fixture that fails before the change, the expected evidence after it and a reason to revert. Keep raw private content out of reports.
+
+## Acceptance
+
+Account for the entire window when relevant. A claim points to current authorized evidence or the agent abstains. State which alternative cause remains plausible. Report quality alongside tokens and latency.
+
+## Validation
+
+Replay after moving a key fact from the start to the middle and end, then after compaction or restart. Include an absent fact and a different caller. Check that denied content never reaches model input, caches or shared logs. A better answer alone cannot establish isolation.
+
+See the [focused example](context-example.md) and [optional record](context-template.md).

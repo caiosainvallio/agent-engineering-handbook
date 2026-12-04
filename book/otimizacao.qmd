@@ -107,4 +107,4 @@ Congele a candidata, avalie de forma pareada no teste intacto e apresente varia�
 
 **Material principal e aplicação**
 
-[Vídeo](https://youtu.be/e_m99aR7_3Q) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf) · [Referências da sessão](referencias.qmd#fonte-otimizacao) · [Aplicar a skill `optimize-agent-policy`](pratica.qmd#optimize-agent-policy)
+[Vídeo](https://youtu.be/e_m99aR7_3Q) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf) · [Referências da sessão](referencias.qmd#fonte-otimizacao) · [Aplicar a skill `agent-evals`](pratica.qmd#agent-evals)

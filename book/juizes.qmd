@@ -124,4 +124,4 @@ Não. Nesse recorte, os cinco negativos críticos foram aceitos. Separe esse cri
 
 **Material principal e aplicação**
 
-[Vídeo](https://youtu.be/J61-q-mk9y0) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf) · [Referências da sessão](referencias.qmd#fonte-juizes) · [Aplicar a skill `calibrate-agent-judge`](pratica.qmd#calibrate-agent-judge)
+[Vídeo](https://youtu.be/J61-q-mk9y0) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf) · [Referências da sessão](referencias.qmd#fonte-juizes) · [Aplicar a skill `agent-evals`](pratica.qmd#agent-evals)
