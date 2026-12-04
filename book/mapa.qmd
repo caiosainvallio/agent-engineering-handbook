@@ -1,0 +1,29 @@
+# Mapa de cobertura
+
+A numeração segue os vídeos. No [calendário de Stanford](https://cs329z.stanford.edu/), os encontros convidados também ocupam posições. Por isso, por exemplo, o PDF da Lecture 14 tem o número 17. Cada linha leva ao capítulo, à aplicação e à bibliografia correspondente.
+
+|Sessão|Capítulo|Skill|Material|
+|---|---|---|---|
+|Lecture 1|[Quem decide o próximo passo?](fundamentos.qmd)|[design-agent-workflow](pratica.qmd#design-agent-workflow)|[Fontes](referencias.qmd#fonte-fundamentos)|
+|Lecture 2|[Inferência e Context Engineering](inferencia.qmd)|[budget-agent-context](pratica.qmd#budget-agent-context)|[Fontes](referencias.qmd#fonte-inferencia)|
+|Lecture 3|[RAG da indexação à resposta](rag.qmd)|[evaluate-agent-retrieval](pratica.qmd#evaluate-agent-retrieval)|[Fontes](referencias.qmd#fonte-rag)|
+|Lecture 4|[Ferramentas, function calling e MCP](tools.qmd)|[specify-agent-tools](pratica.qmd#specify-agent-tools)|[Fontes](referencias.qmd#fonte-tools)|
+|Lecture 5|[Estado, frameworks e execução durável](frameworks.qmd)|[design-agent-workflow](pratica.qmd#design-agent-workflow)|[Fontes](referencias.qmd#fonte-frameworks)|
+|Lecture 6|[Padrões de workflow e de ação](padroes.qmd)|[design-agent-workflow](pratica.qmd#design-agent-workflow)|[Fontes](referencias.qmd#fonte-padroes)|
+|Lecture 7|[Memória, validade e esquecimento](memoria.qmd)|[govern-agent-memory](pratica.qmd#govern-agent-memory)|[Fontes](referencias.qmd#fonte-memoria)|
+|Lecture 8|[Coordenação entre agentes](equipes.qmd)|[coordinate-agent-team](pratica.qmd#coordinate-agent-team)|[Fontes](referencias.qmd#fonte-equipes)|
+|Lecture 9|[Otimizar contexto ou pesos](otimizacao.qmd)|[optimize-agent-policy](pratica.qmd#optimize-agent-policy)|[Fontes](referencias.qmd#fonte-otimizacao)|
+|Lecture 10|[Trajetórias e ambientes executáveis](dados.qmd)|[curate-agent-data](pratica.qmd#curate-agent-data)|[Fontes](referencias.qmd#fonte-dados)|
+|Lecture 11|[Qualidade, diversidade e learnability](curadoria.qmd)|[curate-agent-data](pratica.qmd#curate-agent-data)|[Fontes](referencias.qmd#fonte-curadoria)|
+|Lecture 12|[Como desenhar um benchmark](benchmarks.qmd)|[design-agent-evals](pratica.qmd#design-agent-evals)|[Fontes](referencias.qmd#fonte-benchmarks)|
+|Lecture 13|[Juízes, viés e consistência](juizes.qmd)|[calibrate-agent-judge](pratica.qmd#calibrate-agent-judge)|[Fontes](referencias.qmd#fonte-juizes)|
+|Lecture 14|[Autoridade, privacidade e guardrails](seguranca.qmd)|[bound-agent-actions](pratica.qmd#bound-agent-actions)|[Fontes](referencias.qmd#fonte-seguranca)|
+|Lecture 15|[Coding agents e a interface de trabalho](codigo.qmd)|[evaluate-coding-harness](pratica.qmd#evaluate-coding-harness)|[Fontes](referencias.qmd#fonte-codigo)|
+|Andrew Ng|[Andrew Ng e a passagem do protótipo à operação](andrew-ng.qmd)|[triage-agent-errors](pratica.qmd#triage-agent-errors)|[Fontes](referencias.qmd#fonte-andrew-ng)|
+|Terminal-Bench|[Terminal-Bench e Harbor na prática](terminal-bench.qmd)|[design-agent-evals](pratica.qmd#design-agent-evals)|[Fontes](referencias.qmd#fonte-terminal-bench)|
+
+## Critério editorial e lacunas
+
+Esta síntese independente reúne 15 aulas e dois encontros. A duplicata da Lecture 13 foi consolidada. A Lecture 14 integra a sequência. A conversa com Andrew Ng tem vídeo no calendário e não tem slides vinculados ali. Outros eventos do calendário, como a palestra específica sobre SWE-bench e a sessão sobre agentes proativos, ficam fora deste recorte.
+
+Os conceitos foram organizados a partir de notas e consultas às fontes das aulas no NotebookLM, com correspondência conferida no calendário público. A seção de aplicação, os diagramas, exercícios, soluções e procedimentos são elaborações editoriais. Números didáticos não representam resultados publicados. A cobertura é temática, sem transcrições ou conferência minuto a minuto. Para atribuições específicas e resultados experimentais, consulte a sessão e o trabalho original.

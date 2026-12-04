@@ -1,0 +1,51 @@
+# Estado, frameworks e execução durável
+
+[Lecture 5 · CS329Z]{.kicker}
+
+Uma revisão pode ficar dois dias aguardando uma pessoa. O que precisa sobreviver se o processo reiniciar nesse intervalo?
+
+Separe três perguntas de engenharia. Quais dados representam o trabalho? Como o sistema executa e retoma cada etapa? Como as avaliações detectam uma regressão? Um framework resolve parte desse conjunto. Comece com funções e estado explícito, depois procure a abstração que reduz a complexidade observada.
+
+Em DSPy, uma *signature* declara entradas e saídas, um módulo implementa uma transformação e um otimizador procura instruções ou demonstrações com uma métrica. Em LangGraph, nós leem e atualizam estado, arestas determinam transições e um redutor precisa resolver atualizações concorrentes. É possível colocar um módulo DSPy dentro de um nó.
+
+## Persistência e observação
+
+Um checkpoint registra progresso. Para esperas longas, timers e retries, um motor como Temporal pode coordenar execução durável. A repetição de uma atividade externa ainda requer idempotência. O *harness* controla o ciclo local de modelo e ferramentas. MLflow, LangSmith ou Langfuse são opções para relacionar spans de uma execução a avaliações.
+
+```{mermaid}
+flowchart TD
+Extrair --> Validar
+Validar -->|incompleto| Revisar --> Validar
+Validar -->|válido| Checkpoint --> Aprovação --> Concluir
+```
+
+|Camada|Artefato|Falha visível|
+|---|---|---|
+|Transformação|Assinatura e exemplos|Campo incorreto|
+|Orquestração|Estado e transições|Loop ou junção incorreta|
+|Durabilidade|Checkpoint e recibo|Efeito duplicado|
+|Observabilidade|Trace por versão|Regressão sem explicação|
+
+## Uma agenda como teste de arquitetura
+
+A demonstração TinyCal usa uma agenda para tornar visível a diferença entre descrever uma transformação e coordenar mudanças de estado. Extrair data e assunto de uma mensagem é uma transformação. Mover um compromisso existente exige recuperar sua identidade, aplicar a alteração certa e conferir o resultado.
+
+Escreva primeiro um teste com dois eventos de mesmo nome. Se a extração estiver correta e o evento errado se mover, investigue resolução de identidade e transições. Otimizar a assinatura do extrator dificilmente resolverá esse defeito.
+
+## Aplicação comentada
+
+Modele o estado com pedido, versões das fontes, revisão do rascunho, pendências, saldo e recibo. Uma aprovação vale para uma revisão específica. Se o texto mudar, volte à revisão. No trace registre duração, custo, resultado e versão da regra por etapa. Evite guardar o corpo completo de documentos sensíveis.
+
+## Exercício
+
+Simule uma queda após aprovação e antes do checkpoint final. Escreva a regra de retomada.
+
+::: {.callout-tip collapse="true"}
+## Conferir uma solução
+
+Leia o último estado durável, confira se a aprovação corresponde à revisão e consulte a operação pendente. Se houver recibo, reconcilie. Se o efeito for incerto e não houver deduplicação, interrompa para revisão.
+:::
+
+## Para aprofundar
+
+[Vídeo](https://youtu.be/q0Q-Hy8TTps) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf) · [Referências da sessão](referencias.qmd#fonte-frameworks) · [Aplicar a skill `design-agent-workflow`](pratica.qmd#design-agent-workflow)

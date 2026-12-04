@@ -1,0 +1,77 @@
+# Glossário
+
+**A2A** — Protocolo de comunicação entre agentes que trocam tarefas, estados e resultados.
+
+**Ablação** — Experimento que remove ou troca um componente por vez para estimar sua contribuição.
+
+**ACI** — Agent-computer interface. Conjunto de ações e observações oferecidas ao agente.
+
+**Agent loop** — Ciclo em que o modelo escolhe uma ação, recebe uma observação e decide se continua.
+
+**Baseline** — Versão de referência avaliada sob as mesmas condições da candidata.
+
+**Benchmark** — Conjunto de tarefas, ambientes e regras de comparação.
+
+**Checkpoint** — Estado durável suficiente para retomar uma execução.
+
+**Chunk** — Trecho indexado com referência à origem.
+
+**Compaction** — Redução do contexto ativo por síntese do histórico.
+
+**DAG** — Grafo dirigido sem ciclos. Representa dependências que admitem ordem de execução.
+
+**Decode** — Geração sequencial dos tokens de saída.
+
+**Embedding** — Vetor que representa conteúdo para operações como busca por similaridade.
+
+**Evals** — Casos, procedimentos e métricas para avaliar comportamento.
+
+**Fixture** — Dados e estado inicial controlados para um teste repetível.
+
+**Function calling** — Proposta estruturada de chamada que a aplicação valida e executa.
+
+**Grader ou scorer** — Componente que atribui um resultado segundo uma regra ou rubrica.
+
+**Guardrail** — Restrição ou verificação de entrada, ação ou saída.
+
+**Handoff** — Transferência de controle com escopo e estado explícitos.
+
+**Harness** — Software que conduz o agente ou, no caso da avaliação, prepara e mede as tentativas.
+
+**Holdout** — Amostra reservada que não orienta escolhas durante a otimização.
+
+**Idempotência** — Repetir a mesma operação tem o mesmo efeito pretendido que executá-la uma vez.
+
+**KV cache** — Representações de chaves e valores de atenção reutilizadas na inferência.
+
+**Latência p95** — Tempo abaixo do qual ficam aproximadamente 95% das observações.
+
+**MCP** — Model Context Protocol. Interface para disponibilizar recursos, prompts e ferramentas.
+
+**Pass@k e pass^k** — Sucesso em pelo menos uma ou em todas as k tentativas, respectivamente.
+
+**Prefill** — Processamento inicial dos tokens de entrada.
+
+**RAG** — Retrieval-augmented generation. Geração apoiada por evidências recuperadas.
+
+**Replay** — Reexecução controlada a partir de estado e entradas registrados.
+
+**Reranker** — Modelo ou regra que reordena um conjunto de candidatos.
+
+**RL** — Reinforcement learning. Ajuste de política com sinal de recompensa.
+
+**Rollout** — Trajetória amostrada ao executar uma política em um ambiente.
+
+**SFT** — Supervised fine-tuning. Ajuste de pesos a partir de exemplos supervisionados.
+
+**Skill** — Procedimento reutilizável com condições de uso, recursos e critérios de conclusão.
+
+**Span e trace** — Um span descreve uma operação. O trace relaciona operações da execução.
+
+**Split** — Partição de dados, por exemplo treino, desenvolvimento ou teste.
+
+**Token** — Unidade de representação usada pelo modelo para processar e gerar sequências.
+
+**Trial** — Uma tentativa sob configuração e estado inicial definidos.
+
+**Workflow** — Fluxo com transições controladas pelo programa.

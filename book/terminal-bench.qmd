@@ -1,0 +1,52 @@
+# Terminal-Bench e Harbor na prática
+
+[Terminal-Bench · CS329Z]{.kicker}
+
+Quando uma pontuação muda, pode ter mudado a tarefa, o agente ou a infraestrutura de avaliação. Separar essas três peças torna a comparação interpretável.
+
+Alex Shaw e Ryan Marten discutem o terminal como interface ampla para tarefas de horizonte longo. Uma tarefa pode combinar leitura de arquivos, transformação e produção de um artefato. Terminal-Bench reúne desafios. Harbor fornece infraestrutura para executar e avaliar tentativas em ambientes isolados. O *agent harness* decide como o modelo interage. O *evaluation harness* prepara, limita, coleta e pontua.
+
+A engenharia aqui é empírica. Um único sucesso ilustra possibilidade. Para comparar sistemas estocásticos, repita em ambientes novos e registre a distribuição. Na melhoria iterativa (*hill climbing*), investigue falhas no desenvolvimento e reserve tarefas independentes para estimar transferência.
+
+## Esboço de uma tarefa
+
+Defina enunciado inequívoco, configuração, ambiente reproduzível, solução de referência e verificação independente. Em Harbor, consulte a documentação da versão escolhida para o formato exato. Um *job* agrupa tentativas. Um *trial* associa tarefa, agente e execução. Persista resultado, duração, motivo de parada e versão da imagem. Em simulações com vários serviços ou usuários, versione também o estado e a política do simulador.
+
+```{mermaid}
+flowchart TD
+Suite --> Job --> Ambiente_limpo["Ambiente limpo"] --> Agente --> Artefato --> Verificador --> Resultado
+Configuração --> Job
+Referência --> Controle --> Verificador
+```
+
+|Peça|Exemplo local|Controle|
+|---|---|---|
+|Instrução|Consolidar editais por campus|Definir desempate e ausências|
+|Ambiente|Arquivos sintéticos somente para leitura|Mesmo estado em cada trial|
+|Solução de referência|Selecionar revisão vigente|Passa de forma repetível|
+|Verificador|Ler saída e comparar campos|Aceitar ordens equivalentes|
+|Relatório|Sucesso, timeout e custo|Distinguir erro de infraestrutura|
+
+## Quando basta pontuar de novo
+
+Mantenha separados enunciado, receita do ambiente, artefato produzido e verificador. Se mudar somente o verificador e todos os insumos necessários estiverem preservados, é possível recalcular pontuações sem executar o agente novamente. Registre as duas versões. Uma mudança no pedido ou no ambiente normalmente exige novas tentativas.
+
+O encontro discute tarefas que vão além de código, como simular trabalho administrativo em uma clínica. Para adaptar esse desenho, use registros fictícios, fixe as respostas permitidas do usuário simulado e avalie o estado final. Isole o verificador da área editável e retenha somente evidências necessárias à reprodução.
+
+## Aplicação comentada
+
+Experimente o [laboratório local](laboratorio.qmd). Uma solução que produz arquivo vazio deve falhar. Outra com linhas em ordem diferente deve passar. Rode o controle sem ação para conferir se o estado inicial já satisfaz o pedido por engano. Esse exercício reproduz a lógica de verificação em pequena escala e dispensa instalação do Harbor.
+
+## Exercício
+
+A referência falha em duas de dez execuções idênticas. Como interpretar a pontuação do agente?
+
+::: {.callout-tip collapse="true"}
+## Conferir uma solução
+
+Coloque a tarefa em quarentena, compare estados, dependências, relógio e logs minimizados. Só volte a usá-la após estabilizar o controle. Publique contagens de exclusões e recalcule comparações com o mesmo conjunto válido.
+:::
+
+## Para aprofundar
+
+[Vídeo](https://youtu.be/7GW-9ug2nvw) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf) · [Referências da sessão](referencias.qmd#fonte-terminal-bench) · [Aplicar a skill `design-agent-evals`](pratica.qmd#design-agent-evals)

@@ -1,0 +1,58 @@
+# Trajetórias e ambientes executáveis
+
+[Lecture 10 · CS329Z]{.kicker}
+
+Uma demonstração mostra o caminho que funcionou. Para aprender o que teria acontecido após uma escolha diferente, é preciso poder voltar ao estado inicial.
+
+Uma trajetória intercala observações, ações e resultados até a parada. Para imitação, preserve o que era observável em cada passo e a ação correspondente. Para aprendizagem interativa, forneça transições, reset e recompensa. Para avaliação, mantenha tarefas e referências separadas dos exemplos usados na otimização.
+
+Demonstrações humanas capturam estratégias e hesitações. Logs de produto revelam distribuição e falhas reais, sujeitos a consentimento e minimização. Tutoriais podem originar demonstrações, como em AgentTrek. OS-Genesis explora ambientes e deriva pedidos a partir de caminhos. SWE-smith e R2E-Gym ilustram a construção de ambientes de programação. Dados sintéticos ampliam variedade, mas podem refletir hábitos do gerador.
+
+## Um ciclo de coleta verificável
+
+Selecione falhas por impacto, remova dados desnecessários, reconstrua o estado e valide a tarefa com execução independente. Separe por origem antes de criar paráfrases. Versione ambiente, ferramenta, referência e regra de pontuação. Registre ações observáveis e recibos. Raciocínio privado do modelo é dispensável.
+
+```{mermaid}
+flowchart TD
+Uso --> Amostra --> Revisão --> Replay --> Partição
+Partição --> Treino --> Candidato
+Partição --> Reserva --> Avaliação
+Candidato --> Avaliação
+```
+
+|Insumo|Uso|Limite|
+|---|---|---|
+|Demonstração|Imitação|Um caminho observado|
+|Preferência entre saídas|Ordenação|Depende do avaliador|
+|Ambiente reiniciável|Exploração e avaliação|Custo de manutenção|
+|Falha rotulada|Diagnóstico e regressão|Pode enviesar prevalência|
+
+## Duas direções para gerar dados
+
+Em *instruction-first*, parta de um pedido e procure uma execução válida. O risco é inventar tarefas impossíveis no ambiente. Em *interaction-first*, explore transições válidas e formule depois um pedido que descreva o resultado. O risco é produzir objetivos artificiais ou revelar no enunciado o caminho escolhido.
+
+Combine as duas direções e peça a um revisor que julgue naturalidade sem ver o método de geração. Entregue o pedido a um segundo solucionador em ambiente limpo. Só mantenha exemplos cuja referência continue válida mesmo quando a estratégia mudar.
+
+## Aplicação comentada
+
+Um evento sintético pode ser pequeno.
+
+```json
+{"task":"B7","step":2,"seen":"duas versoes","action":"read_revision","result":"v3","env":"fixture-2","stop":false}
+```
+
+Guarde o estado inicial junto à fixture. Faça replay a partir dele e compare o estado final, tolerando diferenças irrelevantes como ordem de campos. Um clique de aprovação isolado é um sinal fraco se a interface não permitia corrigir o texto.
+
+## Exercício
+
+Converta uma demonstração de consulta a edital em ambiente com duas estratégias válidas.
+
+::: {.callout-tip collapse="true"}
+## Conferir uma solução
+
+Prepare duas versões e uma retificação. Permita busca direta ou navegação por seção. Reinicie os dados a cada tentativa e pontue a vigência e a citação finais. Nenhuma rota específica deve ser obrigatória.
+:::
+
+## Para aprofundar
+
+[Vídeo](https://youtu.be/HbgZFwWj4vY) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf) · [Referências da sessão](referencias.qmd#fonte-dados) · [Aplicar a skill `curate-agent-data`](pratica.qmd#curate-agent-data)

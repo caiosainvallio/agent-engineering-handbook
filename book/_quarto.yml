@@ -1,0 +1,59 @@
+project:
+  type: book
+  output-dir: _book
+  resources:
+    - kits/**
+    - lab.py
+lang: pt-BR
+book:
+  title: "Engenharia de agentes"
+  search: true
+  page-navigation: true
+  sidebar:
+    style: docked
+    collapse-level: 1
+  chapters:
+    - index.qmd
+    - mapa.qmd
+    - part: "Fundamentos e ferramentas"
+      chapters:
+        - fundamentos.qmd
+        - inferencia.qmd
+        - rag.qmd
+        - tools.qmd
+    - part: "Arquitetura e coordenação"
+      chapters:
+        - frameworks.qmd
+        - padroes.qmd
+        - memoria.qmd
+        - equipes.qmd
+    - part: "Otimização e dados"
+      chapters:
+        - otimizacao.qmd
+        - dados.qmd
+        - curadoria.qmd
+    - part: "Avaliação, segurança e código"
+      chapters:
+        - benchmarks.qmd
+        - juizes.qmd
+        - seguranca.qmd
+        - codigo.qmd
+    - part: "Conversas com convidados"
+      chapters:
+        - andrew-ng.qmd
+        - terminal-bench.qmd
+    - part: "Oficina e consulta"
+      chapters:
+        - laboratorio.qmd
+        - pratica.qmd
+        - glossario.qmd
+        - referencias.qmd
+format:
+  html:
+    theme: cosmo
+    css: estilo.css
+    toc: true
+    number-sections: false
+    code-copy: true
+    mermaid:
+      theme: neutral

@@ -1,0 +1,52 @@
+# Coding agents e a interface de trabalho
+
+[Lecture 15 · CS329Z]{.kicker}
+
+Dois patches têm textos muito diferentes e passam nos mesmos testes públicos. Qual evidência permite escolher um deles?
+
+Semelhança textual, mesmo com métricas orientadas a código como CodeBLEU, não estabelece equivalência funcional. InterCode explora interação em múltiplas rodadas. SWE-bench liga uma issue, um repositório em revisão conhecida e uma avaliação executável. O artefato é a mudança aplicada. O relato do agente precisa ser confrontado com o diff e os testes.
+
+A *agent-computer interface* (ACI) determina o que é fácil observar e editar. SWE-agent explora navegação, edição e feedback desenhados para o modelo. Agentless estrutura localização, reparo e seleção em etapas. Mini-SWE-agent e Pi ilustram superfícies pequenas. OpenHands e Claude Code permitem estudar outras decisões de contexto, ferramentas e controle. Compare versões específicas sob condições iguais.
+
+## Um ciclo de reparo
+
+Reproduza o defeito em cópia isolada, localize o menor trecho relevante, edite, execute teste focal e regressões e revise o diff. Limite saídas longas com ponteiros para detalhes. Se a reprodução falhar, registre a incerteza. Em busca com vários candidatos, como na linha de SWE-search, reserve orçamento para seleção e validação independente.
+
+```{mermaid}
+flowchart TD
+Issue --> Reprodução --> Localização --> Edição --> Testes
+Testes -->|falha e saldo| Localização
+Testes -->|sucesso| Revisão --> Patch
+Testes -->|limite| Diagnóstico
+```
+
+|Medida|Pergunta|Armadilha|
+|---|---|---|
+|Fail-to-pass|O defeito reproduzido foi corrigido?|Teste estreito|
+|Pass-to-pass|O que funcionava continua passando?|Cobertura incompleta|
+|Escopo do diff|Só mudou o necessário?|Reformatação incidental|
+|Custo total|Quanto custou escolher a solução?|Omitir candidatas descartadas|
+
+## Ferramentas pequenas, observações úteis
+
+Uma busca que devolve milhares de linhas pode ocultar a função relevante. Uma interface de edição que exige reproduzir um diff inteiro pode desperdiçar tentativas em formatação. Ofereça localização precisa, leitura por intervalo, edição verificável e retorno curto de testes. O conjunto mínimo depende do trabalho.
+
+Quando código é o espaço de ação para produzir outro artefato, avalie também o produto. Um script pode terminar com sucesso e gerar um arquivo vazio. Confira o conteúdo por um leitor independente, preserve a entrada e registre limites de reprodução.
+
+## Aplicação comentada
+
+Um parser de datas troca dia e mês. Crie um caso não ambíguo como 23/04 e outro como 03/04 com locale declarado. Preserve entradas ISO já aceitas. Um candidato que apenas fixa abril pode passar no primeiro conjunto. Inclua outro mês e ano bissexto. Aplique o patch em checkout limpo e informe comandos, resultados e limitações.
+
+## Exercício
+
+Desenhe uma ablação para descobrir se uma ferramenta de edição especializada ajuda.
+
+::: {.callout-tip collapse="true"}
+## Conferir uma solução
+
+Fixe modelo, tarefas, contexto inicial e orçamento. Varie apenas a interface de edição. Compare sucesso pareado, erros de formato, tempo, custo e regressões. Relate quantos casos não puderam ser executados.
+:::
+
+## Para aprofundar
+
+[Vídeo](https://youtu.be/kx6314HoVPI) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture18.pdf) · [Referências da sessão](referencias.qmd#fonte-codigo) · [Aplicar a skill `evaluate-coding-harness`](pratica.qmd#evaluate-coding-harness)

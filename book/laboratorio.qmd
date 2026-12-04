@@ -1,0 +1,49 @@
+# Laboratório de confiabilidade
+
+## Um verificador em cinco casos
+
+[Baixe o laboratório em Python](lab.py) e execute `python3 lab.py` com Python 3.11 ou posterior. O exemplo usa apenas a biblioteca padrão e dados sintéticos. O pedido é devolver, uma vez por campus, a maior revisão inteira disponível. A ordem é livre.
+
+|Entrada|Revisões|Resultado esperado|
+|---|---|---|
+|Norte|1 e 3|3|
+|Sul|1 e 2|2|
+
+A solução calcula máximos. O verificador usa uma referência fixada separadamente. A execução deve aceitar a solução e sua inversão, rejeitar saída vazia, revisão antiga e duplicação. São controles deliberados do verificador. Para medir um agente seria preciso executar tentativas reais sob o mesmo protocolo.
+
+**Experimento.** Acrescente uma revisão revogada de número 4. Antes de executar, altere o enunciado para exigir a maior revisão válida e represente a vigência na entrada. Se apenas o maior número continuar vencendo, a regra de decisão ficou incompleta. Atualize também a referência se o resultado esperado mudar.
+
+## Quantas tentativas? {#calculadora}
+
+Explore o exemplo da [aula sobre juízes](juizes.qmd). A calculadora considera todos os subconjuntos de tamanho k das n tentativas observadas de uma tarefa. Com k = 1, as barras coincidem. Aumente k mantendo as observações fixas.
+
+```{=html}
+<div class="calc" id="calc">
+<label>Tentativas observadas (n) <input id="n" type="number" min="1" max="100" value="5"></label>
+<label>Sucessos (c) <input id="c" type="number" min="0" value="3"></label>
+<label>Tamanho do grupo (k) <input id="k" type="number" min="1" value="2"></label>
+<output aria-live="polite" id="result"></output>
+<label>Ao menos um sucesso · pass@k <meter min="0" max="1" id="any"></meter></label>
+<label>Todos com sucesso · pass^k <meter min="0" max="1" id="all"></meter></label>
+<noscript>Ative JavaScript para alterar os valores. No exemplo inicial os resultados são 90% e 30%.</noscript>
+</div>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id);
+ function choose(n,k){let v=1;for(let i=1;i<=k;i++)v=v*(n-i+1)/i;return v}
+ function update(){
+ const [n,c,k]=['n','c','k'].map(id=>el(id).valueAsNumber);
+ const ok=[n,c,k].every(Number.isInteger)&&n>=1&&n<=100&&c>=0&&c<=n&&k>=1&&k<=n;
+ const a=ok?1-choose(n-c,k)/choose(n,k):0,b=ok?choose(c,k)/choose(n,k):0;
+ el('any').value=a;el('all').value=b;
+ const pct=x=>x.toLocaleString('pt-BR',{style:'percent',maximumFractionDigits:3});
+ el('result').textContent=ok?'Ao menos um — '+pct(a)+' · Todos — '+pct(b):'Use inteiros com 1 ≤ n ≤ 100, 0 ≤ c ≤ n e 1 ≤ k ≤ n.';
+ }
+ el('calc').addEventListener('input',update);update();
+})();
+</script>
+```
+
+## Decisão de entrega
+
+Se o usuário só recebe uma resposta, meça a escolha que o sistema realmente entrega. Se a rotina roda todo dia sem revisão, examine a consistência e o custo de uma falha. Em ambos os casos, registre quantas tarefas ficaram sem resposta, por quê e sob qual orçamento.

@@ -1,0 +1,117 @@
+# Biblioteca de skills
+
+As skills estão em inglês para facilitar o reúso entre ferramentas e preservar os termos de busca. Responda ao usuário no idioma do projeto. Cada pacote contém instruções, modelo preenchível, exemplo e referências públicas.
+
+|Ambiente|Destino no projeto|Como adaptar|
+|---|---|---|
+|[Codex](https://developers.openai.com/codex/skills/)|`.agents/skills/<nome>/`|Peça a skill pelo nome ou use o seletor de skills.|
+|[Claude Code](https://code.claude.com/docs/en/skills)|`.claude/skills/<nome>/`|Invoque com `/<nome>` quando disponível.|
+|[Pi](https://pi.dev/)|`.pi/skills/<nome>/`|Recarregue a sessão e use `/skill:<nome>` quando disponível.|
+
+Extraia ou copie **a pasta inteira** para um destino livre. Preserve caminhos relativos e confira a descoberta na versão instalada. Se o cliente não descobrir a pasta, peça explicitamente que leia o SKILL.md e resolva os anexos em relação a ele. Mapeie leitura, edição e testes para as ferramentas locais. A instalação não concede permissões. Evite instalar duas cópias com o mesmo nome.
+
+Para um teste de adaptação, abra uma sessão em um projeto descartável, apresente o pedido de example.md sem a resposta e compare a saída com os critérios. Repita com evidência ausente e verifique se o agente registra a lacuna. A validação estrutural do repositório não comprova descoberta ou comportamento em cada cliente.
+
+## design-agent-workflow {#design-agent-workflow}
+
+Choose between deterministic code, a fixed workflow and a bounded agent loop when designing or simplifying an agent.
+
+[Baixar pacote ZIP](kits/design-agent-workflow.zip) · [Quem decide o próximo passo?](fundamentos.qmd) · [Estado, frameworks e execução durável](frameworks.qmd) · [Padrões de workflow e de ação](padroes.qmd)
+
+Pedido de teste em inglês — *Choose a design for comparing scholarship calls.*
+
+## budget-agent-context {#budget-agent-context}
+
+Diagnose slow or unreliable long sessions, allocate tokens and test compaction without losing active constraints.
+
+[Baixar pacote ZIP](kits/budget-agent-context.zip) · [Inferência e Context Engineering](inferencia.qmd)
+
+Pedido de teste em inglês — *Reduce an 8000-token session.*
+
+## evaluate-agent-retrieval {#evaluate-agent-retrieval}
+
+Diagnose unsupported RAG answers and compare indexing, ranking or bounded search changes on labelled queries.
+
+[Baixar pacote ZIP](kits/evaluate-agent-retrieval.zip) · [RAG da indexação à resposta](rag.qmd)
+
+Pedido de teste em inglês — *Find why an obsolete deadline was cited.*
+
+## specify-agent-tools {#specify-agent-tools}
+
+Design or review function calling and MCP tool contracts when selection, arguments, side effects or retries are ambiguous.
+
+[Baixar pacote ZIP](kits/specify-agent-tools.zip) · [Ferramentas, function calling e MCP](tools.qmd)
+
+Pedido de teste em inglês — *Specify a draft saver.*
+
+## govern-agent-memory {#govern-agent-memory}
+
+Design scoped agent memory, retention and correction when information may persist across tasks or sessions.
+
+[Baixar pacote ZIP](kits/govern-agent-memory.zip) · [Memória, validade e esquecimento](memoria.qmd)
+
+Pedido de teste em inglês — *Remember report language per project.*
+
+## coordinate-agent-team {#coordinate-agent-team}
+
+Decide whether to split work among agents and specify delegation, handoffs and integration where tasks share state.
+
+[Baixar pacote ZIP](kits/coordinate-agent-team.zip) · [Coordenação entre agentes](equipes.qmd)
+
+Pedido de teste em inglês — *Compare independent calls for applications.*
+
+## optimize-agent-policy {#optimize-agent-policy}
+
+Select and evaluate prompt, demonstration or weight optimization when an agent has a measured recurring failure.
+
+[Baixar pacote ZIP](kits/optimize-agent-policy.zip) · [Otimizar contexto ou pesos](otimizacao.qmd)
+
+Pedido de teste em inglês — *Improve exception classification.*
+
+## curate-agent-data {#curate-agent-data}
+
+Build or review trajectory datasets and resettable environments for imitation, interactive learning or evaluation.
+
+[Baixar pacote ZIP](kits/curate-agent-data.zip) · [Trajetórias e ambientes executáveis](dados.qmd) · [Qualidade, diversidade e learnability](curadoria.qmd)
+
+Pedido de teste em inglês — *Curate 100 synthetic questions.*
+
+## design-agent-evals {#design-agent-evals}
+
+Build a reproducible agent benchmark or Harbor-style trial protocol with explicit stopping rules and independent grading.
+
+[Baixar pacote ZIP](kits/design-agent-evals.zip) · [Como desenhar um benchmark](benchmarks.qmd) · [Terminal-Bench e Harbor na prática](terminal-bench.qmd)
+
+Pedido de teste em inglês — *Evaluate a campus consolidation job.*
+
+## calibrate-agent-judge {#calibrate-agent-judge}
+
+Calibrate an LLM grader against human labels and distinguish pass@k from pass^k for repeated trials.
+
+[Baixar pacote ZIP](kits/calibrate-agent-judge.zip) · [Juízes, viés e consistência](juizes.qmd)
+
+Pedido de teste em inglês — *Assess repeated draft quality.*
+
+## bound-agent-actions {#bound-agent-actions}
+
+Define defensive authority boundaries, privacy rules and human approval for agents that read external content or create effects.
+
+[Baixar pacote ZIP](kits/bound-agent-actions.zip) · [Autoridade, privacidade e guardrails](seguranca.qmd)
+
+Pedido de teste em inglês — *Restrict an assistant to draft preparation.*
+
+## evaluate-coding-harness {#evaluate-coding-harness}
+
+Compare coding agent interfaces or verify a proposed repair with isolated reproduction, regression checks and a reviewed diff.
+
+[Baixar pacote ZIP](kits/evaluate-coding-harness.zip) · [Coding agents e a interface de trabalho](codigo.qmd)
+
+Pedido de teste em inglês — *Evaluate a locale parser fix.*
+
+## triage-agent-errors {#triage-agent-errors}
+
+Turn plateauing prototypes or production failures into prioritized experiments and regression cases.
+
+[Baixar pacote ZIP](kits/triage-agent-errors.zip) · [Andrew Ng e a passagem do protótipo à operação](andrew-ng.qmd)
+
+Pedido de teste em inglês — *Prioritize eight failures in forty comparisons.*

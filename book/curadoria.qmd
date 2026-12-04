@@ -1,0 +1,51 @@
+# Qualidade, diversidade e learnability
+
+[Lecture 11 · CS329Z]{.kicker}
+
+Mil paráfrases da mesma pergunta podem ocupar quase todo o treino e reaparecer no teste. A primeira unidade de curadoria é a família da tarefa.
+
+Comece conferindo o alinhamento entre enunciado e verificador. Execute uma solução conhecida, uma alternativa válida e um controle incompleto. Um requisito oculto produz falso negativo. Um verificador permissivo aceita resultados sem o trabalho esperado. Isole o estado inicial de artefatos da solução e descarte tarefas sem direitos de uso.
+
+Filtre em camadas, como nos processos de geração e curadoria discutidos com APIGen. Valide formato, faça replay, confira semântica e agrupe duplicatas. Inspecione amostras rejeitadas para detectar perda de casos raros. Use dupla anotação em casos ambíguos e documente como os desacordos foram resolvidos.
+
+## Dificuldade depende da política
+
+*Learnability* descreve quanto sinal uma tarefa oferece ao aprendiz atual. Em RL com comparação dentro de grupos, sucessos e falhas no mesmo pedido podem ser mais informativos que recompensas constantes. Uma taxa intermediária também pode indicar instabilidade do ambiente. Repita a solução de referência antes de atribuir dificuldade ao agente.
+
+```{mermaid}
+flowchart TD
+Bruto --> Direitos --> Formato --> Replay --> Diversidade --> Revisão
+Replay -->|instável| Quarentena
+Revisão --> Partições
+```
+
+|Observação|Hipótese|Decisão|
+|---|---|---|
+|Sempre acerta|Saturação|Manter sentinelas de regressão|
+|Às vezes acerta|Sinal ou ruído|Repetir controles|
+|Sempre erra|Tarefa difícil ou inválida|Revisar referência|
+|Muitos equivalentes|Baixa diversidade|Agrupar antes do split|
+
+## O que uma rejeição ensina
+
+Uma trajetória com JSON inválido pode ser inadequada para imitação direta e ainda útil para diagnosticar a interface. Uma falha de ambiente merece uma fila própria. Registre o motivo da exclusão por finalidade, para não converter todo erro de infraestrutura em rótulo negativo do agente.
+
+Em tarefas de manutenção de software, prepare uma fotografia do projeto coerente com a data do pedido, sem a solução futura. Verifique se a dificuldade permanece depois de remover artefatos acidentais. Um salto inexplicado de desempenho pede auditoria da proveniência dos dados.
+
+## Aplicação comentada
+
+Monte um conjunto pequeno e direcionado para depuração e outro representativo para estimar desempenho. A ideia de *less is more* merece teste por ablação. Compare amostras de mesmo tamanho com e sem curadoria, depois varie volume. Relate cobertura, taxa de replay, desacordo e distribuição por origem. Uma média em dados só de falhas exagera a frequência delas no uso real.
+
+## Exercício
+
+Um lote tem 90 consultas de prazo e dez de exceção. Após deduplicar há três famílias de prazo e oito de exceção. Como dividir?
+
+::: {.callout-tip collapse="true"}
+## Conferir uma solução
+
+Mantenha cada família em uma única partição e reporte a escassez de famílias de prazo. Busque origens novas. Para estimar uso, preserve ou repondere a prevalência original. Para diagnóstico, mostre também resultados por família.
+:::
+
+## Para aprofundar
+
+[Vídeo](https://youtu.be/y2cwbmOy12U) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf) · [Referências da sessão](referencias.qmd#fonte-curadoria) · [Aplicar a skill `curate-agent-data`](pratica.qmd#curate-agent-data)

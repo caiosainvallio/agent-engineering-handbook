@@ -1,0 +1,52 @@
+# Guia de leitura {.unnumbered}
+
+::: {.hero}
+[MANUAL DE CAMPO  /  CS329Z]{.eyebrow}
+
+[Da primeira decisão ao teste de produção]{.headline}
+
+Como saber se um agente precisa de mais contexto, de uma ferramenta melhor ou de menos autonomia? Acompanhe um assistente de editais da primeira consulta à avaliação do resultado.
+
+[Explorar as 17 sessões](mapa.qmd){.cta} [Ir ao laboratório](laboratorio.qmd){.cta}
+:::
+
+## Escolha um percurso
+
+::: {.paths}
+::: {.path}
+[01 / PROJETAR]{.eyebrow}
+
+### Quem controla a execução?
+
+Comece pelos [fundamentos](fundamentos.qmd), escolha um [padrão](padroes.qmd) e defina [autoridade e limites](seguranca.qmd).
+:::
+::: {.path}
+[02 / DIAGNOSTICAR]{.eyebrow}
+
+### Por que a resposta falhou?
+
+Isole [recuperação](rag.qmd), [contexto](inferencia.qmd) e [memória](memoria.qmd). Priorize a correção com a [análise de erros](andrew-ng.qmd).
+:::
+::: {.path}
+[03 / MEDIR]{.eyebrow}
+
+### A mudança vale o custo?
+
+Desenhe o [benchmark](benchmarks.qmd), calibre o [juiz](juizes.qmd) e confira a execução com [Terminal-Bench e Harbor](terminal-bench.qmd).
+:::
+::: {.path}
+[04 / APLICAR]{.eyebrow}
+
+### O que levar ao projeto?
+
+Abra a [biblioteca de 13 skills](pratica.qmd). Cada pacote inclui um procedimento, um modelo de decisão e um exemplo.
+:::
+:::
+
+## Um caso para acompanhar
+
+Dois campi publicam editais. Uma retificação muda um prazo. O assistente deve identificar a versão vigente, citar a regra e salvar somente um rascunho quando autorizado. Uma boa resposta pode consistir em pedir o campus. Uma execução só termina quando existe evidência do resultado ou uma pendência explícita.
+
+Leia cada diagrama de cima para baixo, use a tabela para escolher uma intervenção e tente o exercício antes de abrir a solução. O [glossário](glossario.qmd) e as [referências](referencias.qmd) servem para consulta.
+
+Síntese independente em português brasileiro. O [mapa de cobertura](mapa.qmd) registra escopo, numeração e limites das fontes.
