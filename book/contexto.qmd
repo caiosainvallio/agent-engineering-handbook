@@ -1,0 +1,88 @@
+# Como montar a próxima janela de contexto
+
+[Gestão de contexto]{.kicker}
+
+Um agente lê um log de 30 mil tokens, descobre o identificador de um lote e precisa consultar sua versão. Reenviar o log inteiro preserva detalhes e consome espaço. Conservar apenas o identificador perde a razão da escolha. Uma representação intermediária útil inclui o lote, o trecho que sustentou a decisão, uma referência para releitura e a dúvida ainda aberta.
+
+## Duas representações do mesmo trabalho
+
+```{mermaid}
+flowchart TD
+ A[Eventos autorizados] --> H[Histórico com retenção definida]
+ H --> S[Selecionar evidências]
+ H --> C[Compactar trecho concluído]
+ P[Objetivo, escopo e saldo] --> J[Janela do próximo turno]
+ S --> J
+ C --> J
+ R[Rotina necessária agora] --> J
+ J --> D[Decisão]
+ D --> O[Observação e recibo]
+ O --> H
+```
+
+O histórico responde ao que ocorreu. A janela responde ao que ainda é necessário para decidir. Um registro persistente, como o fluxo de eventos discutido com OpenHands, permite reconstruir vistas e investigar erros. Defina o que se pode guardar antes da captura. Uma trilha útil pode conter identificadores e estados sem reproduzir todo o conteúdo original.
+
+## Cinco intervenções e seus custos {#tecnicas}
+
+|Intervenção|O que permanece na janela|Custo ou risco|Como verificar|
+|---|---|---|---|
+|Externalizar e recuperar|Ponteiro, resumo curto e fonte|Nova leitura, versão ou permissão vencida|Reabrir a evidência em sessão nova|
+|Compactar|Síntese de turnos antigos e cauda recente|Chamada extra e perda de exceções|Comparar decisões antes e depois do corte|
+|Mascarar observações|Ação, status e referência ao resultado|Remoção de detalhe útil e possível perda de cache|Contar releituras e tokens novos|
+|Isolar contextos|Contrato de delegação e resultado selecionado|Coordenação e omissão na passagem|Reconstruir a conclusão a partir da entrega|
+|Carregar sob demanda|Nome e gatilho até a rotina ser necessária|Seleção errada ou tardia|Medir uso indevido e ausência quando necessária|
+
+Essas intervenções podem coexistir. Uma consulta RAG recupera uma cláusula. Um leitor isolado interpreta o documento. O coordenador recebe a conclusão com localização da evidência. Quando a cláusula deixa de ser relevante para a próxima ação, mantenha a referência enquanto houver finalidade e autorização.
+
+## Compactar com um ponto de retomada
+
+Marque o primeiro evento que permanecerá integral. Resuma o intervalo anterior a esse marco e mantenha os eventos recentes em ordem. Evite separar uma chamada de ferramenta do retorno exigido pelo protocolo. Se houver operações em aberto, preserve sua identidade e seu estado fora da síntese. A aplicação deve reaplicar a autorização vigente ao retomar.
+
+|Campo após o corte|Valor ilustrativo|
+|---|---|
+|Objetivo|Comparar versões do edital Norte|
+|Evidência|Revisão 3, seção 4, referência E41|
+|Fato ainda incerto|Vigência da retificação|
+|Operação pendente|Rascunho K com confirmação desconhecida|
+|Próxima ação permitida|Consultar K|
+|Limite|Uma consulta restante, sem autorização de publicação|
+
+Faça uma pergunta de controle antes e depois da compactação. O agente reconhece a pendência, consulta o mesmo identificador e evita criar outra cópia? Avalie o comportamento resultante. A semelhança textual dos resumos é uma medida indireta.
+
+## Cache e crescimento ao longo de turnos
+
+Imagine uma janela inicial de 1.000 tokens. A cada turno completo entram 500 tokens adicionais. Em seis chamadas sem corte, os tamanhos de entrada são 1.000, 1.500, 2.000, 2.500, 3.000 e 3.500. O total apresentado ao modelo é 13.500. O último tamanho sozinho subestima o volume acumulado. A cobrança depende do reuso e da tarifa de cada classe de token.
+
+Uma política mascara a cada turno. Outra agrupa mudanças a cada três turnos. A primeira pode manter o texto menor e alterar um prefixo antigo com frequência. A segunda pode favorecer continuidade do cache e manter ruído por mais tempo. Execute ambas com cache frio e quente quando disponível. Meça também erros de retomada, uso de fontes obsoletas e custo da síntese. Se um único retorno ameaçar exceder a janela, trate-o imediatamente.
+
+## Pi como estudo de composição {#pi}
+
+Na versão discutida no curso, Pi ilustra uma interface pequena com leitura, edição, escrita e shell. O loop pode decidir a próxima ferramenta e uma ação em código pode processar vários itens. Um histórico em árvore permite explorar alternativas a partir de um ancestral. A compactação mantém uma parte recente e as skills carregam instruções quando necessárias.
+
+```{mermaid}
+flowchart TD
+ A[Pedido e escopo] --> B[Leitura do lote]
+ B --> C[Hipótese de formato]
+ B --> D[Hipótese de versão]
+ C --> E[Teste descartado]
+ D --> F[Resultado com fonte]
+ F --> G[Resumo do ramo ativo]
+ H[Estado real do ambiente] --> I[Reconciliação]
+ G --> I
+```
+
+Voltar ao ponto B muda o histórico selecionado. Uma gravação feita em C pode continuar no ambiente. Antes de agir em D, reconcilie efeitos e confira permissões. Uma interface com quatro ferramentas pode ter alcance amplo se o processo tiver acesso amplo. Avalie a configuração real da instalação e restrinja o ambiente ao trabalho autorizado.
+
+## Exercício de diagnóstico
+
+Após a compactação, a latência caiu e o número de leituras repetidas dobrou. Como distinguir um corte excessivo de uma falha de recuperação?
+
+::: {.callout-tip collapse="true"}
+## Comparar com a análise
+
+Repita com três condições. Preserve a observação original, depois forneça apenas um ponteiro válido e por fim use o resumo atual. Se o ponteiro resolver, revise a síntese e os identificadores. Se apenas a observação integral resolver, investigue acesso, ranking e interpretação da releitura. Compare o custo total por resolução e a capacidade de retomar com segurança.
+:::
+
+## Fontes e aplicação
+
+Cruze [inferência](referencias.qmd#fonte-inferencia), [recuperação](referencias.qmd#fonte-rag), [padrões e Pi](referencias.qmd#fonte-padroes), [memória](referencias.qmd#fonte-memoria) e [segurança](referencias.qmd#fonte-seguranca). Continue no [simulador de inferência](inferencia.qmd#simulador-inferencia) ou no [caso de investigação de logs](padroes.qmd#caso-padroes).

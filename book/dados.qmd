@@ -1,6 +1,6 @@
 # Trajetórias e ambientes executáveis
 
-[Lecture 10 · CS329Z]{.kicker}
+[Dados, avaliação e otimização]{.kicker}
 
 Uma demonstração mostra o caminho que funcionou. Para aprender o que teria acontecido após uma escolha diferente, é preciso poder voltar ao estado inicial.
 
@@ -43,6 +43,62 @@ Um evento sintético pode ser pequeno.
 
 Guarde o estado inicial junto à fixture. Faça replay a partir dele e compare o estado final, tolerando diferenças irrelevantes como ordem de campos. Um clique de aprovação isolado é um sinal fraco se a interface não permitia corrigir o texto.
 
+## O que uma trajetória sintética consegue provar?
+
+Na discussão sobre AgentTrek, um tutorial fornece mais que uma lista de cliques. Seus pré-requisitos descrevem o estado necessário para começar. Uma agenda precisa existir e estar acessível. Sem esse preparo, uma demonstração pode falhar antes da primeira decisão relevante.
+
+A síntese offline, ilustrada por Synatra, converte descrições em sequências no espaço de ações sem depender de uma sessão real para cada exemplo. Isso facilita gerar variedade, mas a plausibilidade textual deixa em aberto se a transição funciona. Já na síntese reversa, um caminho executado demonstra alcançabilidade naquele ambiente. Ainda falta estabelecer se alguém pediria aquele resultado e se o pedido admite alternativas.
+
+Escolha o tipo de evidência pelo uso. Uma demonstração sintética pode ensinar formato. Uma referência de avaliação exige que instrução, estado inicial e condição final sejam compatíveis. Uma tarefa interativa para RL precisa, ainda, reagir a desvios do caminho demonstrado.
+
+## Do tutorial a uma tarefa de agenda {#caso-dados}
+
+[Estudo de caso · dados ilustrativos]{.kicker}
+
+O tutorial ensina a mover uma reunião. Transforme-o em um pedido natural para adiar em meia hora a única reunião de revisão de amanhã, preservando duração e participantes. Fixe data de referência, fuso e agenda fictícia. Inclua outro evento com nome parecido para que selecionar o primeiro resultado seja uma estratégia insuficiente.
+
+```{mermaid}
+flowchart TD
+ T[Tutorial] --> P[Extrair pré-requisitos]
+ P --> F[Montar agenda inicial]
+ F --> D[Executar demonstração]
+ F --> A[Executar rota alternativa]
+ D --> V[Comparar estados finais]
+ A --> V
+ V --> Q{Mesmo efeito válido?}
+ Q -->|Sim| S[Separar por família]
+ Q -->|Não| R[Revisar tarefa ou referência]
+```
+
+::: {.leitura}
+As duas execuções partem de cópias independentes. Se a segunda herdar o calendário já alterado, um adiamento duplo pode parecer uma falha da estratégia.
+:::
+
+### Registre o que era conhecido em cada passo
+
+|Momento|Entrada visível|Alvo ou verificação|
+|---|---|---|
+|Antes da busca|Pedido, relógio e ferramentas|Escolher como localizar a reunião|
+|Depois da busca|Dois eventos e seus campos permitidos|Resolver a identidade|
+|Depois da escrita|Recibo e revisão|Conferir o estado final|
+|Após a execução|Agenda inicial e final completas no avaliador|Verificar mudança mínima|
+
+Evite inserir no primeiro exemplo supervisionado o identificador que só aparece na segunda observação. Esse vazamento costuma surgir ao transformar o log completo em pares de entrada e ação. Construa a entrada a partir do prefixo disponível naquele instante.
+
+Gere uma variante ambígua com duas reuniões igualmente compatíveis e aceite uma pergunta de esclarecimento. Gere outra em que o novo horário conflita com um compromisso e declare a política de conflito. Mantenha todas as variantes próximas na mesma partição. Para testar transferência, reserve também um formato de interface diferente.
+
+### Experimente outra condição
+
+O agente treinado em uma interface perde desempenho quando os nomes dos botões mudam. Como separar memorização visual de erro de planejamento?
+
+::: {.callout-note collapse="true"}
+## Comparar com a análise
+
+Repita a tarefa com o mesmo estado e ações abstratas, variando apenas os rótulos. Depois forneça uma representação estruturada dos eventos. Se a seleção se recuperar, investigue percepção e mapeamento da interface. Se continuar errada, examine interpretação do pedido e política.
+:::
+
+A [retomada de aprovações](frameworks.qmd#caso-frameworks) acrescenta uma mudança concorrente ao mesmo ambiente.
+
 ## Exercício
 
 Converta uma demonstração de consulta a edital em ambiente com duas estratégias válidas.
@@ -54,5 +110,11 @@ Prepare duas versões e uma retificação. Permita busca direta ou navegação p
 :::
 
 ## Para aprofundar
+
+**Conexões com outras fontes do curso**
+
+[Qualidade, diversidade e learnability](referencias.qmd#fonte-curadoria) · [Como desenhar um benchmark](referencias.qmd#fonte-benchmarks)
+
+**Material principal e aplicação**
 
 [Vídeo](https://youtu.be/HbgZFwWj4vY) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf) · [Referências da sessão](referencias.qmd#fonte-dados) · [Aplicar a skill `curate-agent-data`](pratica.qmd#curate-agent-data)

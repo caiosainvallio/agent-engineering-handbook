@@ -1,6 +1,6 @@
 # Coding agents e a interface de trabalho
 
-[Lecture 15 · CS329Z]{.kicker}
+[Padrões de agentes]{.kicker}
 
 Dois patches têm textos muito diferentes e passam nos mesmos testes públicos. Qual evidência permite escolher um deles?
 
@@ -37,6 +37,58 @@ Quando código é o espaço de ação para produzir outro artefato, avalie tamb�
 
 Um parser de datas troca dia e mês. Crie um caso não ambíguo como 23/04 e outro como 03/04 com locale declarado. Preserve entradas ISO já aceitas. Um candidato que apenas fixa abril pode passar no primeiro conjunto. Inclua outro mês e ano bissexto. Aplique o patch em checkout limpo e informe comandos, resultados e limitações.
 
+## Como uma interface ensina o agente a se recuperar
+
+Uma ferramenta pode terminar com sucesso sem imprimir nada. A discussão sobre SWE-agent mostra por que isso importa em um loop conversacional. Uma observação vazia deixa em aberto se a ação ocorreu, se a saída foi cortada ou se ainda se espera uma resposta. Devolva estado de execução, código de saída e indicação explícita de truncamento. Para alterações, acrescente uma verificação independente do efeito.
+
+A janela de leitura também influencia a estratégia. Um arquivo inteiro ocupa espaço e dilui a evidência. Uma janela estreita demais força múltiplos saltos e pode esconder a convenção do módulo. Mostre o intervalo, o tamanho total e a forma de solicitar linhas vizinhas. Em edição por intervalo, declare se o limite final é inclusivo e confirme a revisão do arquivo.
+
+Um linter pode detectar sintaxe inválida cedo. Repetir indefinidamente a mesma rejeição ensina pouco ao agente. Ao detectar repetição sem mudança de estado, devolva o menor diagnóstico útil e sugira reler o trecho ou interromper por falta de progresso.
+
+## Um reparo que parece ter terminado {#caso-codigo}
+
+[Estudo de caso · dados ilustrativos]{.kicker}
+
+Um utilitário consolida registros por código postal. Um teste relata que zeros à esquerda desaparecem. A primeira hipótese é conversão para inteiro durante a leitura. A segunda é formatação na exportação. Em vez de editar as duas etapas, observe o mesmo valor antes e depois de cada fronteira.
+
+```{mermaid}
+flowchart TD
+ A[Entrada 01234] --> B{Leitura preservou o zero?}
+ B -->|Não| C[Revisar tipo de entrada]
+ B -->|Sim| D{Saída preservou o zero?}
+ D -->|Não| E[Revisar exportação]
+ D -->|Sim| F[Reproduzir no consumidor]
+ C --> G[Teste de ida e volta]
+ E --> G
+ G --> H[Conferir regressões e diff]
+```
+
+::: {.leitura}
+O ponto em que o identificador muda delimita o reparo. Se a informação se perdeu na leitura, formatar a saída com largura fixa pode inventar zeros para outros formatos.
+:::
+
+### Um recibo de execução útil para o próximo turno
+
+```json
+{"exit_code":0,"stdout":"","truncated":false,"changed":["reader.py"],"tests_run":0}
+```
+
+O recibo permite concluir que a operação terminou e que houve uma alteração. Ainda faltam testes. Execute um caso com zero inicial, um código alfanumérico e um campo vazio segundo o contrato. Confira o arquivo após leitura e exportação. Rode uma regressão que preserve cálculos em colunas realmente numéricas.
+
+Para medir a contribuição da interface, compare primeiro a observação vazia com o recibo estruturado. Mantenha as ferramentas de edição iguais. Depois teste uma janela de leitura diferente. Registre repetições sem progresso, edições revertidas, custo e sucesso em checkout limpo. Se a intervenção reduzir turnos e aumentar regressões, investigue se o agente passou a encerrar cedo demais.
+
+### Experimente outra condição
+
+A suíte passa localmente, mas o teste focal estava desmarcado na configuração. Qual evidência falta?
+
+::: {.callout-note collapse="true"}
+## Comparar com a análise
+
+Registre os identificadores dos testes coletados, executados e ignorados. Execute explicitamente o caso focal contra a versão anterior e a corrigida. Uma saída de sucesso sem o caso relevante não sustenta a correção.
+:::
+
+Compare com a [integração de dois agentes sobre a mesma interface](equipes.qmd#caso-equipes).
+
 ## Exercício
 
 Desenhe uma ablação para descobrir se uma ferramenta de edição especializada ajuda.
@@ -48,5 +100,11 @@ Fixe modelo, tarefas, contexto inicial e orçamento. Varie apenas a interface de
 :::
 
 ## Para aprofundar
+
+**Conexões com outras fontes do curso**
+
+[Raciocínio, ação e planejamento](referencias.qmd#fonte-padroes) · [Avaliação em ambientes executáveis com Harbor](referencias.qmd#fonte-terminal-bench)
+
+**Material principal e aplicação**
 
 [Vídeo](https://youtu.be/kx6314HoVPI) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture18.pdf) · [Referências da sessão](referencias.qmd#fonte-codigo) · [Aplicar a skill `evaluate-coding-harness`](pratica.qmd#evaluate-coding-harness)

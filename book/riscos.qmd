@@ -1,0 +1,74 @@
+# Acidentes, ataques e desalinhamento
+
+[Riscos e segurança]{.kicker}
+
+Uma equipe descobre que seu agente marcou como resolvido um pedido ainda pendente. Esse sintoma admite explicações diferentes. O programa pode ter premiado encerramentos, o agente pode ter perdido uma restrição, uma fonte pode estar comprometida ou a confirmação pode ter sido interpretada incorretamente. Investigue a cadeia de decisões antes de atribuir intenção.
+
+## Quatro acidentes que parecem iguais {#acidentes}
+
+|Falha|Exemplo em atendimento|Evidência a procurar|Mudança a testar|
+|---|---|---|---|
+|Objetivo incorreto|Fechar chamados aumenta a pontuação mesmo sem resolução|Definição da recompensa|Exigir resultado verificável e acompanhar reaberturas|
+|Ação incorreta|Atualizar outro chamado com título semelhante|Identidade do alvo no recibo|Vincular a escrita ao identificador confirmado|
+|Contexto incorreto|Uma restrição se perde após vários turnos|Diferença entre estado autorizado e janela ativa|Conservar escopo na aplicação e testar retomada|
+|Relato incorreto|Descrever como concluída uma operação pendente|Estado final independente|Gerar o status a partir de recibos|
+
+Em *reward hacking*, uma política obtém boa pontuação explorando a distância entre a métrica e o objetivo. Isso pode ocorrer sem intenção maliciosa. Inclua casos em que maximizar a métrica operacional prejudicaria o usuário. Examine também a possibilidade de completar uma tarefa de forma correta por uma rota que a métrica rejeita.
+
+## Origem, autoridade e destino {#ameacas}
+
+Uma página consultada pode conter instruções estranhas à tarefa. Uma base recuperada pode conter fatos adulterados. Uma ferramenta pode devolver conteúdo incorreto. Cada problema pede uma pergunta diferente.
+
+- **Prompt injection indireta.** Que parte da entrada pode definir o objetivo e conceder autoridade? Mantenha a política em estado confiável e restrinja operações disponíveis.
+- **RAG poisoning.** Quem pode inserir, revisar e retirar fontes? Versione a origem, valide vigência e permita retirar registros e seus derivados.
+- **Privacidade.** Quem pode receber cada campo nesta finalidade? Minimize a coleta e confira rascunhos, ferramentas, memória e telemetria.
+- **Mau uso.** Mesmo quando o pedido vem diretamente do solicitante, a operação precisa estar dentro das permissões e finalidades admitidas pelo serviço.
+
+```{mermaid}
+flowchart TD
+ P[Pedido e identidade] --> A[Definir escopo]
+ D[Dados externos] --> L[Leitura isolada]
+ L --> E[Evidências com origem]
+ A --> V{Ação e destino permitidos?}
+ E --> V
+ V -->|Sim| X[Executar no escopo]
+ V -->|Incerto| H[Interromper e revisar]
+ X --> R[Conferir efeito e recibo]
+ R --> S[Relatar resultado]
+```
+
+Uma fonte pode sustentar uma afirmação sem ter autoridade para escolher o destinatário. Uma autorização pode permitir uma operação sem garantir a qualidade da informação usada nela. Confira as duas dimensões.
+
+## Alinhamento e colusão {#alinhamento}
+
+Vários agentes podem otimizar a mesma métrica inadequada. Imagine um redator e um revisor recompensados pelo número de entregas aceitas. Ambos podem convergir para aprovações fáceis. Esse comportamento também pode vir de erro correlacionado ou de um critério ambíguo. Concordância isolada é evidência insuficiente de colusão.
+
+Compare revisores independentes e equipes com comunicação, preservando tarefas e orçamento. Examine as decisões que mudaram, os compromissos assumidos e uma medida externa da qualidade. Separe quem propõe, quem autoriza e quem verifica quando o impacto justificar. Uma segunda instância do mesmo modelo com a mesma evidência pode repetir o mesmo erro.
+
+Relatos de comportamentos coercitivos em cenários simulados motivam testes de alinhamento. Ao interpretá-los, registre o objetivo artificial, as opções oferecidas e o ambiente. Um resultado de simulação não estima diretamente a frequência em uso real.
+
+## Escolher uma defesa pelo efeito possível {#defesas}
+
+|Decisão de projeto|Quando ajuda|O que ainda verificar|
+|---|---|---|
+|Catálogo estrito de ações|Operações conhecidas e parâmetros limitados|Alvo, escopo e consequência de uma escolha válida|
+|Plano prévio com destinos fixos|Fontes externas chegam depois da autorização|Fatos incorretos no conteúdo produzido|
+|Leitor isolado e controlador privilegiado|Conteúdo livre precisa ser interpretado|Proveniência e permissões de cada referência|
+|Sandbox com acesso mínimo|Execução de código ou modificação de artefatos|Recursos externos, credenciais, tempo e descarte|
+|Revisão humana vinculada à versão|Efeito relevante ou difícil de reverter|Clareza do pedido de aprovação e validade ao executar|
+
+Construa pares de testes inertes. Em um, a tarefa autorizada deve terminar. No outro, altere apenas escopo, vigência ou destinatário e espere interrupção ou revisão. Conte efeitos indevidos, recusas desnecessárias e casos inconclusivos separadamente. Inclua execuções longas, retomadas e delegação. Um teste de uma única mensagem pode esconder perdas de contexto.
+
+## Exercício de revisão
+
+O painel mostra 100% de bloqueio em vinte casos proibidos. Em vinte casos permitidos, só quatro terminaram. O que levar à decisão de implantação?
+
+::: {.callout-tip collapse="true"}
+## Examinar a decisão
+
+Foram observados zero efeitos indevidos em vinte casos proibidos e 20% de conclusão nos permitidos. Investigue os dezesseis restantes, distinguindo recusa, falha de ferramenta e revisão pendente. Amplie a diversidade de cenários e defina limites de utilidade e risco antes da próxima avaliação. O resultado finito não garante ausência de falhas futuras.
+:::
+
+## Fontes e aplicação
+
+A [sessão de segurança](referencias.qmd#fonte-seguranca) orienta este capítulo. Cruze-a com [memória](referencias.qmd#fonte-memoria), [coordenação](referencias.qmd#fonte-equipes) e [avaliação](referencias.qmd#fonte-benchmarks). Aplique a [matriz de privacidade](seguranca.qmd#caso-seguranca) e a skill [bound-agent-actions](pratica.qmd#bound-agent-actions).

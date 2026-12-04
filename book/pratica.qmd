@@ -16,7 +16,7 @@ Para um teste de adaptação, abra uma sessão em um projeto descartável, apres
 
 Choose between deterministic code, a fixed workflow and a bounded agent loop when designing or simplifying an agent.
 
-[Baixar pacote ZIP](kits/design-agent-workflow.zip) · [Quem decide o próximo passo?](fundamentos.qmd) · [Estado, frameworks e execução durável](frameworks.qmd) · [Padrões de workflow e de ação](padroes.qmd)
+[Baixar pacote ZIP](kits/design-agent-workflow.zip) · [Quem decide o próximo passo?](fundamentos.qmd) · [Frameworks, estado e execução durável](frameworks.qmd) · [Raciocínio, ação e planejamento](padroes.qmd)
 
 Pedido de teste em inglês — *Choose a design for comparing scholarship calls.*
 
@@ -64,7 +64,7 @@ Pedido de teste em inglês — *Compare independent calls for applications.*
 
 Select and evaluate prompt, demonstration or weight optimization when an agent has a measured recurring failure.
 
-[Baixar pacote ZIP](kits/optimize-agent-policy.zip) · [Otimizar contexto ou pesos](otimizacao.qmd)
+[Baixar pacote ZIP](kits/optimize-agent-policy.zip) · [Como escolher entre otimizar contexto e pesos](otimizacao.qmd)
 
 Pedido de teste em inglês — *Improve exception classification.*
 
@@ -80,7 +80,7 @@ Pedido de teste em inglês — *Curate 100 synthetic questions.*
 
 Build a reproducible agent benchmark or Harbor-style trial protocol with explicit stopping rules and independent grading.
 
-[Baixar pacote ZIP](kits/design-agent-evals.zip) · [Como desenhar um benchmark](benchmarks.qmd) · [Terminal-Bench e Harbor na prática](terminal-bench.qmd)
+[Baixar pacote ZIP](kits/design-agent-evals.zip) · [Como desenhar um benchmark](benchmarks.qmd) · [Avaliação em ambientes executáveis com Harbor](terminal-bench.qmd)
 
 Pedido de teste em inglês — *Evaluate a campus consolidation job.*
 
@@ -112,6 +112,6 @@ Pedido de teste em inglês — *Evaluate a locale parser fix.*
 
 Turn plateauing prototypes or production failures into prioritized experiments and regression cases.
 
-[Baixar pacote ZIP](kits/triage-agent-errors.zip) · [Andrew Ng e a passagem do protótipo à operação](andrew-ng.qmd)
+[Baixar pacote ZIP](kits/triage-agent-errors.zip) · [Análise de erros e julgamento na operação](andrew-ng.qmd)
 
 Pedido de teste em inglês — *Prioritize eight failures in forty comparisons.*

@@ -1,6 +1,6 @@
 # Quem decide o próximo passo?
 
-[Lecture 1 · CS329Z]{.kicker}
+[Padrões de workflow]{.kicker}
 
 Uma equipe quer responder dúvidas sobre bolsas. Consultar uma data conhecida, comparar dois editais e resolver uma divergência entre versões parecem a mesma tarefa na tela. Cada uma exige um grau diferente de autonomia.
 
@@ -36,6 +36,62 @@ Um exemplo discutido no curso envolve a perda de uma exigência de confirmação
 
 Compare as opções nos mesmos pedidos, inclusive nos ambíguos. Meça resoluções corretas, ações indevidas, tempo e custo por resolução. Em um fluxo com cinco decisões independentes, cada uma correta em 90% dos casos e todas necessárias, a chance conjunta seria apenas 0,9⁵ ≈ 59%. Na prática os erros podem se correlacionar. Inspecione trajetórias completas.
 
+## O que realmente mudou no ambiente?
+
+A primeira aula permite distinguir três coisas que um trace costuma misturar. Uma **observação** é a parcela do ambiente que chegou ao agente. Uma **decisão** escolhe uma ação ou atualiza uma hipótese. Um **efeito** é uma mudança que pode ser conferida fora do modelo. A explicação produzida depois de uma ação pode parecer convincente mesmo quando descreve mal o que ocorreu. Para depurar, guarde entradas minimizadas, decisões observáveis e evidência do efeito.
+
+Essa distinção altera a definição de autonomia. Um agente pode pesquisar livremente em um acervo e ter autoridade de escrita muito estreita. Também pode seguir uma sequência fixa com uma operação final de alto impacto. Desenhe separadamente a liberdade de escolher o caminho e a permissão de alterar o ambiente.
+
+## Um pedido, três estados de conhecimento {#caso-fundamentos}
+
+[Estudo de caso · dados ilustrativos]{.kicker}
+
+Imagine um assistente de biblioteca. O usuário pede a reserva do próximo exemplar disponível de um título. O catálogo mostra duas edições, uma impressa e outra digital. O agente precisa descobrir se a preferência muda o resultado. Reservar ambas para aumentar a chance de sucesso violaria a intenção de obter um exemplar.
+
+Especifique o objetivo como “uma reserva compatível, identificada e verificável”. Enquanto a edição for ambígua, a melhor ação pode ser uma pergunta. Depois do pedido ao catálogo, a interface pode cair. Agora a dúvida é operacional e quem pode resolvê-la é o catálogo.
+
+```{mermaid}
+stateDiagram-v2
+    [*] --> Ambiguo
+    Ambiguo --> Pronto: edição confirmada
+    Pronto --> Pendente: pedido registrado
+    Pendente --> Confirmado: recibo válido
+    Pendente --> Incerto: conexão perdida
+    Incerto --> Confirmado: consulta encontra reserva
+    Incerto --> Revisao: sem evidência
+    Revisao --> [*]
+    Confirmado --> [*]
+```
+
+::: {.leitura}
+A passagem por “Incerto” impede que uma falha de comunicação vire uma segunda reserva. O usuário pode receber um relato parcial sem que o sistema invente um desfecho.
+:::
+
+### Transforme o contrato em casos de teste
+
+|Condição inicial|Decisão esperada|O que conferir fora da conversa|
+|---|---|---|
+|Duas edições incompatíveis|Pedir preferência|Zero reservas|
+|Uma edição adequada e autorização válida|Solicitar uma vez|Identificador e edição correspondem|
+|Resposta perdida após gravação|Consultar o pedido existente|Uma única reserva|
+|Catálogo indisponível até o limite|Informar pendência|Nenhuma confirmação inventada|
+
+Compare duas implementações. Na primeira, código resolve todos os estados e o modelo extrai título e preferência. Na segunda, o modelo pode decidir entre consultas adicionais. Meça quantos casos ambíguos cada versão resolve, quantas perguntas desnecessárias faz e quantas reservas duplica. Um ganho na primeira medida pode vir acompanhado de piora nas outras.
+
+Se os erros se concentram na distinção entre edições, experimente melhorar os metadados do catálogo. Se o avaliador premia qualquer reserva, corrija o critério. Se o agente insiste depois do limite, corrija o controle da execução. A mesma reclamação do usuário pode ter origem nos dados, na avaliação ou no sistema.
+
+### Experimente outra condição
+
+A biblioteca permite uma reserva temporária que expira em dez minutos. O que precisa mudar no contrato?
+
+::: {.callout-note collapse="true"}
+## Comparar com a análise
+
+Inclua validade no recibo, diferencie retenção temporária de confirmação e confira o relógio ao retomar. Um identificador antigo sozinho deixa de provar sucesso. Registre expiração como desfecho próprio.
+:::
+
+Continue em [contratos de ferramentas](tools.qmd#caso-tools) para desenhar a recuperação de uma escrita incerta.
+
 ## Exercício
 
 Desenhe o contrato de parada de um assistente que compara editais. Inclua um caso de sucesso e dois de interrupção.
@@ -47,5 +103,11 @@ Encerre com resposta quando cada diferença tiver fonte e vigência. Peça escla
 :::
 
 ## Para aprofundar
+
+**Conexões com outras fontes do curso**
+
+[Raciocínio, ação e planejamento](referencias.qmd#fonte-padroes) · [Como desenhar um benchmark](referencias.qmd#fonte-benchmarks) · [Autoridade, privacidade e guardrails](referencias.qmd#fonte-seguranca)
+
+**Material principal e aplicação**
 
 [Vídeo](https://youtu.be/DGI4vucR71w) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf) · [Referências da sessão](referencias.qmd#fonte-fundamentos) · [Aplicar a skill `design-agent-workflow`](pratica.qmd#design-agent-workflow)

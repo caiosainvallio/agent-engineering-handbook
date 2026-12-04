@@ -1,6 +1,6 @@
 # Memória, validade e esquecimento
 
-[Lecture 7 · CS329Z]{.kicker}
+[Gestão de contexto e memória]{.kicker}
 
 O usuário pediu concisão uma vez, durante uma emergência. O agente deve transformar esse episódio em preferência permanente?
 
@@ -37,6 +37,60 @@ Compare uma rotina recuperada com a execução sem ajuda em tarefas novas. Meça
 
 Registre a concisão como escolha daquela sessão. Se houver autorização para persistir uma preferência, armazene fonte, data, escopo e vencimento. Ao receber correção, invalide também resumos, índices e caches derivados. Uma política de exclusão precisa alcançar cópias recuperáveis. Compare com o sistema sem memória em sessões novas, medindo recuperação útil, uso indevido e fatos obsoletos.
 
+## Esquecer, arquivar e corrigir são operações diferentes
+
+No MemGPT discutido na sessão, uma fila mantém as mensagens recentes e desloca turnos antigos para armazenamento recuperável. Uma busca paginada no histórico pode localizar uma expressão exata. Um arquivo pesquisável por significado ajuda quando a formulação mudou. A escolha de qual memória consultar é parte da política do agente.
+
+Mover um turno para fora da janela libera espaço. Invalidar uma preferência muda o que pode orientar uma decisão. Excluir um dado envolve também cópias derivadas. Trate os três verbos separadamente na interface e nos testes.
+
+A consolidação em períodos ociosos antecipa trabalho. Se uma rotina ler duas preferências incompatíveis e produzir uma frase genérica, a consulta seguinte fica barata, mas a resposta perde o contexto de validade. Conserve referências às evidências permitidas e represente conflitos como pendências.
+
+## Qual regra valia quando o relatório foi entregue? {#caso-memoria}
+
+[Estudo de caso · dados ilustrativos]{.kicker}
+
+Uma equipe mudou a moeda padrão de seus relatórios. Em março, o padrão era real. Em 10 de abril, a equipe informou que a nova regra em euro valia desde 1º de abril. Há duas perguntas legítimas sobre um relatório emitido em 5 de abril. Qual regra é considerada válida hoje para aquela data? Qual informação estava disponível ao agente quando ele emitiu o relatório?
+
+```{mermaid}
+flowchart TD
+ Q[Pergunta sobre 5 de abril] --> T{Qual perspectiva?}
+ T -->|Auditar a emissão| A[Consultar o que era conhecido no dia 5]
+ T -->|Recalcular hoje| B[Aplicar a correção registrada no dia 10]
+ A --> R[Real]
+ B --> E[Euro]
+ R --> F[Explicar data e versão]
+ E --> F
+```
+
+::: {.leitura}
+A data de vigência e a data de registro respondem a perguntas distintas. Sobrescrever o valor anterior impede reconstruir a decisão com a informação disponível na época.
+:::
+
+Modele cada afirmação com entidade, atributo, valor, intervalo de vigência, instante de registro, origem e escopo. Ao corrigir, preserve a possibilidade de reconstrução apenas enquanto a política de retenção permitir. Se uma evidência precisar ser apagada, registre a limitação de auditoria sem reproduzir o conteúdo.
+
+### Separe a qualidade da lembrança da qualidade da resposta
+
+|Execução|Contexto fornecido|O que o contraste revela|
+|---|---|---|
+|Sem memória|Somente a pergunta|Quanto o agente presume por padrão|
+|Recuperação normal|Registros escolhidos pelo sistema|Desempenho observado|
+|Evidência ideal|Registros corretos com ambas as datas|Quanto resta de erro de interpretação|
+|Escopo vizinho|Mesma pergunta em outro projeto|Se a personalização atravessa fronteiras|
+
+Se a evidência ideal resolver o erro, examine filtros temporais e seleção. Se o erro persistir, esclareça qual relógio a pergunta usa. Em perguntas ambíguas, permita ao agente apresentar as duas leituras. Testes longos como os discutidos com LoCoMo e MemoryArena exigem esse cuidado ao atribuir uma falha à memória.
+
+### Experimente outra condição
+
+Uma consolidação noturna guardou apenas “usar euro”. O que deve acontecer depois da correção de escopo?
+
+::: {.callout-note collapse="true"}
+## Comparar com a análise
+
+Invalide o resumo, recalcule derivados a partir de fontes ainda autorizadas e teste novamente consultas atuais, históricas e de outro projeto. Se a origem se perdeu, suspenda o uso daquela preferência até confirmação.
+:::
+
+O [caso de investigação por hipóteses](padroes.qmd#caso-padroes) mostra como manter vistas distintas sobre os mesmos eventos.
+
 ## Exercício
 
 Projete um teste com dois projetos do mesmo usuário e uma correção em apenas um deles.
@@ -48,5 +102,11 @@ Defina português em A e inglês em B. Altere A para espanhol. Consulte ambos ap
 :::
 
 ## Para aprofundar
+
+**Conexões com outras fontes do curso**
+
+[Inferência e Context Engineering](referencias.qmd#fonte-inferencia) · [Autoridade, privacidade e guardrails](referencias.qmd#fonte-seguranca)
+
+**Material principal e aplicação**
 
 [Vídeo](https://youtu.be/qh5tP6PBZ6U) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf) · [Referências da sessão](referencias.qmd#fonte-memoria) · [Aplicar a skill `govern-agent-memory`](pratica.qmd#govern-agent-memory)

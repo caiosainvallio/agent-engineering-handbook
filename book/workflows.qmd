@@ -1,0 +1,74 @@
+# Cinco padrões para desenhar workflows
+
+[Padrões de workflow]{.kicker}
+
+Uma equipe precisa comparar editais, localizar retificações e entregar um rascunho com fontes. É possível desenhar cinco fluxos para esse mesmo pedido. A diferença aparece quando perguntamos o que já sabemos sobre a ordem das operações, onde a incerteza surge e quem consegue reconhecer uma boa resposta.
+
+## Encadear quando existe dependência {#chaining}
+
+Em *prompt chaining*, cada etapa entrega um objeto que a próxima consegue consumir. Extraia cláusulas com identificadores, confira a existência de cada trecho e só então redija a comparação. Se a validação falhar, volte à menor etapa responsável. Reescrever o relatório inteiro pode alterar partes já corretas.
+
+```{mermaid}
+flowchart LR
+ A[Extrair] --> B{Fonte válida?}
+ B -->|Sim| C[Redigir]
+ B -->|Não| D[Resolver lacuna]
+```
+
+Uma chamada adicional aumenta a latência em série. Para descobrir se vale a pena, compare uma chamada única com a cadeia completa e com a cadeia sem validação. Se o ganho desaparecer na terceira condição, o verificador provavelmente merece mais atenção que a divisão dos prompts.
+
+## Rotear quando os destinos são conhecidos {#routing}
+
+Uma regra reconhece códigos exatos. Um classificador trata pedidos em linguagem livre. Um modelo mais capaz recebe comparações com exceções. Mantenha uma rota para pedidos ambíguos. Avalie a matriz de confusão com o custo de cada engano. Encaminhar um caso simples ao modelo caro desperdiça orçamento. Encaminhar uma exceção ao caminho simples pode produzir uma resposta incorreta.
+
+Suponha custo de 0,1 unidade por classificação, 1 na rota simples e 5 na complexa. Com 70% de casos simples, o gasto esperado é 0,1 + 0,7 × 1 + 0,3 × 5 = 2,3 por pedido antes de correções. Se 20% das passagens pela rota simples exigirem também a complexa, some 0,7 × 0,2 × 5 = 0,7. A economia real depende de detectar os erros e contabilizar o retrabalho.
+
+## Paralelizar por divisão ou por votação {#paralelo}
+
+```{mermaid}
+flowchart TD
+ subgraph S[Divisão por seção]
+ A[Pedido] --> B[Prazos]
+ A --> C[Elegibilidade]
+ B --> D[Unir campos]
+ C --> D
+ end
+ subgraph V[Votação]
+ E[Mesma pergunta] --> F[Resposta A]
+ E --> G[Resposta B]
+ E --> H[Resposta C]
+ F --> I[Agregar e conferir]
+ G --> I
+ H --> I
+ end
+```
+
+Na divisão, as saídas são complementares. Se a parte sobre elegibilidade falhar, preserve os prazos e marque a cobertura incompleta. Na votação, as respostas concorrem sobre a mesma questão. Normalize formatos antes de contar votos. “3 de abril” e “03/04” só são equivalentes quando o calendário e a convenção de data estão claros.
+
+Para três votos binários independentes, cada um correto com probabilidade p, a maioria acerta com probabilidade 3p²(1−p)+p³. Com p = 0,7, chega a 0,784. Se os três copiarem a mesma fonte errada e suas decisões forem perfeitamente correlacionadas, a vantagem desaparece. Meça coincidência de erros e custo do agregador. Explore também o [simulador de coordenação](equipes.qmd#simulador-equipes).
+
+## Delegar quando a decomposição depende da entrada {#orquestracao}
+
+No padrão *orchestrator–workers*, o coordenador lê o pedido, cria subtarefas e define o que precisa voltar. Um edital pode exigir uma busca por retificações. Outro pode remeter a três anexos independentes. No exemplo de pesquisa STORM, perspectivas distintas ajudam a descobrir perguntas que uma lista fixa deixaria de fora.
+
+Entregue a cada participante uma pergunta, fontes permitidas, formato de evidência e saldo. Antes de abrir outro ramo, verifique se a lacuna já tem responsável. Reserve tempo para integração. Se faltar uma resposta, distinga evidência ausente de evidência de ausência.
+
+## Revisar quando há feedback acionável {#revisao}
+
+Em *evaluator–optimizer*, uma crítica útil identifica o que falhou e como verificar a próxima versão. “A comparação omitiu a exceção da seção 4” orienta uma busca. “Melhore o texto” deixa o critério em aberto. O gerador também precisa ter acesso à fonte ou à ferramenta capaz de resolver a falha.
+
+Defina critérios obrigatórios e preferências. Preserve a melhor candidata que cumpre os obrigatórios. Se o limite chegar antes de existir candidata válida, retorne as lacunas. Um juiz que premia extensão pode estimular crescimento indefinido. Use o [experimento de calibração](juizes.qmd#caso-juizes) para examinar esse risco.
+
+## Exercício de composição
+
+Projete o fluxo para vinte editais. Dezoito seguem o mesmo formato e dois têm anexos desconhecidos. O prazo permite uma revisão por edital. Onde colocar cada padrão?
+
+::: {.callout-tip collapse="true"}
+## Comparar desenhos
+
+Use routing para separar os dois formatos. Encadeie extração, validação e redação para cada edital. Paralelize os documentos dentro da capacidade disponível. Restrinja a decomposição dinâmica aos dois casos abertos. Use a rodada de revisão só quando houver uma falha corrigível. Registre custo por documento, inclusive os inconclusivos. Se o formato for identificável por metadados, o roteador pode ser uma função comum.
+:::
+
+## Fontes e aplicação
+
+Cruze [padrões](referencias.qmd#fonte-padroes), [coordenação](referencias.qmd#fonte-equipes), [avaliação](referencias.qmd#fonte-benchmarks) e [julgamento](referencias.qmd#fonte-juizes). A skill [design-agent-workflow](pratica.qmd#design-agent-workflow) organiza a decisão.

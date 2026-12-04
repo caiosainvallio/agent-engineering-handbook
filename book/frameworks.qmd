@@ -1,6 +1,6 @@
-# Estado, frameworks e execução durável
+# Frameworks, estado e execução durável
 
-[Lecture 5 · CS329Z]{.kicker}
+[Padrões de workflow]{.kicker}
 
 Uma revisão pode ficar dois dias aguardando uma pessoa. O que precisa sobreviver se o processo reiniciar nesse intervalo?
 
@@ -36,6 +36,70 @@ Escreva primeiro um teste com dois eventos de mesmo nome. Se a extração estive
 
 Modele o estado com pedido, versões das fontes, revisão do rascunho, pendências, saldo e recibo. Uma aprovação vale para uma revisão específica. Se o texto mudar, volte à revisão. No trace registre duração, custo, resultado e versão da regra por etapa. Evite guardar o corpo completo de documentos sensíveis.
 
+## Três maneiras de investigar a mesma agenda
+
+A demonstração TinyCal permite fazer três perguntas sobre um e-mail de convite. A transformação extrai nome, horário e duração corretamente? O programa sabe encerrar uma mensagem sem evento? O que acontece se uma atividade falhar durante a execução?
+
+Em DSPy, o *adapter* traduz a assinatura para a interface do modelo e interpreta a resposta. Uma duração inteira satisfaz um tipo, mas pode ter sido expressa em horas e interpretada em minutos. Dê nome à unidade no contrato e avalie o valor. Em LangGraph, uma aresta condicional evita que mensagens informativas cheguem ao nó de agendamento. No desenho com Temporal, uma atividade pode ser retomada ou repetida conforme a política definida. Um painel de traces ajuda a localizar a falha, enquanto o histórico de execução durável orienta a retomada.
+
+Essas escolhas podem ser avaliadas isoladamente. Use os mesmos e-mails para comparar extratores. Injete o mesmo objeto já extraído para testar as rotas. Por fim, simule interrupções com entradas determinísticas para testar recuperação.
+
+## O convite que mudou durante a aprovação {#caso-frameworks}
+
+[Estudo de caso · dados ilustrativos]{.kicker}
+
+Uma mensagem propõe terça às 14h. Antes da aprovação, chega outra propondo quarta às 15h. Um estado com apenas o campo booleano `aprovado` permite usar a aprovação atrasada de terça para agendar quarta. Associe a decisão à versão do convite e ao conteúdo relevante para o efeito.
+
+```{mermaid}
+stateDiagram-v2
+ [*] --> Extrair
+ Extrair --> Encerrado: sem evento
+ Extrair --> Aguardar: proposta válida
+ Aguardar --> Extrair: nova revisão
+ Aguardar --> Aguardar: aprovação antiga
+ Aguardar --> Gravar: revisão coincide
+ Gravar --> Conferir: resultado incerto
+ Conferir --> Encerrado: recibo válido
+ Conferir --> Revisao: inconclusivo
+ Gravar --> Encerrado: confirmado
+```
+
+::: {.leitura}
+Um checkpoint que guarda a revisão permite rejeitar aprovações atrasadas depois de um reinício. A conferência deve ocorrer também no momento da escrita para cobrir mudanças concorrentes.
+:::
+
+### Teste o estado sem chamar um modelo
+
+```python
+def rota(proposta, aprovacao):
+    if proposta is None:
+        return "encerrar"
+    if aprovacao != (proposta["id"], proposta["revisao"]):
+        return "aguardar"
+    return "tentar_gravacao_condicional"
+
+evento = {"id": "reuniao-7", "revisao": 2}
+assert rota(None, None) == "encerrar"
+assert rota(evento, ("reuniao-7", 1)) == "aguardar"
+assert rota(evento, ("reuniao-7", 2)) == "tentar_gravacao_condicional"
+```
+
+O exemplo pressupõe que cada alteração de horário, fuso ou participantes cria uma revisão imutável. A identidade e a permissão de quem aprova devem ser verificadas pela aplicação. O armazenamento precisa rejeitar uma revisão que ficou obsoleta entre a decisão e a gravação.
+
+No trace, registre a versão do extrator, a revisão observada, a rota, a tentativa e o recibo. Um crescimento de “aguardar” pode indicar aprovações atrasadas ou propostas sendo recriadas sem mudança real. Separe os dois motivos antes de ajustar o modelo.
+
+### Experimente outra condição
+
+Escolher um emoji para o compromisso falha repetidamente. Isso deve bloquear a agenda?
+
+::: {.callout-note collapse="true"}
+## Comparar com a análise
+
+Classifique a dependência. Se o símbolo for decorativo, use um padrão e registre a degradação. Se codificar uma classificação obrigatória, suspenda a escrita. Em ambos os casos limite as tentativas e preserve a identidade da proposta.
+:::
+
+A [aula sobre ferramentas](tools.qmd#caso-tools) trata da perda de confirmação após a gravação.
+
 ## Exercício
 
 Simule uma queda após aprovação e antes do checkpoint final. Escreva a regra de retomada.
@@ -47,5 +111,11 @@ Leia o último estado durável, confira se a aprovação corresponde à revisão
 :::
 
 ## Para aprofundar
+
+**Conexões com outras fontes do curso**
+
+[Ferramentas, function calling e MCP](referencias.qmd#fonte-tools) · [Raciocínio, ação e planejamento](referencias.qmd#fonte-padroes)
+
+**Material principal e aplicação**
 
 [Vídeo](https://youtu.be/q0Q-Hy8TTps) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf) · [Referências da sessão](referencias.qmd#fonte-frameworks) · [Aplicar a skill `design-agent-workflow`](pratica.qmd#design-agent-workflow)

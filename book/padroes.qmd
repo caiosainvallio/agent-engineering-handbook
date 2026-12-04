@@ -1,36 +1,55 @@
-# Padrões de workflow e de ação
+# Raciocínio, ação e planejamento
 
-[Lecture 6 · CS329Z]{.kicker}
+[Padrões de agentes]{.kicker}
 
-A triagem conhece os destinos possíveis. Já uma pesquisa sobre um regulamento pode revelar novas perguntas a cada leitura. Essa diferença determina quem decompõe o trabalho.
+## Como reagir a uma descoberta {#react}
 
-Combine padrões pequenos. Um *router* escolhe entre caminhos conhecidos. Um orquestrador inventaria as subtarefas depois de ler o pedido. No STORM, perspectivas diferentes orientam entrevistas e pesquisa para compor um artigo. Se as seções já estiverem definidas e independentes, um conjunto fixo de chamadas paralelas é mais fácil de avaliar.
+Uma consulta devolve “versão substituída”. O agente pode procurar a sucessora, pedir a edição correta ou encerrar com uma lacuna. Em ReAct, essa escolha acontece depois de observar o retorno. Registre a ação, a fonte e a condição de parada para depuração. A possibilidade de adaptar a estratégia é útil quando o retorno muda o conjunto de opções.
 
-No **ReAct**, cada observação pode mudar a próxima ação. **CodeAct** expressa ações como programas, o que permite agrupar cálculos e condicionais em uma chamada. Restrinja a execução ao ambiente e ao orçamento da tarefa. **ReWOO** separa antecipadamente plano, referências a resultados e execução. **LLMCompiler** representa dependências em um DAG e libera operações assim que seus insumos chegam. Planejamento antecipado perde valor se o primeiro resultado muda a pergunta.
+É possível experimentar ReAct com instruções e demonstrações em contexto. Fine-tuning pode melhorar a seleção e o formato das ações em determinada distribuição. Teste primeiro se o erro vem de uma descrição ambígua, ferramenta ausente ou observação excessiva. Treinar uma política para uma interface que ainda muda pode antecipar custo e dificultar o diagnóstico.
 
-## Feedback que altera a decisão
+Com [CodeAct](https://arxiv.org/abs/2402.01030), o agente pode escrever uma rotina para comparar versões e retornar apenas divergências com identificadores. Se a rotina for estável, considere expô-la como operação tipada em lote. Compare o custo de gerar código, iniciar o ambiente e verificar o resultado. Veja [a mesma tarefa em quatro desenhos](arquiteturas.qmd#comparacao).
 
-Em **Reflexion**, uma tentativa produz uma lição reutilizável na próxima. Guarde o sinal externo que a motivou. Pedir outra opinião sem evidência pode desfazer um acerto. Num ciclo *evaluator–optimizer*, preserve a melhor saída válida e pare ao atingir o critério, o limite ou a estagnação.
+<span id="feedback-que-altera-a-decisão"></span>
+
+## Reflexion e CRITIC {#reflexao}
+
+No [Reflexion](https://arxiv.org/abs/2303.11366), o ator produz uma trajetória, o avaliador fornece um sinal e uma reflexão registra uma lição para uma tentativa futura. No [CRITIC](https://arxiv.org/abs/2305.11738), a crítica usa ferramentas para verificar uma candidata e orientar a correção. Uma aplicação pode reunir os dois mecanismos.
 
 ```{mermaid}
 flowchart TD
-Pedido --> Rota
-Rota -->|simples| Extrair --> Validar
-Rota -->|aberta| Planejar --> A
-Planejar --> B
-A --> Síntese
-B --> Síntese --> Validar
-Validar -->|falha corrigível| Revisão --> Validar
-Validar -->|fim| Resultado
+ A[Tentativa] --> V[Verificar com ferramenta]
+ V -->|Passou| F[Preservar saída]
+ V -->|Falhou| E[Identificar evidência do erro]
+ E --> L[Registrar lição com escopo]
+ L -->|Há saldo| A
+ L -->|Limite| P[Encerrar com pendência]
 ```
 
-|Padrão|Dependência|Falha a observar|
-|---|---|---|
-|Prompt chaining|Saída passa por um gate|Erro propagado|
-|Routing|Classes e fallback conhecidos|Classe ambígua|
-|Parallelization|Divisão ou votação independente|Erros correlacionados|
-|Orchestrator–workers|Plano variável e agregação|Trabalho duplicado|
-|Evaluator–optimizer|Critério e feedback úteis|Loop sem melhoria|
+Exemplo de lição reutilizável — “Nesta coleção, confira a retificação vinculada antes de escolher uma data. No caso B7, a revisão posterior alterou o prazo.” A lição conserva a condição e a evidência. Generalizar para “a última data encontrada sempre vence” produziria erro em documentos revogados.
+
+Há evidência experimental de que [pedir autocorreção sem novo sinal](https://arxiv.org/abs/2310.01798) pode degradar respostas em certas tarefas. Conte acertos que viraram erros e erros que viraram acertos. Mesmo uma crítica apoiada por ferramenta pode usar uma referência inadequada.
+
+## Planejar por dependências {#planejar}
+
+Em [ReWOO](https://arxiv.org/abs/2305.18323), o planejador pode emitir referências simbólicas para resultados ainda desconhecidos. Um executor resolve as dependências e um componente sintetiza a resposta. Em [LLMCompiler](https://arxiv.org/abs/2312.04511), a representação das dependências permite agendar chamadas independentes assim que seus insumos chegam. Um novo plano pode ser necessário se uma premissa cair.
+
+```{mermaid}
+flowchart TD
+ P[Plano] --> A[E1 · edital Norte]
+ P --> B[E2 · edital Sul]
+ A --> C[E3 · anexos de E1]
+ B --> D[E4 · anexos de E2]
+ C --> J[Comparar evidências]
+ D --> J
+ J --> V{Escopo suficiente?}
+ V -->|Sim| F[Síntese]
+ V -->|Não| R[Replanejar dentro do saldo]
+```
+
+Se E1 leva dois segundos, E3 leva cinco, E2 leva quatro e E4 leva um, os dois caminhos duram sete e cinco segundos. Com recursos livres, a junção começa após sete segundos. Em série seriam doze. Se E1 revelar uma terceira região, decida se a expansão pertence ao pedido antes de abrir outro ramo.
+
+Veja também os [cinco padrões de workflow](workflows.qmd) e as [composições STORM e Archon](arquiteturas.qmd#storm).
 
 ## Como compor sem multiplicar ciclos
 
@@ -41,6 +60,63 @@ Uma crítica útil identifica a cláusula ausente e aponta o trecho verificável
 ## Aplicação comentada
 
 Para comparar editais, busque cada versão em paralelo e junte por cláusula. Se surgir uma retificação, abra uma busca adicional limitada. Mantenha o *event log* separado da janela ativa, como nos desenhos discutidos com OpenHands e Pi. Use *observation masking* para substituir saídas antigas por ponteiros, *compaction* para resumir decisões, isolamento para separar subtarefas e *progressive disclosure* para carregar só a instrução necessária.
+
+## O contexto que o modelo recebe a cada passo
+
+O fluxo de eventos de um harness e o texto enviado ao modelo podem ser mantidos separadamente. Essa separação permite mudar a apresentação sem alterar os acontecimentos. Uma leitura pode produzir um arquivo grande. O evento registra um identificador e metadados de acesso. A primeira chamada seguinte recebe o trecho útil. Chamadas posteriores podem receber só um ponteiro, desde que a evidência continue disponível pelo prazo necessário.
+
+Na arquitetura de Pi discutida em aula, ramificar uma sessão permite explorar outra direção a partir de uma decisão anterior. A ramificação altera a história visível ao modelo. Ela não desfaz uma alteração já aplicada a um arquivo ou serviço. Para comparar caminhos de modo justo, restaure também o ambiente ou use cópias separadas.
+
+Há um custo sutil no *observation masking*. Reescrever uma observação antiga pode reduzir o prefixo compartilhado com a chamada anterior. Agrupar cortes em pontos de transição pode preservar mais reuso de cache. Compactar por limite de tokens reage melhor a uma observação excepcionalmente grande. Meça os dois efeitos.
+
+## Investigar uma falha sem carregar o log inteiro {#caso-padroes}
+
+[Estudo de caso · dados ilustrativos]{.kicker}
+
+Um assistente de suporte analisa uma importação. A leitura inicial produz 12 mil linhas. Duas hipóteses competem, alteração no formato do arquivo e indisponibilidade do serviço. Guarde o log autorizado em uma referência com prazo de validade. Crie duas vistas de leitura sobre o mesmo incidente.
+
+```{mermaid}
+flowchart TD
+ L[Evento de leitura] --> R[Registro com referência]
+ R --> A[Vista de formato]
+ R --> B[Vista de disponibilidade]
+ A --> C[Validar cabeçalhos]
+ B --> D[Conferir horários]
+ C --> J[Comparar evidências]
+ D --> J
+ J --> E{Causa sustentada?}
+ E -->|Sim| F[Propor correção]
+ E -->|Não| G[Registrar dúvida]
+```
+
+::: {.leitura}
+A investigação se divide por hipótese. As duas vistas compartilham o identificador do incidente, o intervalo temporal e a permissão de leitura. Nenhuma delas precisa receber o log completo.
+:::
+
+### O que fica em cada camada
+
+|Camada|Exemplo|Como testar|
+|---|---|---|
+|Registro durável|Evento 41 e referência ao log minimizado|Recuperar com escopo válido|
+|Estado do trabalho|Investigar lote 7, sem reprocessar|Retomar preservando a restrição|
+|Janela ativa|Cabeçalhos e três linhas com erro|Localizar a causa sem o restante|
+|Resumo de saída|Ausência da coluna obrigatória e fonte|Conferir a afirmação na origem|
+
+Compare três políticas em cópias do mesmo incidente. Uma mantém tudo que cabe. Outra mascara observações concluídas. A terceira resume a cada mudança de hipótese. Registre tokens novos, tokens reaproveitados, tempo de resumo, acerto e quantas vezes foi preciso reabrir uma fonte. Uma janela curta pode sair mais cara se o agente tiver de buscar a mesma evidência em toda rodada.
+
+Escolha a ação pelo tipo de incerteza. Use código para validar todos os cabeçalhos de uma vez. Use um passo adaptativo se a mensagem de erro indicar qual serviço consultar. Use um avaliador quando houver uma condição independente para aceitar a hipótese.
+
+### Experimente outra condição
+
+A referência ao log expirou entre a análise e a revisão. O resumo basta para marcar a causa como confirmada?
+
+::: {.callout-note collapse="true"}
+## Comparar com a análise
+
+Depende do contrato de evidência. Se a revisão exige reprodutibilidade e nenhum recibo verificável permanece, marque a conclusão como provisória. Peça uma nova fonte autorizada. Ajuste a retenção mínima ou o momento da revisão para os próximos incidentes.
+:::
+
+Compare o [custo de reconstruir contexto](inferencia.qmd#simulador-inferencia) e a [validade de registros persistentes](memoria.qmd#caso-memoria).
 
 ## Exercício
 
@@ -53,5 +129,11 @@ Em série são 10 segundos. Em paralelo são 8. Se a segunda consulta depender d
 :::
 
 ## Para aprofundar
+
+**Conexões com outras fontes do curso**
+
+[Inferência e Context Engineering](referencias.qmd#fonte-inferencia) · [Coding agents e a interface de trabalho](referencias.qmd#fonte-codigo)
+
+**Material principal e aplicação**
 
 [Vídeo](https://youtu.be/JC_pLC5EX_w) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf) · [Referências da sessão](referencias.qmd#fonte-padroes) · [Aplicar a skill `design-agent-workflow`](pratica.qmd#design-agent-workflow)

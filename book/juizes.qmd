@@ -1,6 +1,6 @@
 # Juízes, viés e consistência
 
-[Lecture 13 · CS329Z]{.kicker}
+[Dados, avaliação e otimização]{.kicker}
 
 Um agente resolve uma tarefa depois de várias tentativas. Outro a resolve sempre. Um ranking que recompensa qualquer sucesso pode esconder a diferença.
 
@@ -37,6 +37,75 @@ Comece com casos reais e falhas conhecidas, especifique sucesso, estabilize o am
 
 Em cinco tentativas com três sucessos, há dez pares. Só um par contém duas falhas. Três contêm dois sucessos. Logo pass@2 = 0,9 e pass^2 = 0,3. Se o seletor não identificar a boa saída, o usuário pode receber menos que 90% de acerto. Meça também o sistema com seleção real. Use a [calculadora](laboratorio.qmd#calculadora) para variar k.
 
+## Calibrar o juiz começa por limitar sua função
+
+No caso de AlpacaEval discutido na sessão, a preferência por respostas extensas mostra como uma característica fácil de observar pode virar substituta da qualidade. Uma penalidade por comprimento também pode prejudicar respostas que exigem detalhes. Construa pares de controle que preservem o conteúdo e variem só a extensão. Depois varie o conteúdo mantendo extensão semelhante.
+
+Para software, um verificador que invoca a interface pública permite implementações internas distintas. Ainda pode ser rígido demais se exigir uma ordem de campos que o contrato deixa livre. Reserve o julgamento semântico para propriedades que o verificador direto não cobre bem. Um resultado legível e uma saída funcional podem ser avaliados em campos separados.
+
+Em comparações A/B, atribua identificadores cegos, sorteie a ordem e apresente o par invertido. Converta os votos de volta à identidade da solução antes de comparar. Se o juiz sempre escolher a primeira posição, os rótulos brutos serão idênticos e as escolhas reais serão opostas.
+
+## Quanto custa confiar em um juiz? {#caso-juizes}
+
+[Estudo de caso · dados ilustrativos]{.kicker}
+
+Uma equipe rotula mil respostas. Cem estão incorretas. O juiz aceita dez dessas cem e recusa 45 das 900 corretas. A concordância é de 94,5%. Para dimensionar a revisão, interessam também os caminhos individuais.
+
+```{mermaid}
+flowchart TD
+ A[1000 respostas] --> B[900 corretas]
+ A --> C[100 incorretas]
+ B --> D[855 entregues]
+ B --> E[45 para revisão]
+ C --> F[10 erros entregues]
+ C --> G[90 para revisão]
+ E --> H[Fila de 135]
+ G --> H
+```
+
+::: {.leitura}
+A taxa de falso aceite entre incorretas é 10/100. A fração de erros entre entregas automáticas é 10/865, cerca de 1,16%. Os denominadores respondem a decisões diferentes.
+:::
+
+Se a equipe revisar apenas recusas, ela observará 90 erros e poderá desconhecer os dez que chegaram ao usuário. Sorteie também uma amostra de entregas automáticas. Se a auditoria superamostrar casos críticos, relate os resultados por estrato e use pesos apropriados ao estimar o total.
+
+### Um protocolo de calibração reproduzível
+
+1. Escreva âncoras para correto, incorreto e insuficiente. Resolva divergências humanas sem mostrar o voto do juiz.
+2. Ajuste a rubrica em desenvolvimento. Congele versão, modelo, exemplos, ordem e regra de agregação.
+3. Meça concordância, falsos aceites, recusas, abstenções e reversões por ordem em dados reservados.
+4. Registre custo da fila e tempo de revisão. Ao trocar o juiz, execute as duas versões sobre as mesmas respostas antes de comparar séries históricas.
+
+O simulador usa uma decisão binária para isolar o efeito da prevalência. Em operação, trate abstenções separadamente e informe o destino delas.
+
+### O que chega à revisão humana? {#simulador-juizes}
+
+Suponha que os casos recusados sigam para revisão e os aceitos sejam entregues. No cenário inicial, dez erros chegam ao usuário e 135 casos vão para revisão. Varie a prevalência de erros mantendo o juiz igual. As contagens são valores esperados e podem ser fracionárias.
+
+```{=html}
+<div class="experiment" data-experiment="juizes" role="group" aria-label="O que chega à revisão humana?">
+<label>Saídas incorretas por 1.000 <b aria-hidden="true">100</b><input type="range" name="ruins" min="10" max="990" step="10" value="100" aria-label="Saídas incorretas por 1.000"></label>
+<label>Incorretas aceitas (%) <b aria-hidden="true">10</b><input type="range" name="aceites" min="0" max="100" step="1" value="10" aria-label="Incorretas aceitas (%)"></label>
+<label>Corretas recusadas (%) <b aria-hidden="true">5</b><input type="range" name="recusas" min="0" max="100" step="1" value="5" aria-label="Corretas recusadas (%)"></label>
+<output aria-live="polite" aria-atomic="true"></output>
+<button type="button">Restaurar valores iniciais</button>
+<noscript>Ative o JavaScript para alterar os valores.</noscript>
+</div>
+<script src="experimentos.js"></script>
+```
+
+### Experimente outra condição
+
+O juiz mantém as taxas de erro, mas metade das entradas passa a estar incorreta. O risco entre as entregas fica igual?
+
+::: {.callout-note collapse="true"}
+## Comparar com a análise
+
+Com 500 incorretas, 50 erros passam. Das 500 corretas, 475 passam. Assim 50 de 525 entregas contêm erro, cerca de 9,52%. A mudança de prevalência justifica monitorar a população além de recalibrar o juiz.
+:::
+
+Combine essa análise com a [revisão de utilidade e privacidade](seguranca.qmd#caso-seguranca).
+
 ## Exercício
 
 Um juiz concorda em 95 de 100 exemplos, mas aprova todos os cinco casos críticos incorretos. Você o usaria para liberação automática?
@@ -48,5 +117,11 @@ Não. Nesse recorte, os cinco negativos críticos foram aceitos. Separe esse cri
 :::
 
 ## Para aprofundar
+
+**Conexões com outras fontes do curso**
+
+[Como desenhar um benchmark](referencias.qmd#fonte-benchmarks) · [Autoridade, privacidade e guardrails](referencias.qmd#fonte-seguranca)
+
+**Material principal e aplicação**
 
 [Vídeo](https://youtu.be/J61-q-mk9y0) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf) · [Referências da sessão](referencias.qmd#fonte-juizes) · [Aplicar a skill `calibrate-agent-judge`](pratica.qmd#calibrate-agent-judge)

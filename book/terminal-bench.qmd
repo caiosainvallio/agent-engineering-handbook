@@ -1,6 +1,6 @@
-# Terminal-Bench e Harbor na prática
+# Avaliação em ambientes executáveis com Harbor
 
-[Terminal-Bench · CS329Z]{.kicker}
+[Dados, avaliação e otimização]{.kicker}
 
 Quando uma pontuação muda, pode ter mudado a tarefa, o agente ou a infraestrutura de avaliação. Separar essas três peças torna a comparação interpretável.
 
@@ -37,6 +37,60 @@ O encontro discute tarefas que vão além de código, como simular trabalho admi
 
 Experimente o [laboratório local](laboratorio.qmd). Uma solução que produz arquivo vazio deve falhar. Outra com linhas em ordem diferente deve passar. Rode o controle sem ação para conferir se o estado inicial já satisfaz o pedido por engano. Esse exercício reproduz a lógica de verificação em pequena escala e dispensa instalação do Harbor.
 
+## O que precisa sobreviver a uma tentativa?
+
+Uma avaliação de terminal pode produzir um arquivo, modificar um serviço ou alterar o estado de várias aplicações. Antes de escolher o verificador, determine quais evidências bastam para julgar o resultado. Se a tarefa exige um arquivo, exporte o artefato e metadados necessários. Se exige alterar um serviço, talvez seja necessário observar o estado antes de encerrar o ambiente.
+
+No desenho de verificação separada discutido no encontro sobre Harbor, os artefatos atravessam uma fronteira entre o ambiente do agente e um ambiente limpo de avaliação. Essa separação reduz interferência de estado residual. Trate arquivos recebidos como entradas não confiáveis, limite recursos e prefira leitura de dados a execução quando o contrato permitir.
+
+Os convidados também mostram o valor analítico de examinar entregáveis além da nota agregada. Distribuições de tamanho, duração e número de tentativas podem revelar estratégias distintas entre sistemas com pontuações próximas. Tamanho de arquivo, por si só, não estabelece qualidade.
+
+## Corrigir o verificador ou repetir o experimento? {#caso-terminal-bench}
+
+[Estudo de caso · dados ilustrativos]{.kicker}
+
+O pedido é gerar um arquivo com uma linha por campus, revisão vigente e ordem livre. O primeiro verificador compara bytes contra uma referência ordenada e rejeita soluções equivalentes. Há 200 tentativas guardadas. Antes de pagar por novas execuções, descubra quais saídas ainda podem ser julgadas.
+
+```{mermaid}
+flowchart TD
+ A[Mudança proposta] --> B{Mudou a tarefa visível?}
+ B -->|Sim| N[Nova execução]
+ B -->|Não| C{Evidência preservada?}
+ C -->|Não| I[Marcar indisponível ou repetir]
+ C -->|Sim| D[Validar novo verificador]
+ D --> E[Reavaliar os mesmos artefatos]
+ E --> F[Comparar notas por versão]
+```
+
+::: {.leitura}
+O caminho de reavaliação pressupõe que o agente não recebeu durante a execução um feedback alterado pela correção. Se recebeu, sua trajetória também poderia ter mudado.
+:::
+
+### Verifique a própria correção
+
+|Artefato de controle|Resultado esperado|Motivo|
+|---|---|---|
+|Linhas corretas invertidas|Aceitar|A ordem é livre|
+|Campus duplicado com revisão correta|Rejeitar|A unicidade importa|
+|Campus ausente|Rejeitar|Cobertura incompleta|
+|Arquivo vazio|Rejeitar|O estado inicial não resolve a tarefa|
+
+Uma implementação que converte imediatamente as linhas em dicionário pode esconder duplicatas. Confira cardinalidade e unicidade antes da comparação. O [laboratório em Python](laboratorio.qmd) inclui esse controle.
+
+Se 180 artefatos sobreviveram, publique a diferença pareada nesses 180, descreva os vinte ausentes e investigue se a perda se concentra em algum agente. Preserve versão de tarefa, ambiente, agente, verificador, identificador do artefato, nota antiga e nova. Misturar as notas de verificadores diferentes em uma única série impede distinguir avanço do agente e correção da medição.
+
+### Experimente outra condição
+
+A nova regra pede também que nenhum arquivo de entrada tenha sido alterado. Basta reabrir os arquivos de saída?
+
+::: {.callout-note collapse="true"}
+## Comparar com a análise
+
+Se a restrição é nova, mudou o contrato e cabe outra execução. Se já existia e só faltava verificá-la, ainda é preciso evidência sobre as entradas. Uma saída correta sozinha não demonstra preservação do restante do ambiente.
+:::
+
+Relacione o desenho do ambiente à [construção de trajetórias e controles](dados.qmd#caso-dados).
+
 ## Exercício
 
 A referência falha em duas de dez execuções idênticas. Como interpretar a pontuação do agente?
@@ -48,5 +102,11 @@ Coloque a tarefa em quarentena, compare estados, dependências, relógio e logs 
 :::
 
 ## Para aprofundar
+
+**Conexões com outras fontes do curso**
+
+[Trajetórias e ambientes executáveis](referencias.qmd#fonte-dados) · [Como desenhar um benchmark](referencias.qmd#fonte-benchmarks)
+
+**Material principal e aplicação**
 
 [Vídeo](https://youtu.be/7GW-9ug2nvw) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf) · [Referências da sessão](referencias.qmd#fonte-terminal-bench) · [Aplicar a skill `design-agent-evals`](pratica.qmd#design-agent-evals)

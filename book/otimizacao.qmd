@@ -1,6 +1,6 @@
-# Otimizar contexto ou pesos
+# Como escolher entre otimizar contexto e pesos
 
-[Lecture 9 · CS329Z]{.kicker}
+[Dados, avaliação e otimização]{.kicker}
 
 O classificador erra pedidos com exceção. Antes de treinar, verifique se a exceção chega à janela e se a referência está correta.
 
@@ -36,6 +36,59 @@ A demonstração de MIPROv2 com Iris ilustra a escolha conjunta de instruções 
 
 Se uma variante economiza 0,002 unidade monetária por pedido e custa 200 para treinar, o equilíbrio simplificado ocorre em 100 mil pedidos. Inclua manutenção, inferência, regressões e vida útil. Para o classificador, compare primeiro instrução, exemplos e ambos, no mesmo conjunto de desenvolvimento. Preserve casos raros ao escolher entre custo e acerto.
 
+## Quem escolhe os estados usados para aprender?
+
+Ao escolher um otimizador, pergunte onde ele consegue observar o erro. MIPROv2 explora combinações de instruções e demonstrações. GEPA usa feedback de pequenas amostras para propor revisões e pode combinar características de candidatos que funcionaram em casos distintos. Para isso, “faltou a exceção do campus” é mais informativo que uma nota isolada.
+
+No SFT sobre demonstrações de um professor, o aluno vê estados visitados pelo professor. Se o aluno escolhe cedo uma ferramenta diferente, pode chegar a um estado ausente do treino. Na destilação *on-policy*, o aluno produz os prefixos e recebe orientação do professor nesses contextos. Algumas variantes comparam distribuições de próximos tokens, o que exige acesso às probabilidades adequadas. Uma divergência entre distribuições indica desacordo local. A causa do erro final ainda requer análise da trajetória.
+
+Em GRPO, compare recompensas dentro de um mesmo pedido. Para quatro tentativas com resultados 0, 0, 1 e 1, centralizar pela média já separa os dois grupos. Se todas pontuarem 1, esse componente relativo deixa de distingui-las. Verifique se houve domínio da tarefa ou se o verificador aceita qualquer resultado.
+
+## Uma média esconde a perda nas exceções {#caso-otimizacao}
+
+[Estudo de caso · dados ilustrativos]{.kicker}
+
+No desenvolvimento de um extrator, 90 de 100 pedidos são comuns e dez têm exceções. O produto exige pelo menos oito acertos nas exceções. Todos os candidatos usam o mesmo modelo e orçamento.
+
+```{mermaid}
+flowchart TD
+ A[Quatro políticas em desenvolvimento] --> B[Comparar acertos por grupo]
+ B --> C[Remover opções dominadas]
+ C --> D[Aplicar mínimo nas exceções]
+ D --> E[Escolher e congelar candidata]
+ E --> F[Testar em famílias reservadas]
+ F --> G{Critérios mantidos?}
+ G -->|Sim| H[Implantação acompanhada]
+ G -->|Não| I[Manter versão atual]
+```
+
+::: {.leitura}
+A fronteira preserva alternativas relevantes. O requisito de produto define quais delas são admissíveis. O conjunto reservado vem depois dessa escolha.
+:::
+
+|Política|Comuns|Exceções|Total|
+|---|---:|---:|---:|
+|A, referência|85|8|93|
+|B, instrução curta|89|5|94|
+|C, exemplos de exceção|86|9|95|
+|D, regra mais restritiva|83|10|93|
+
+C domina A nas duas dimensões de acerto. B, C e D preservam vantagens distintas. B descumpre o mínimo. Entre C e D, C maximiza o total respeitando o requisito. Se perder uma exceção tiver custo muito alto, D pode ser preferível. Esta tabela agrega duas fatias para ensinar dominância. A seleção em GEPA pode preservar desempenho por instância.
+
+Dez exceções oferecem pouca precisão. Antes de promover C, aumente a diversidade de famílias raras, congele a regra de escolha e reporte os casos que mudaram de resultado. Para descobrir se o ganho veio do tamanho do prompt, compare C com exemplos de mesmo comprimento sem a regra relevante.
+
+### Experimente outra condição
+
+O tráfego muda para metade de pedidos com exceção. Mantendo as taxas observadas, qual política teria maior acerto esperado?
+
+::: {.callout-note collapse="true"}
+## Comparar com a análise
+
+D teria cerca de 96,1%, contra 92,8% de C. A projeção pondera as taxas de cada grupo igualmente. Ela pressupõe estabilidade dentro dos grupos e deve ser conferida em novos dados.
+:::
+
+Veja a [seleção de tarefas por estágio de aprendizagem](curadoria.qmd#caso-curadoria).
+
 ## Exercício
 
 Uma nova política ganha três pontos no desenvolvimento após 80 tentativas. Qual evidência falta para promovê-la?
@@ -47,5 +100,11 @@ Congele a candidata, avalie de forma pareada no teste intacto e apresente varia�
 :::
 
 ## Para aprofundar
+
+**Conexões com outras fontes do curso**
+
+[Trajetórias e ambientes executáveis](referencias.qmd#fonte-dados) · [Qualidade, diversidade e learnability](referencias.qmd#fonte-curadoria)
+
+**Material principal e aplicação**
 
 [Vídeo](https://youtu.be/e_m99aR7_3Q) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf) · [Referências da sessão](referencias.qmd#fonte-otimizacao) · [Aplicar a skill `optimize-agent-policy`](pratica.qmd#optimize-agent-policy)

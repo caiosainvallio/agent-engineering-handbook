@@ -108,6 +108,12 @@ def main():
         body = (BOOK/chapter).read_text()
         require(kit.split("#")[-1] in names and all(x in body for x in
                 (kit, source, "{mermaid}", "## Exercício", "https://youtu.be/")), label)
+    tree = (BOOK/"temas.qmd").read_text()
+    require(tree.count('<details class="branch"') == 5, "Missing thematic branch")
+    require("riscos.qmd#acidentes" in tree and "seguranca.qmd#caso-seguranca" in tree,
+            "Missing safety coverage")
+    for topic in ("workflows", "arquiteturas", "contexto", "riscos"):
+        require(topic+".qmd" in tree and topic+".qmd" in coverage, topic)
     print(f"{len(names)} skills, {len(labels)} sessions")
     if args.html:
         html(names)
