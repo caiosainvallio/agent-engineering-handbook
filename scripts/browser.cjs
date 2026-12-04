@@ -71,6 +71,15 @@ async function main(){
           await page.fill('#k','6')
           assert.match(await page.locator('#result').innerText(),/inteiros/)
         }
+        if(file==='rag.html' && width===390){
+          const frame = graphs.first()
+          const toggle = page.getByRole('button',{name:'Ampliar diagrama'}).first()
+          await toggle.click()
+          assert.ok(await frame.evaluate(el=>el.scrollWidth>el.clientWidth))
+          assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2))
+          await page.getByRole('button',{name:'Ajustar à largura'}).click()
+          assert.ok(await frame.evaluate(el=>el.scrollWidth<=el.clientWidth+1))
+        }
         if(file==='rag.html'){
           await page.getByText('Conferir uma solução',{exact:true}).click()
           await page.getByText(/Hit@3 vale/).waitFor()
@@ -81,6 +90,12 @@ async function main(){
           if(file==='temas.html')await page.locator('.mindtree').scrollIntoViewIfNeeded()
           await page.screenshot({path:process.env.SHOTS+'/'+width+'-'+file+'.png'})
         }
+      }
+      if(width===390){
+        await page.goto(base)
+        await page.locator('.quarto-btn-toggle').click()
+        await page.locator('#quarto-sidebar a[href$="temas.html"]').click()
+        await page.locator('.mindtree').waitFor()
       }
       if(width===1280){
         await page.goto(base)

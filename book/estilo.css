@@ -1,61 +1,195 @@
-body{--ink:#142f42;--sea:#096663;--pale:#edf6f3;line-height:1.66;color:var(--ink)}
-h1,h2,h3{letter-spacing:-.025em;color:var(--ink)}
-h1,.headline{font-family:Georgia,serif}
-h2{margin-top:2.2rem}
-a{color:#076963;text-underline-offset:.18em}
-.hero{padding:clamp(1.3rem,4vw,2.6rem);background:#102e40;color:#f4faf9;border-radius:12px;border-top:5px solid #efae5e}
-.eyebrow,.kicker{font:700 .79rem/1.5 system-ui;letter-spacing:.09em;color:var(--sea)}
-.hero .eyebrow{color:#9ee1d0}
-.headline{display:block;font-size:clamp(2rem,4vw,3.1rem);line-height:1.09;letter-spacing:-.03em}
-.hero .cta{display:inline-block;background:#fff;color:#103746;padding:.45rem .8rem;margin:.4rem .25rem 0 0;border-radius:5px;font-weight:600}
-.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}
-.path,.calc{padding:1.15rem;border:1px solid #bfd7d3;border-radius:10px;background:var(--pale)}
-.path h3{margin-top:0;font-size:1.22rem}
-.path p:last-child,.hero p:last-child{margin-bottom:0}
-table{font-size:.92em}
-thead th{background:#e4f0ee!important;color:#123e46!important}
-td,th,code{overflow-wrap:anywhere}
-.cell-output-display{background:#f7fafb;padding:.75rem;border-radius:10px;text-align:center;overflow:auto}
-.cell-output-display svg{max-height:30rem}
-.calc label,.calc output{display:block;margin:.6rem 0}
-.calc input{width:5rem;margin-left:.5rem}
-.calc meter{width:100%;height:1.7rem;accent-color:#096663}
-@media(max-width:600px){table{display:block;overflow-x:auto}td,th{min-width:7rem}}
-.cell-output-display{--mermaid-node-bg-color:#e1f3ef;--mermaid-node-fg-color:#096663;--mermaid-label-fg-color:#142f42;--mermaid-edge-color:#395c6d}
-.cell-output-display svg{height:auto}
+/* Leitura e navegação */
+:root {
+  --azul: var(--bs-primary, #0066cc);
+  --marinho: var(--bs-secondary, #2c3e50);
+  --escuro: #1a252f;
+  --painel: #f7f9fb;
+  --linha: #dce4ec;
+  --claro: #e3f2fd;
+}
 
-/* Experimentos e leituras de diagramas */
-.experiment{margin:1.4rem 0;padding:1.25rem;border:1px solid #a2c6bf;border-radius:12px;background:#f3faf8}
-.experiment label,.experiment input,.experiment output,.experiment output span{display:block;width:100%}
-.experiment label{margin:.75rem 0}
-.experiment input{accent-color:#096663;cursor:pointer;min-height:28px}
-.experiment b{float:right;padding-left:.8rem;font-variant-numeric:tabular-nums}
-.experiment output{margin:1rem 0;font-variant-numeric:tabular-nums}
-.experiment output>span{margin-top:.65rem}
-.experiment .scale{height:.65rem;border-radius:8px;background:linear-gradient(to right,#086962 var(--fill),#d7e8e4 var(--fill))}
-.experiment button{border:1px solid #096663;background:white;color:#095952;border-radius:5px;padding:.35rem .8rem}
-.experiment button:focus-visible,.experiment input:focus-visible{outline:3px solid #9e5400;outline-offset:3px}
-.leitura{border-left:3px solid #cf852b;padding-left:1rem;margin:1rem 0 1.7rem}
-.leitura p{font-size:.95rem}
-.cell-output-display svg{max-height:none}
-@media(max-width:600px){.cell-output-display svg{min-width:18rem}}
+main h1 {
+  font-size: clamp(1.75rem, 3vw, 2.2rem);
+  padding-bottom: .3em;
+  border-bottom: 3px solid var(--azul);
+}
+main h2 {
+  margin-top: 1.7em;
+  font-size: clamp(1.4rem, 2.3vw, 1.8rem);
+  padding: 0 0 0 .5em;
+  border: 0;
+  border-left: 4px solid var(--azul);
+}
+main h3 { font-size: 1.3rem; }
+main :is(h1, h2, h3), .headline { text-wrap: balance; overflow-wrap: anywhere; }
+main a { text-underline-offset: .18em; }
+main li + li { margin-top: .35em; }
+main :is(a, button, input, summary):focus-visible,
+#quarto-sidebar a:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+}
+.sidebar-title a { color: var(--marinho); font-weight: 600; }
+#quarto-sidebar .sidebar-link.active { color: var(--azul); font-weight: 700; }
+#TOC .nav-link.active { font-weight: 600; }
+main summary { cursor: pointer; color: var(--marinho); font-weight: 600; }
 
-/* Árvore navegável com ramos nativos, inclusive sem JavaScript. */
-.mindtree{--line:#78a4a0;padding:1rem;background:#f6faf9;border-radius:14px}
-.rootnode,.mindtree summary{border-radius:8px;padding:.75rem 1rem;display:list-item;cursor:pointer}
-.rootnode{display:block;background:#152e43;color:white;font:600 1.22rem Georgia,serif;cursor:default}
-.mindtree details{margin:.8rem 0 .8rem 1rem;position:relative}
-.mindtree details:before{content:"";position:absolute;left:-.9rem;top:-.85rem;width:.85rem;height:2.35rem;border:solid var(--line);border-width:0 0 2px 2px;border-radius:0 0 0 9px;pointer-events:none}
-.mindtree .branch>summary{background:#234955;color:#fff;font-weight:650}
-.mindtree .branch>summary span{color:#b9ead9;margin-right:.45rem}
-.mindtree .twig>summary{background:#deeee8;color:#134f46;font-weight:600}
-.mindtree .twig[open]>summary{background:#bfe0d4}
-.mindtree details p{margin:.7rem 1rem}
-.mindtree summary:focus-visible,.treebuttons button:focus-visible{outline:3px solid #a55900;outline-offset:3px}
-.treebuttons button{border:1px solid #086962;border-radius:.35rem;background:#fff;color:#095952;padding:.4rem .7rem;margin:.2rem}
-@media(min-width:900px){.mindtree .twig[open]{display:grid;grid-template-columns:40% 1fr;align-items:start}.mindtree .twig[open] p{margin-top:0}}
+/* Abertura e percursos */
+#guia-de-leitura > h1 {
+  border: 0;
+  padding: 0;
+  margin: .95rem 0 .75rem;
+  font-size: 1.1rem;
+}
+.hero, .calc, .experiment, .leitura {
+  padding: clamp(1rem, 2vw, 1.5rem);
+  background: var(--painel);
+  border: 1px solid var(--linha);
+  border-left: 4px solid var(--azul);
+  border-radius: 5px;
+}
+.eyebrow, .kicker {
+  color: var(--azul);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .07em;
+}
+.headline {
+  display: block;
+  font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--marinho);
+}
+.hero p:first-child, .path > p:first-child { margin-bottom: .45rem; }
+.hero p:last-child, .path p:last-child, .leitura p:last-child { margin-bottom: 0; }
+.hero p:last-child, .treebuttons:not([hidden]) { display: flex; flex-wrap: wrap; gap: .6rem; }
+.hero .cta, .treebuttons button, .experiment button {
+  padding: .55em .9em;
+  border-radius: 5px;
+  border: 1px solid var(--marinho);
+  background: var(--marinho);
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+}
+.hero .cta + .cta, .treebuttons button + button { background: white; color: var(--marinho); }
+.hero .cta:hover, .treebuttons button:hover, .experiment button:hover {
+  color: white;
+  background: var(--escuro);
+  text-decoration: underline;
+}
+.paths { display: grid; gap: 1rem; }
+@media (min-width: 660px) {
+  .paths { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.path { padding: 1rem; border-top: 3px solid var(--azul); background: #f2f6fa; }
+.path h3 { margin-top: 0; font-size: 1.22rem; }
 
-.quality fieldset{display:flex;flex-wrap:wrap;gap:1rem;border-top:1px solid #a2c6bf;margin-top:.8rem}
-.quality legend{font-size:1rem;font-weight:650;margin:.35rem 0}
-.quality label{margin:0 0 .65rem}
-.quality input{width:9rem;max-width:100%;padding:.2rem .4rem;cursor:text}
+/* Tabelas, código e diagramas */
+main table.table {
+  margin: 1.5em 0;
+  font-size: .92rem;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
+  --bs-table-striped-bg: #f9f9f9;
+}
+main .table thead th {
+  color: white;
+  background: var(--marinho);
+  font-weight: 600;
+  padding: .75em;
+  overflow-wrap: normal;
+}
+main .table tbody td { padding: .6em; border-color: #ddd; }
+main .table tbody tr:nth-child(even) > * { background: #f9f9f9; }
+main .table tbody tr:hover > * { background: #f0f0f0; box-shadow: none; }
+main thead a { color: inherit; }
+td, th, :not(pre) > code { overflow-wrap: anywhere; }
+main div.sourceCode, main pre:not(.sourceCode, .mermaid-js) {
+  border: 0;
+  border-left: 4px solid var(--azul);
+  border-radius: 5px;
+  background: #f4f4f4;
+}
+main div.sourceCode > pre.code-with-copy { margin-right: 2.5rem; }
+main pre:not(.sourceCode, .mermaid-js) { padding: 1em; overflow-x: auto; }
+.cell-output-display {
+  --mermaid-node-bg-color: var(--claro);
+  --mermaid-node-fg-color: var(--azul);
+  --mermaid-label-fg-color: var(--marinho);
+  --mermaid-edge-color: var(--marinho);
+  --mermaid-label-bg-color: white;
+  margin: 1.5em 0;
+  padding: .75rem;
+  border: 1px solid var(--linha);
+  border-radius: 5px;
+  text-align: center;
+  overflow-x: auto;
+}
+.cell-output-display svg.mermaid-js { height: auto; }
+.diagram-size {
+  display: block;
+  margin: 1.25rem 0 .35rem auto;
+  padding: .45rem .7rem;
+  color: var(--azul);
+  background: white;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  font-size: .9rem;
+  font-weight: 600;
+}
+.diagram-size:hover { text-decoration: underline; }
+.diagram-size:not([hidden]) + .cell-output-display { margin-top: 0; }
+@media print {
+  .diagram-size { display: none; }
+  .cell-output-display svg.mermaid-js { width: 100% !important; }
+}
+.leitura { margin: 1rem 0 1.7rem; background: var(--claro); font-size: .95rem; }
+
+/* Experimentos */
+.calc, .experiment { margin: 1.4rem 0; accent-color: var(--azul); }
+.calc label, .calc output { display: block; margin: .6rem 0; }
+.calc input { width: 5rem; margin-left: .5rem; }
+.calc meter { width: 100%; height: 1.7rem; }
+.experiment :is(label, input, output, output span) { display: block; width: 100%; }
+.experiment label { margin: .75rem 0; }
+.experiment input { cursor: pointer; min-height: 32px; }
+.experiment b { float: right; padding-left: .8rem; font-variant-numeric: tabular-nums; }
+.experiment output { margin: 1rem 0; font-variant-numeric: tabular-nums; }
+.experiment output > span { margin-top: .65rem; }
+.experiment .scale {
+  height: .65rem;
+  border-radius: 3px;
+  background: linear-gradient(to right, var(--azul) var(--fill), var(--linha) var(--fill));
+}
+.quality fieldset { display: flex; flex-wrap: wrap; gap: 1rem; border-top: 1px solid var(--linha); margin-top: .8rem; }
+.quality legend { font-size: 1rem; font-weight: 600; margin: .35rem 0; }
+.quality label { margin: 0 0 .65rem; }
+.quality input, .calc input { max-width: 100%; padding: .2rem .4rem; cursor: text; }
+.quality input { width: 9rem; }
+
+/* Mapa com ramos expansíveis */
+.rootnode, .mindtree summary { display: list-item; padding: .75rem 1rem; border-radius: 5px; }
+.rootnode { display: block; background: var(--marinho); color: white; font-size: 1.22rem; font-weight: 600; }
+.mindtree details { margin: .8rem 0 .8rem 1rem; position: relative; }
+.mindtree details::before {
+  content: "";
+  position: absolute;
+  left: -.9rem;
+  top: -.85rem;
+  width: .85rem;
+  height: 2.35rem;
+  border: solid #9aaebe;
+  border-width: 0 0 2px 2px;
+  pointer-events: none;
+}
+.mindtree .branch > summary { background: var(--painel); border-left: 4px solid var(--azul); }
+.mindtree .branch > summary span { color: var(--azul); margin-right: .45rem; }
+.mindtree .twig > summary { border: 1px solid var(--linha); }
+.mindtree .twig[open] > summary, .mindtree summary:hover { background: var(--claro); }
+.mindtree details p { margin: .7rem 1rem; }
+@media (max-width: 768px) {
+  main table.table { display: block; overflow-x: auto; }
+  main .table :is(td, th) { min-width: 7rem; padding: .5em; }
+  .hero .cta { width: 100%; text-align: center; }
+}

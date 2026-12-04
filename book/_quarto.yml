@@ -58,10 +58,9 @@ book:
         - referencias.qmd
 format:
   html:
-    theme: cosmo
+    theme: [default, tema.scss]
     css: estilo.css
+    include-after-body: diagramas.html
     toc: true
     number-sections: false
     code-copy: true
-    mermaid:
-      theme: neutral

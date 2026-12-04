@@ -1,0 +1,40 @@
+<script>
+// O Quarto transforma os diagramas em SVG depois de carregar a página.
+(() => {
+  const pending = new Set(document.querySelectorAll('.cell-output-display:has(pre.mermaid-js)'));
+  if (!pending.size) return;
+
+  function prepare() {
+    for (const frame of pending) {
+      const svg = frame.querySelector('svg.mermaid-js');
+      if (!svg || !svg.viewBox.baseVal.width) continue;
+      pending.delete(frame);
+      const width = Math.ceil(svg.viewBox.baseVal.width);
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'diagram-size';
+      button.setAttribute('aria-controls', svg.id);
+      frame.before(button);
+      function resize(enlarged) {
+        svg.style.width = enlarged ? width + 'px' : '100%';
+        button.textContent = enlarged ? 'Ajustar à largura' : 'Ampliar diagrama';
+        button.setAttribute('aria-expanded', String(enlarged));
+        if (enlarged) frame.tabIndex = 0;
+        else frame.removeAttribute('tabindex');
+        frame.scrollLeft = 0;
+      }
+      button.onclick = () => resize(button.getAttribute('aria-expanded') !== 'true');
+      resize(false);
+      new ResizeObserver(([entry]) => {
+        button.hidden = entry.contentRect.width >= width;
+        if (button.hidden) resize(false);
+      }).observe(frame);
+    }
+    if (!pending.size) observer.disconnect();
+  }
+
+  const observer = new MutationObserver(prepare);
+  observer.observe(document.querySelector('main'), {childList: true, subtree: true});
+  prepare();
+})();
+</script>
