@@ -7,8 +7,16 @@
 
 Como saber se um agente precisa de mais contexto, de uma ferramenta melhor ou de menos autonomia? Acompanhe um assistente de editais da primeira consulta à avaliação do resultado.
 
-[Explorar as 17 sessões](mapa.qmd){.cta} [Ir ao laboratório](laboratorio.qmd){.cta}
+[Explorar o mapa mental](temas.qmd){.cta} [Comparar arquiteturas](arquiteturas.qmd#orcamento){.cta}
 :::
+
+## Cinco assuntos para orientar o projeto
+
+1. [Padrões de workflow](workflows.qmd) para encadear, rotear, dividir, delegar e revisar trabalho.
+2. [Padrões de agentes](arquiteturas.qmd) para combinar ReAct, CodeAct, planejamento e verificação.
+3. [Gestão de contexto e memória](contexto.qmd) para preservar evidência e controlar o custo de sessões longas.
+4. [Riscos e segurança](riscos.qmd) para limitar efeitos, proteger dados e avaliar utilidade.
+5. [Dados, avaliação e otimização](andrew-ng.qmd) para transformar erros observados em mudanças testáveis.
 
 ## Escolha um percurso
 
@@ -43,10 +51,24 @@ Abra a [biblioteca de 13 skills](pratica.qmd). Cada pacote inclui um procediment
 :::
 :::
 
+## Experimentos no navegador
+
+Varie uma hipótese por vez e tente prever o resultado antes de mover os controles.
+
+|Decisão|Experimento|
+|---|---|
+|Agrupar ações ou consultar item por item?|[Orçamento de ReAct, CodeAct e composição](arquiteturas.qmd#orcamento)|
+|Quanto custa cada resolução aceita?|[Qualidade mínima e custo por sucesso](arquiteturas.qmd#qualidade)|
+|Encurtar a entrada ou a resposta?|[Prefill, cache e decode](inferencia.qmd#simulador-inferencia)|
+|Como combinar duas buscas?|[Fusão de rankings](rag.qmd#simulador-rag)|
+|Adicionar mais leitores reduz a espera?|[Custo de coordenação](equipes.qmd#simulador-equipes)|
+|Quantos erros passam pelo juiz?|[Prevalência e revisão humana](juizes.qmd#simulador-juizes)|
+|Um acerto basta ou é preciso consistência?|[Calculadora de pass@k e pass^k](laboratorio.qmd#calculadora)|
+
 ## Um caso para acompanhar
 
 Dois campi publicam editais. Uma retificação muda um prazo. O assistente deve identificar a versão vigente, citar a regra e salvar somente um rascunho quando autorizado. Uma boa resposta pode consistir em pedir o campus. Uma execução só termina quando existe evidência do resultado ou uma pendência explícita.
 
-Leia cada diagrama de cima para baixo, use a tabela para escolher uma intervenção e tente o exercício antes de abrir a solução. O [glossário](glossario.qmd) e as [referências](referencias.qmd) servem para consulta.
+Siga as setas dos diagramas, use a tabela para escolher uma intervenção e tente o exercício antes de abrir a solução. O [glossário](glossario.qmd) e as [referências](referencias.qmd) servem para consulta.
 
 Síntese independente em português brasileiro. O [mapa de cobertura](mapa.qmd) registra escopo, numeração e limites das fontes.

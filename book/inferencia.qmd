@@ -1,6 +1,6 @@
 # Inferência e Context Engineering
 
-[Lecture 2 · CS329Z]{.kicker}
+[Gestão de contexto e memória]{.kicker}
 
 O agente leva oito segundos para começar a responder e mais dois para terminar. Cortar a resposta pela metade resolveria o atraso inicial?
 
@@ -35,6 +35,80 @@ Para investigar *context rot*, prepare versões do mesmo pedido com anexos irrel
 
 Para uma janela hipotética de 8 mil tokens, reserve 1.500 para saída, 1.000 para regras e objetivo, 2.000 para evidência e 500 para a próxima observação. Sobram 3.000 para histórico. Preserve decisões pendentes, máscaras com ponteiros e o escopo autorizado. Refaça o teste depois de compactar. Mais *test-time compute* só compensa se houver como reconhecer uma solução melhor.
 
+## Encontrar um fato e contar todos os fatos
+
+A discussão de OOLONG na aula ajuda a escolher um teste de contexto. Localizar uma informação rara exige reconhecer uma correspondência. Contar todos os textos de economia em cada mês exige classificar cada item, conservar a chave de agrupamento e acumular resultados sem omissões. Um modelo pode acertar a primeira tarefa e perder itens na segunda.
+
+Em atenção plena, cada posição pode combinar informação de muitas outras posições. Mecanismos que comprimem o passado em um estado menor mudam o custo e podem perder detalhes necessários à recuperação exata. Avalie a tarefa de uso. Uma pergunta pontual no fim de um documento diz pouco sobre a capacidade de agregar o documento inteiro.
+
+Há outro compromisso na decodificação especulativa. O verificador consegue aproveitar mais trabalho quando aceita sequências longas do proponente. Compare o comprimento aceito e a latência em código repetitivo e em resumo livre. A taxa de aceitação isolada omite o custo de propor e verificar cada bloco.
+
+## Contar notícias com reconciliação {#caso-inferencia}
+
+[Estudo de caso · dados ilustrativos]{.kicker}
+
+Uma redação precisa contar matérias econômicas por mês. Com 120 textos, uma chamada longa devolveu 48 em janeiro e 54 em fevereiro, sem explicar os outros 18. Talvez sejam textos de esporte. Talvez tenham sido omitidos. Para distinguir essas situações, exija uma linha por identificador com mês, classe e estado de revisão.
+
+```{mermaid}
+flowchart TD
+ A[120 textos com ID] --> B[Lotes por documento]
+ B --> C[Classificar cada ID]
+ C --> D{Cobertura exata?}
+ D -->|Faltas ou duplicatas| E[Reconciliar IDs]
+ E --> D
+ D -->|Sim| F[Somar por mês em código]
+ E -->|Limite| G[Entregar parcial com lacunas]
+```
+
+::: {.leitura}
+O programa consegue detectar omissões mesmo sem conhecer a categoria correta. A qualidade da classificação ainda exige uma amostra rotulada.
+:::
+
+Use um conjunto de IDs esperados e conte ocorrências antes de agrupá-las. Um total de 120 linhas pode esconder uma duplicata que compensou uma ausência.
+
+```python
+from collections import Counter
+
+esperados = {"a", "b", "c", "d"}
+recebidos = Counter(["a", "b", "b", "d"])
+faltam = esperados - recebidos.keys()        # {"c"}
+repetidos = {i for i, n in recebidos.items() if n > 1}  # {"b"}
+estranhos = recebidos.keys() - esperados
+assert faltam == {"c"} and repetidos == {"b"} and not estranhos
+```
+
+Compare chamada única, lotes fixos e leitura sob demanda. Use os mesmos documentos e a mesma definição de economia. Meça cobertura de IDs, erro absoluto por mês, custo total e tempo até o fechamento. Se os lotes divergirem na classificação de matérias mistas, forneça exemplos de fronteira comuns a todos.
+
+Para investigar cache, mantenha regras e exemplos compartilhados em um prefixo estável e anexe cada lote depois. Alterações cedo na sequência reduzem o prefixo idêntico disponível para reuso em serviços que oferecem essa capacidade. Meça os tokens realmente reaproveitados.
+
+### Onde o tempo é gasto? {#simulador-inferencia}
+
+Com os valores iniciais, o tempo estimado é de 7,5 s. O modelo didático soma 0,5 s fixo, prefill a 2.000 tokens novos por segundo e decode a 40 tokens por segundo. Desconsidera leitura do cache, concorrência e sobreposição. Experimente dobrar a saída e depois zerar o reaproveitamento.
+
+```{=html}
+<div class="experiment" data-experiment="inferencia" role="group" aria-label="Onde o tempo é gasto?">
+<label>Tokens de entrada <b aria-hidden="true">8000</b><input type="range" name="entrada" min="500" max="16000" step="500" value="8000" aria-label="Tokens de entrada"></label>
+<label>Entrada reaproveitada (%) <b aria-hidden="true">50</b><input type="range" name="prefixo" min="0" max="100" step="5" value="50" aria-label="Entrada reaproveitada (%)"></label>
+<label>Tokens gerados <b aria-hidden="true">200</b><input type="range" name="saida" min="10" max="1000" step="10" value="200" aria-label="Tokens gerados"></label>
+<output aria-live="polite" aria-atomic="true"></output>
+<button type="button">Restaurar valores iniciais</button>
+<noscript>Ative o JavaScript para alterar os valores.</noscript>
+</div>
+<script src="experimentos.js"></script>
+```
+
+### Experimente outra condição
+
+O fechamento exige conferir todas as matérias, mas só 5% são de economia. Bastaria recuperar as dez mais parecidas com a palavra economia?
+
+::: {.callout-note collapse="true"}
+## Comparar com a análise
+
+O corte fixo pode omitir relevantes e deixa o restante sem classificação. Para uma contagem exaustiva, cubra a população ou declare que está estimando a partir de uma amostra com desenho conhecido. Busca por similaridade introduz seleção.
+:::
+
+Veja [como a representação dos trechos altera a busca](rag.qmd#caso-rag).
+
 ## Exercício
 
 Estime o efeito de reduzir dois segundos de decode pela metade no caso de abertura. Proponha uma segunda medição.
@@ -46,5 +120,11 @@ O total cai de dez para nove segundos se a taxa permanecer igual. O início cont
 :::
 
 ## Para aprofundar
+
+**Conexões com outras fontes do curso**
+
+[Raciocínio, ação e planejamento](referencias.qmd#fonte-padroes) · [Memória, validade e esquecimento](referencias.qmd#fonte-memoria)
+
+**Material principal e aplicação**
 
 [Vídeo](https://youtu.be/Vr1NzH8bT44) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf) · [Referências da sessão](referencias.qmd#fonte-inferencia) · [Aplicar a skill `budget-agent-context`](pratica.qmd#budget-agent-context)

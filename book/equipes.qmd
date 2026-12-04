@@ -1,6 +1,6 @@
 # Coordenação entre agentes
 
-[Lecture 8 · CS329Z]{.kicker}
+[Padrões de agentes]{.kicker}
 
 Dois agentes conseguem ler editais em paralelo. Se ambos puderem alterar a mesma comparação, quem resolve uma divergência e quem responde pela versão final?
 
@@ -37,6 +37,80 @@ Com cinco participantes há dez pares possíveis de comunicação direta. Uma es
 
 Atribua cada edital a um leitor com acesso somente ao seu material. A entrega contém cláusula, versão, evidência e lacuna. Só o integrador escreve a comparação. Se versões divergirem, ele consulta a regra de vigência ou marca conflito. Limite rodadas. Meça tempo de parede, tokens de todos os participantes, retrabalho e conflitos sem resolução.
 
+## Uma promessa de trabalho precisa de evidência
+
+CooperBench, discutido na aula, coloca agentes diante de mudanças de software que podem se sobrepor. Cada participante pode terminar sua parte e ainda assim a integração falhar. Distinguir três falhas muda a intervenção. Uma expectativa incorreta pede visibilidade do estado. Uma mensagem ambígua pede um contrato mais preciso. Um compromisso assumido e abandonado pede acompanhamento e redistribuição explícita.
+
+A seleção dinâmica de participantes, explorada por DyLAN, acrescenta outra questão. A influência atribuída a uma contribuição pode favorecer quem convence os demais. Teste também o efeito de retirar aquele participante na qualidade final. Consenso é uma regra de encerramento que precisa de validação independente.
+
+## Dois agentes mudam a mesma interface {#caso-equipes}
+
+[Estudo de caso · dados ilustrativos]{.kicker}
+
+Um agente altera um leitor de arquivos para devolver a moeda junto do valor. Outro ajusta a exportação. Cada um trabalha em cópia isolada. O leitor passou a devolver um objeto com campos nomeados. O exportador continua esperando um par ordenado. Os testes locais passam porque cada agente criou seu próprio substituto da interface.
+
+```{mermaid}
+sequenceDiagram
+ participant L as Leitor
+ participant I as Integração
+ participant E as Exportador
+ I->>L: Contrato v2 e exemplo
+ I->>E: Mesmo contrato v2
+ L-->>I: Revisão e saída real
+ E-->>I: Revisão e teste de entrada
+ I->>I: Executar ambos no mesmo estado
+ alt Contrato incompatível
+ I-->>L: Registrar divergência
+ I-->>E: Suspender conclusão
+ else Compatível
+ I->>I: Registrar resultado conjunto
+ end
+```
+
+::: {.leitura}
+Um exemplo compartilhado reduz ambiguidade. O teste conjunto detecta diferenças que os substitutos locais esconderam.
+:::
+
+### Um registro mínimo de coordenação
+
+|Item|Responsável|Evidência para concluir|
+|---|---|---|
+|Formato v2|Integrador|Exemplo comum com moeda ausente e valor zero|
+|Leitura|Agente A|Saída real e revisão testada|
+|Exportação|Agente B|Arquivo gerado com a saída de A|
+|Integração|Integrador|Teste conjunto e conflitos resolvidos|
+
+Compare três braços sob o mesmo orçamento. Um único agente executa tudo. Uma dupla troca mensagens livres. Outra dupla recebe o contrato compartilhado. Registre tempo até integração, mensagens, retrabalho e falhas de compatibilidade. Se só a última dupla melhorar, teste o agente único com o mesmo contrato. O ganho pode vir da especificação.
+
+Para dimensionar a equipe, observe o caminho crítico e o tempo de espera na junção. O simulador abaixo mantém o trabalho homogêneo. Em produção, um documento lento pode determinar a duração de toda a rodada.
+
+### Quanto custa coordenar? {#simulador-equipes}
+
+Oito documentos levam seis segundos cada. Cada leitor processa um documento de cada vez. A síntese final leva quatro segundos. A coordenação é serial e cresce por leitor adicional. Compare três, quatro e cinco leitores. O ganho depende do número de rodadas inteiras e do custo de coordenação.
+
+```{=html}
+<div class="experiment" data-experiment="equipes" role="group" aria-label="Quanto custa coordenar?">
+<label>Leitores simultâneos <b aria-hidden="true">4</b><input type="range" name="workers" min="1" max="8" step="1" value="4" aria-label="Leitores simultâneos"></label>
+<label>Segundos de coordenação por leitor adicional <b aria-hidden="true">2</b><input type="range" name="overhead" min="0" max="10" step="1" value="2" aria-label="Segundos de coordenação por leitor adicional"></label>
+<output aria-live="polite" aria-atomic="true"></output>
+<button type="button">Restaurar valores iniciais</button>
+<noscript>Ative o JavaScript para alterar os valores.</noscript>
+</div>
+<script src="experimentos.js"></script>
+```
+
+### Experimente outra condição
+
+Oito leitores concordam sobre uma data extraída da mesma página antiga. Qual seria uma fonte útil de diversidade?
+
+::: {.callout-note collapse="true"}
+## Comparar com a análise
+
+Distribua versões e fontes independentes, peça evidência de vigência e compare com uma referência atual. Múltiplas leituras da mesma página podem repetir o mesmo erro. Registre dependências entre votos antes de interpretá-los.
+:::
+
+A [comparação de interfaces para programação](codigo.qmd#caso-codigo) mostra como isolar outro fator de confusão.
+
 ## Exercício
 
 Uma equipe cai de 12 para 8 minutos, dobra o custo e mantém o acerto. Defina quando adotá-la.
@@ -48,5 +122,11 @@ Se o prazo obrigatório for dez minutos e o custo couber no orçamento, valide a
 :::
 
 ## Para aprofundar
+
+**Conexões com outras fontes do curso**
+
+[Raciocínio, ação e planejamento](referencias.qmd#fonte-padroes) · [Coding agents e a interface de trabalho](referencias.qmd#fonte-codigo)
+
+**Material principal e aplicação**
 
 [Vídeo](https://youtu.be/TlX_ft_PQIM) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf) · [Referências da sessão](referencias.qmd#fonte-equipes) · [Aplicar a skill `coordinate-agent-team`](pratica.qmd#coordinate-agent-team)

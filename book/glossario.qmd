@@ -12,15 +12,23 @@
 
 **Benchmark** — Conjunto de tarefas, ambientes e regras de comparação.
 
+**Caminho crítico** — Sequência de dependências cuja duração limita o menor tempo possível para concluir o fluxo.
+
 **Checkpoint** — Estado durável suficiente para retomar uma execução.
 
 **Chunk** — Trecho indexado com referência à origem.
 
+**CodeAct** — Representação de ações como código executável. Pode ser usada dentro de um ciclo de decisão adaptativo.
+
 **Compaction** — Redução do contexto ativo por síntese do histórico.
+
+**Contrafactual** — Comparação com o que teria acontecido sob outra intervenção. Em testes, aproxime essa condição mantendo os demais fatores fixos.
 
 **DAG** — Grafo dirigido sem ciclos. Representa dependências que admitem ordem de execução.
 
 **Decode** — Geração sequencial dos tokens de saída.
+
+**Destilação** — Transferência de comportamento de um modelo professor para um aluno por meio de alvos ou sinais de treinamento.
 
 **Embedding** — Vetor que representa conteúdo para operações como busca por similaridade.
 
@@ -28,9 +36,15 @@
 
 **Fixture** — Dados e estado inicial controlados para um teste repetível.
 
+**Fronteira de Pareto** — Conjunto de opções para as quais nenhuma alternativa é pelo menos tão boa em todos os critérios e melhor em algum deles.
+
 **Function calling** — Proposta estruturada de chamada que a aplicação valida e executa.
 
+**Gate** — Verificação que determina se uma etapa pode prosseguir, precisa de correção ou deve parar.
+
 **Grader ou scorer** — Componente que atribui um resultado segundo uma regra ou rubrica.
+
+**Ground truth** — Referência adotada para julgar o resultado. Pode conter erros e precisa de revisão.
 
 **Guardrail** — Restrição ou verificação de entrada, ação ou saída.
 
@@ -46,21 +60,43 @@
 
 **Latência p95** — Tempo abaixo do qual ficam aproximadamente 95% das observações.
 
+**Learnability** — Potencial de uma tarefa para oferecer sinal de aprendizagem à política atual sob um objetivo específico.
+
 **MCP** — Model Context Protocol. Interface para disponibilizar recursos, prompts e ferramentas.
+
+**Observation masking** — Substituição de observações antigas por marcadores ou referências na janela ativa.
+
+**On-policy** — Uso de estados ou trajetórias gerados pela política em treinamento.
+
+**Oráculo** — Solução ou regra de referência usada para conferir uma tarefa e seu verificador.
 
 **Pass@k e pass^k** — Sucesso em pelo menos uma ou em todas as k tentativas, respectivamente.
 
+**Precisão e recall** — Entre os itens selecionados, precisão mede a fração relevante. Entre os relevantes, recall mede a fração recuperada. Acurácia mede a fração total de classificações corretas.
+
 **Prefill** — Processamento inicial dos tokens de entrada.
 
+**Progressive disclosure** — Carregamento gradual de instruções ou recursos quando uma condição de uso é satisfeita.
+
 **RAG** — Retrieval-augmented generation. Geração apoiada por evidências recuperadas.
+
+**ReAct** — Padrão em que o agente alterna decisões e ações com observações do ambiente.
 
 **Replay** — Reexecução controlada a partir de estado e entradas registrados.
 
 **Reranker** — Modelo ou regra que reordena um conjunto de candidatos.
 
+**Reward hacking** — Obtenção de recompensa alta por um comportamento que deixa de cumprir o objetivo pretendido.
+
 **RL** — Reinforcement learning. Ajuste de política com sinal de recompensa.
 
 **Rollout** — Trajetória amostrada ao executar uma política em um ambiente.
+
+**RRF** — Reciprocal Rank Fusion. Combinação de listas por contribuição inversa da posição, suavizada por uma constante.
+
+**Sandbox** — Ambiente com recursos e permissões delimitados para execução isolada.
+
+**Série pareada** — Resultados obtidos pelas alternativas sobre as mesmas unidades de avaliação, preservando a correspondência entre elas.
 
 **SFT** — Supervised fine-tuning. Ajuste de pesos a partir de exemplos supervisionados.
 

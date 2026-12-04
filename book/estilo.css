@@ -23,3 +23,39 @@ td,th,code{overflow-wrap:anywhere}
 @media(max-width:600px){table{display:block;overflow-x:auto}td,th{min-width:7rem}}
 .cell-output-display{--mermaid-node-bg-color:#e1f3ef;--mermaid-node-fg-color:#096663;--mermaid-label-fg-color:#142f42;--mermaid-edge-color:#395c6d}
 .cell-output-display svg{height:auto}
+
+/* Experimentos e leituras de diagramas */
+.experiment{margin:1.4rem 0;padding:1.25rem;border:1px solid #a2c6bf;border-radius:12px;background:#f3faf8}
+.experiment label,.experiment input,.experiment output,.experiment output span{display:block;width:100%}
+.experiment label{margin:.75rem 0}
+.experiment input{accent-color:#096663;cursor:pointer;min-height:28px}
+.experiment b{float:right;padding-left:.8rem;font-variant-numeric:tabular-nums}
+.experiment output{margin:1rem 0;font-variant-numeric:tabular-nums}
+.experiment output>span{margin-top:.65rem}
+.experiment .scale{height:.65rem;border-radius:8px;background:linear-gradient(to right,#086962 var(--fill),#d7e8e4 var(--fill))}
+.experiment button{border:1px solid #096663;background:white;color:#095952;border-radius:5px;padding:.35rem .8rem}
+.experiment button:focus-visible,.experiment input:focus-visible{outline:3px solid #9e5400;outline-offset:3px}
+.leitura{border-left:3px solid #cf852b;padding-left:1rem;margin:1rem 0 1.7rem}
+.leitura p{font-size:.95rem}
+.cell-output-display svg{max-height:none}
+@media(max-width:600px){.cell-output-display svg{min-width:18rem}}
+
+/* Árvore navegável com ramos nativos, inclusive sem JavaScript. */
+.mindtree{--line:#78a4a0;padding:1rem;background:#f6faf9;border-radius:14px}
+.rootnode,.mindtree summary{border-radius:8px;padding:.75rem 1rem;display:list-item;cursor:pointer}
+.rootnode{display:block;background:#152e43;color:white;font:600 1.22rem Georgia,serif;cursor:default}
+.mindtree details{margin:.8rem 0 .8rem 1rem;position:relative}
+.mindtree details:before{content:"";position:absolute;left:-.9rem;top:-.85rem;width:.85rem;height:2.35rem;border:solid var(--line);border-width:0 0 2px 2px;border-radius:0 0 0 9px;pointer-events:none}
+.mindtree .branch>summary{background:#234955;color:#fff;font-weight:650}
+.mindtree .branch>summary span{color:#b9ead9;margin-right:.45rem}
+.mindtree .twig>summary{background:#deeee8;color:#134f46;font-weight:600}
+.mindtree .twig[open]>summary{background:#bfe0d4}
+.mindtree details p{margin:.7rem 1rem}
+.mindtree summary:focus-visible,.treebuttons button:focus-visible{outline:3px solid #a55900;outline-offset:3px}
+.treebuttons button{border:1px solid #086962;border-radius:.35rem;background:#fff;color:#095952;padding:.4rem .7rem;margin:.2rem}
+@media(min-width:900px){.mindtree .twig[open]{display:grid;grid-template-columns:40% 1fr;align-items:start}.mindtree .twig[open] p{margin-top:0}}
+
+.quality fieldset{display:flex;flex-wrap:wrap;gap:1rem;border-top:1px solid #a2c6bf;margin-top:.8rem}
+.quality legend{font-size:1rem;font-weight:650;margin:.35rem 0}
+.quality label{margin:0 0 .65rem}
+.quality input{width:9rem;max-width:100%;padding:.2rem .4rem;cursor:text}

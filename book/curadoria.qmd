@@ -1,6 +1,6 @@
 # Qualidade, diversidade e learnability
 
-[Lecture 11 · CS329Z]{.kicker}
+[Dados, avaliação e otimização]{.kicker}
 
 Mil paráfrases da mesma pergunta podem ocupar quase todo o treino e reaparecer no teste. A primeira unidade de curadoria é a família da tarefa.
 
@@ -36,6 +36,62 @@ Em tarefas de manutenção de software, prepare uma fotografia do projeto coeren
 
 Monte um conjunto pequeno e direcionado para depuração e outro representativo para estimar desempenho. A ideia de *less is more* merece teste por ablação. Compare amostras de mesmo tamanho com e sem curadoria, depois varie volume. Relate cobertura, taxa de replay, desacordo e distribuição por origem. Uma média em dados só de falhas exagera a frequência delas no uso real.
 
+## Uma trajetória aprovada ainda pode ensinar ações ruins
+
+O resultado final e a qualidade de cada passo são rótulos diferentes. Um agente pode errar o formato de três chamadas, corrigir a quarta e terminar bem. Imitar todas as ações reforça também as tentativas inválidas. A discussão de mascaramento na seleção para SFT sugere separar o que o aluno precisa observar do que deve aprender a produzir.
+
+Considere o par “argumento inválido” seguido de uma correção. É possível manter o erro anterior como contexto e retirar sua contribuição como alvo da perda supervisionada. Apagar o evento por completo pode deixar a correção sem explicação. Já uma trajetória que termina mal pode fornecer um bom exemplo de diagnóstico, desde que se identifique o ponto de divergência.
+
+A revisão humana do SWE-bench Verified ilustra outra decisão. Avaliar clareza do pedido e adequação dos testes em campos distintos permite distinguir tarefa mal formulada de verificador excessivamente prescritivo. Guarde justificativas de desacordo para revisar a regra de anotação.
+
+## Um currículo que muda com o agente {#caso-curadoria}
+
+[Estudo de caso · dados ilustrativos]{.kicker}
+
+Execute oito tentativas por família com a política atual. Repita numa versão posterior, preservando a configuração do ambiente. Para um objetivo que usa contraste dentro do grupo, recompensas binárias constantes oferecem pouco sinal relativo naquele lote. Isso pode mudar no próximo checkpoint.
+
+```{mermaid}
+flowchart TD
+ A[Controles de validade] -->|Falham| Q[Quarentena]
+ A -->|Passam| R[Repetir com política atual]
+ R --> F[Zero acertos]
+ R --> M[Resultados mistos]
+ R --> S[Todos acertam]
+ F --> H[Investigar pré-requisitos]
+ M --> T[Considerar para treino]
+ S --> G[Reservar regressões]
+ H --> N[Reavaliar após mudança]
+ T --> N
+ G --> N
+```
+
+::: {.leitura}
+Um item pode sair do treino ativo e permanecer útil como regressão. Quarentena por ambiente instável exige corrigir a causa antes de usar a pontuação.
+:::
+
+|Família|Versão A|Versão B|Destino para B|
+|---|---:|---:|---|
+|Data simples|7/8|8/8|Manter alguns controles|
+|Retificação|0/8|3/8|Reconsiderar para contraste|
+|Dois campi|4/8|5/8|Analisar desacordos e manter diversidade|
+|Relógio instável|3/8|4/8|Quarentena se o controle também variar|
+
+Oito tentativas são uma escolha didática. Zero em oito não prova impossibilidade. Um item aparentemente intermediário pode refletir uma recompensa ruidosa. Repita a referência em estado limpo, leia amostras positivas e negativas e compare a estabilidade por versão.
+
+Mantenha um conjunto representativo fora desse processo. Se o currículo muda a cada checkpoint, comparar sua média ao longo do tempo mistura evolução do modelo e mudança de dificuldade. Use uma avaliação fixa e outra renovada por amostragem para acompanhar os dois fenômenos.
+
+### Experimente outra condição
+
+A precisão de treino caiu quando novas tarefas entraram no currículo. Como decidir se houve regressão?
+
+::: {.callout-note collapse="true"}
+## Comparar com a análise
+
+Reavalie as duas versões nos mesmos itens reservados e decomponha por família. Relate também a fração de itens novos. Uma queda apenas no conjunto móvel é compatível com aumento de dificuldade. Uma queda pareada em tarefas estáveis pede investigação.
+:::
+
+Veja como [separar ganhos e perdas na comparação pareada](benchmarks.qmd#caso-benchmarks).
+
 ## Exercício
 
 Um lote tem 90 consultas de prazo e dez de exceção. Após deduplicar há três famílias de prazo e oito de exceção. Como dividir?
@@ -47,5 +103,11 @@ Mantenha cada família em uma única partição e reporte a escassez de família
 :::
 
 ## Para aprofundar
+
+**Conexões com outras fontes do curso**
+
+[Como escolher entre otimizar contexto e pesos](referencias.qmd#fonte-otimizacao) · [Como desenhar um benchmark](referencias.qmd#fonte-benchmarks)
+
+**Material principal e aplicação**
 
 [Vídeo](https://youtu.be/y2cwbmOy12U) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf) · [Referências da sessão](referencias.qmd#fonte-curadoria) · [Aplicar a skill `curate-agent-data`](pratica.qmd#curate-agent-data)

@@ -4,6 +4,9 @@ project:
   resources:
     - kits/**
     - lab.py
+    - experimentos.js
+    - orcamento.js
+    - qualidade.js
 lang: pt-BR
 book:
   title: "Engenharia de agentes"
@@ -14,39 +17,44 @@ book:
     collapse-level: 1
   chapters:
     - index.qmd
-    - mapa.qmd
-    - part: "Fundamentos e ferramentas"
+    - temas.qmd
+    - part: "Padrões de workflow"
       chapters:
         - fundamentos.qmd
+        - workflows.qmd
+        - frameworks.qmd
+    - part: "Padrões de agentes"
+      chapters:
+        - arquiteturas.qmd
+        - padroes.qmd
+        - tools.qmd
+        - equipes.qmd
+        - codigo.qmd
+    - part: "Gestão de contexto e memória"
+      chapters:
+        - contexto.qmd
         - inferencia.qmd
         - rag.qmd
-        - tools.qmd
-    - part: "Arquitetura e coordenação"
-      chapters:
-        - frameworks.qmd
-        - padroes.qmd
         - memoria.qmd
-        - equipes.qmd
-    - part: "Otimização e dados"
+    - part: "Riscos e segurança"
       chapters:
-        - otimizacao.qmd
-        - dados.qmd
-        - curadoria.qmd
-    - part: "Avaliação, segurança e código"
-      chapters:
-        - benchmarks.qmd
-        - juizes.qmd
+        - riscos.qmd
         - seguranca.qmd
-        - codigo.qmd
-    - part: "Conversas com convidados"
+    - part: "Dados, avaliação e otimização"
       chapters:
         - andrew-ng.qmd
+        - dados.qmd
+        - curadoria.qmd
+        - benchmarks.qmd
+        - juizes.qmd
         - terminal-bench.qmd
+        - otimizacao.qmd
     - part: "Oficina e consulta"
       chapters:
         - laboratorio.qmd
         - pratica.qmd
         - glossario.qmd
+        - mapa.qmd
         - referencias.qmd
 format:
   html:

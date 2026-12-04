@@ -1,4 +1,20 @@
-# Registro da primeira edição
+# Registro de verificações
+
+## Edição temática
+
+As 15 aulas e os dois encontros foram consultados individualmente no NotebookLM. Dois mapas e uma síntese de arquitetura orientaram a organização por assunto. Os materiais de trabalho não foram incorporados ao repositório. O livro usa referências públicas e distingue os estudos originais dos cenários de engenharia construídos para esta edição.
+
+- O build local produziu 28 páginas. A verificação percorreu 2.092 referências internas, incluindo navegação repetida, e comparou os 13 pacotes ZIP com as skills originais.
+- Os 23 endereços HTML e os 126 identificadores de seção da edição anterior foram encontrados na nova saída. O mapa de cobertura mantém a correspondência com os vídeos.
+- Os 88 destinos HTTPS distintos citados no texto responderam HTTP 200 após redirecionamentos e uma nova tentativa para Terminal-Bench. A disponibilidade pode mudar.
+- No Chrome, em 1280 e 390 pixels de largura, foram verificados os 43 diagramas, os cinco ramos e 29 tópicos do mapa, os sete experimentos, a abertura de solução e a ausência de transbordamento horizontal da página. A busca foi testada em desktop. A inspeção visual foi por amostra.
+- Cinco testes Python passaram, incluindo a execução dos quatro exemplos Python dos capítulos. O teste de navegador permanece opcional e separado do build básico.
+
+Os simuladores ilustram hipóteses e permitem substituir parâmetros. Eles não medem o desempenho de um modelo real. Não foram executados treinamentos ou benchmarks externos, nem certificadas as instalações dos três clientes de skills. Consulte o histórico de Actions para distinguir a última revisão validada da última publicação no Pages.
+
+---
+
+## Registro da primeira edição
 
 Verificação local em 4 de dezembro de 2026. O resultado remoto de cada revisão aparece nos checks do respectivo pull request.
 

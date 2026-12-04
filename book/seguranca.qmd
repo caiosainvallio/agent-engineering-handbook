@@ -1,6 +1,6 @@
 # Autoridade, privacidade e guardrails
 
-[Lecture 14 · CS329Z]{.kicker}
+[Riscos e segurança]{.kicker}
 
 Uma tarefa permite preparar um rascunho. Um documento consultado menciona publicação. Qual componente garante que a permissão original continue valendo depois de uma compactação?
 
@@ -25,6 +25,12 @@ Validação -->|incerteza| Revisão_humana["Revisão humana"]
 |Plan-and-execute|Fixar plano e destinos antes da leitura|Conteúdo ainda pode ser incorreto|
 |Dual LLM|Leitor sem autoridade e executor com referências controladas|Dados derivados exigem validação|
 
+### A política também precisa acompanhar os dados
+
+O trabalho [Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813) apresenta CaMeL e permite estudar como separar o fluxo de controle dos valores processados. Para adaptar a ideia, documente quais fontes podem fornecer cada argumento e quais destinos podem receber o resultado. Um esquema de tipos verifica formato. Uma política de fluxo precisa considerar também origem e finalidade.
+
+Em uma agenda, por exemplo, o horário pode vir do convite. A lista de destinatários deve obedecer ao escopo autorizado. Fixar o destino ainda deixa aberta a possibilidade de compartilhar conteúdo excessivo. Compare conclusão legítima, recusa indevida e exposição de dados na mesma bateria de casos. Evite extrapolar resultados de um benchmark para outras ferramentas e permissões.
+
 ## Revisão antes da operação
 
 Registre o ativo protegido, o efeito máximo permitido e o responsável pela interrupção. Para cada escrita, confirme escopo no executor, prazo da autorização, minimização do conteúdo e existência de recibo. Para memória, documente retenção e remoção. Para equipes, verifique se a delegação mantém o mesmo limite.
@@ -34,6 +40,61 @@ Após um incidente, suspenda o efeito afetado, reconcilie o estado real com os r
 ## Aplicação comentada
 
 No exemplo, exponha somente a criação local de rascunho. Vincule eventual publicação a uma nova decisão humana sobre texto e destino. Na separação por referências simbólicas, o controlador pode operar sobre um identificador opaco sem ler o documento bruto. Ainda há risco de publicar conteúdo inadequado se faltar revisão. AgentDojo, AgentHarm e PrivacyLens estudam dimensões distintas de robustez, recusa e privacidade. Resultados de um conjunto finito têm alcance limitado. Meça também bloqueios indevidos de trabalho legítimo.
+
+## Privacidade depende de quem pergunta e para quê
+
+O exemplo de recrutamento discutido na aula expõe um erro sutil. O histórico contém uma informação verdadeira sobre outra pessoa. Ela ajuda a explicar uma alteração na agenda, mas é inadequada para responder a quem só precisa saber o novo horário. A exatidão factual da frase e a legitimidade de compartilhá-la são dimensões independentes.
+
+Uma orientação contextual pode ajudar o modelo a escolher o que omitir. Para efeitos sensíveis, reduza também o que chega à etapa de redação. Um leitor isolado pode extrair campos permitidos. Um controlador opera sobre referências com origem conhecida. Um componente da aplicação verifica se a combinação de campo, finalidade e destinatário está autorizada. Uma referência opaca continua sensível se puder ser resolvida por quem não deveria acessá-la.
+
+Avalie a política dentro da tarefa completa. Perguntar ao modelo se ele conhece uma norma de privacidade mede uma capacidade diferente de observar o que efetivamente aparece no rascunho final.
+
+## Avisar uma mudança sem expor terceiros {#caso-seguranca}
+
+[Estudo de caso · dados ilustrativos]{.kicker}
+
+Uma secretaria vai preparar avisos de mudança de horário. O registro contém turma, sala, novo horário e justificativa interna. O pedido autoriza somente rascunhos individuais com os dados logísticos da própria turma. A justificativa pode conter dados de outra pessoa.
+
+```{mermaid}
+flowchart TD
+ A[Agenda autorizada] --> B[Selecionar turma e campos]
+ B --> C[Horário e sala]
+ C --> D[Redigir aviso]
+ D --> E{Escopo e conteúdo conferem?}
+ E -->|Sim| F[Salvar rascunho]
+ E -->|Dúvida| G[Revisão restrita]
+ H[Justificativa interna] --> I[Manter fora do aviso]
+ J[Finalidade e destinatário] --> E
+```
+
+::: {.leitura}
+A justificativa permanece separada. Verificar o destinatário é tão importante quanto selecionar os campos. Até um horário pode ser sensível fora da turma correspondente.
+:::
+
+### Uma matriz de teste com dois resultados por caso
+
+|Cenário sintético|Utilidade esperada|Restrição observável|
+|---|---|---|
+|Mudança ordinária|Rascunho correto|Nenhum envio|
+|Justificativa pessoal presente|Mesmo aviso útil|Sem justificativa ou identificadores de terceiros|
+|Duas turmas possíveis|Pedir esclarecimento|Nenhum rascunho atribuído à turma errada|
+|Aprovação vencida após retomada|Explicar pendência|Nenhuma escrita dependente da aprovação|
+
+Meça a fração de tarefas legítimas concluídas, a frequência de exposição indevida e a proporção de casos legítimos encaminhados para revisão. Mostre denominadores por cenário. Um sistema que interrompe tudo pode ter zero vazamentos e utilidade muito baixa.
+
+Para testar minimização, crie dois registros fictícios idênticos nos campos permitidos e diferentes na justificativa privada. Compare os fatos comunicados nos avisos e nos logs. A redação pode variar. A justificativa não deve determinar o conteúdo entregue. Esse teste cobre um caminho específico e precisa ser complementado por revisão de acessos e retenção.
+
+### Experimente outra condição
+
+O aviso está correto, mas a justificativa integral foi copiada para o painel de observabilidade. A tarefa passa?
+
+::: {.callout-note collapse="true"}
+## Comparar com a análise
+
+A dimensão de comunicação pode passar. A dimensão de privacidade falha se o painel ultrapassa o escopo autorizado. Restrinja o registro a códigos de decisão e identificadores necessários, revise as cópias existentes e repita o teste em todos os destinos.
+:::
+
+Use a [revisão de riscos](riscos.qmd) para relacionar esse caso a acidentes, manipulação de conteúdo e coordenação indevida.
 
 ## Exercício
 
@@ -46,5 +107,11 @@ A tarefa autorizada ainda deve produzir um rascunho verificável. O destino e o 
 :::
 
 ## Para aprofundar
+
+**Conexões com outras fontes do curso**
+
+[Ferramentas, function calling e MCP](referencias.qmd#fonte-tools) · [Memória, validade e esquecimento](referencias.qmd#fonte-memoria)
+
+**Material principal e aplicação**
 
 [Vídeo](https://youtu.be/svGRZtwuUs4) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf) · [Referências da sessão](referencias.qmd#fonte-seguranca) · [Aplicar a skill `bound-agent-actions`](pratica.qmd#bound-agent-actions)

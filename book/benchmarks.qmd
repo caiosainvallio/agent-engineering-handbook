@@ -1,6 +1,6 @@
 # Como desenhar um benchmark
 
-[Lecture 12 · CS329Z]{.kicker}
+[Dados, avaliação e otimização]{.kicker}
 
 Um assistente afirma que corrigiu uma inscrição. O texto é convincente, mas o registro continua igual. O que o benchmark deveria ter observado?
 
@@ -36,6 +36,62 @@ Separe cobertura da qualidade condicional. Um sistema que responde a metade dos 
 
 Compare versões com o mesmo modelo quando a variável for o harness. Fixe ferramentas, orçamento total e regra de retry. Registre timeouts e falhas de infraestrutura em categorias separadas, com denominadores e política de repetição definidos antes. Reporte acerto por família, custo por sucesso incluindo falhas e latência p95. Para incerteza, reamostre tarefas inteiras e mantenha os pares entre versões.
 
+## O que exatamente está sendo comparado?
+
+O enunciado e o ambiente definem o problema. O protocolo define as oportunidades que cada sistema recebe. Um modelo com cinco tentativas, um seletor e acesso a testes intermediários forma uma condição experimental diferente do mesmo modelo com uma tentativa. Relate o sistema completo quando variar várias peças.
+
+A discussão sobre SWE-bench traz uma consequência prática. Uma suíte que leva muito tempo para preparar e executar desencoraja repetições e análise de falhas. Tenha uma amostra pequena para depuração rápida, uma bateria de regressão e uma avaliação reservada para decisões de versão. Documente o que cada uma permite concluir.
+
+Também há diferença entre uma referência fixa e uma comparação relativa. Em uma competição, o desempenho depende do conjunto de oponentes e da rodada. Guarde adversários e condições. Em uma suíte estática, vigie saturação e exposição prévia. Casos novos produzidos por especialistas ajudam a medir transferência, embora custem mais para revisar.
+
+## Os mesmos 80% podem esconder 20 mudanças {#caso-benchmarks}
+
+[Estudo de caso · dados ilustrativos]{.kicker}
+
+Compare duas versões nas mesmas cem tarefas, com uma tentativa por tarefa. Ambas acertam 80. A conclusão muda quando se observa a identidade dos acertos.
+
+```{mermaid}
+flowchart TD
+ A[100 tarefas pareadas] --> B[70 acertos em ambas]
+ A --> C[10 melhorias]
+ A --> D[10 regressões]
+ A --> E[10 falhas em ambas]
+ C --> F[Revisar impacto das mudanças]
+ D --> F
+ E --> G[Investigar limite comum]
+```
+
+::: {.leitura}
+O saldo líquido é zero. A taxa de mudança é 20%. Se as regressões atingirem operações críticas e os ganhos forem cosméticos, as versões têm riscos bem diferentes.
+:::
+
+### Um relatório que preserva o pareamento
+
+```python
+pares = [(1, 1)]*70 + [(0, 1)]*10 + [(1, 0)]*10 + [(0, 0)]*10
+ganhos = sum(a < b for a, b in pares)
+perdas = sum(a > b for a, b in pares)
+saldo = (ganhos - perdas) / len(pares)
+mudanca = (ganhos + perdas) / len(pares)
+assert (saldo, mudanca) == (0, 0.2)
+```
+
+Classifique os vinte desacordos por impacto e causa. Leia também uma amostra dos acertos compartilhados. Dois sistemas podem explorar a mesma deficiência do verificador. Inspecione as falhas compartilhadas em busca de ambiguidade ou ausência de ferramenta.
+
+Para quantificar incerteza, reamostre pares com reposição e recalcule o saldo em cada réplica. Se várias tarefas forem paráfrases do mesmo pedido, reamostre famílias inteiras. Se houver várias tentativas por tarefa, mantenha-as juntas. Declare a unidade de amostragem, os pesos e a política para erros de infraestrutura. Um intervalo amplo pode deixar a decisão em aberto mesmo com média positiva.
+
+### Experimente outra condição
+
+A versão B teve cinco timeouts e o painel os removeu. Como recuperar comparabilidade?
+
+::: {.callout-note collapse="true"}
+## Comparar com a análise
+
+Reconstrua a lista original de pedidos. Aplique a regra previamente definida para timeouts e mostre contagens por versão. Se a falha for de infraestrutura, repita conforme o protocolo em condições comparáveis. Na dúvida, apresente a sensibilidade do resultado ao tratamento das ausências.
+:::
+
+O [caso de reavaliação de artefatos](terminal-bench.qmd#caso-terminal-bench) separa mudança de agente e mudança de verificador.
+
 ## Exercício
 
 Uma suíte aceita apenas a redação literal da referência. Especifique dois controles que revelem se ela mede o objetivo.
@@ -47,5 +103,11 @@ Uma paráfrase com os mesmos fatos e o estado correto deve passar. Uma cópia pe
 :::
 
 ## Para aprofundar
+
+**Conexões com outras fontes do curso**
+
+[Juízes, viés e consistência](referencias.qmd#fonte-juizes) · [Avaliação em ambientes executáveis com Harbor](referencias.qmd#fonte-terminal-bench)
+
+**Material principal e aplicação**
 
 [Vídeo](https://youtu.be/_iVIugwpiUI) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf) · [Referências da sessão](referencias.qmd#fonte-benchmarks) · [Aplicar a skill `design-agent-evals`](pratica.qmd#design-agent-evals)

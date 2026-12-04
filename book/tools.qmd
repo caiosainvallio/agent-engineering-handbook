@@ -1,6 +1,6 @@
 # Ferramentas, function calling e MCP
 
-[Lecture 4 · CS329Z]{.kicker}
+[Padrões de agentes]{.kicker}
 
 O modelo pediu para criar um rascunho. A conexão caiu antes da confirmação. Repetir a operação pode criar duas cópias.
 
@@ -41,6 +41,64 @@ Contrato ilustrativo de uma escrita local. A chave identifica a intenção ao lo
 
 Um recibo inclui identificador persistido e revisão efetiva. Se a mesma chave vier com conteúdo diferente, devolva conflito. Registre só os metadados necessários.
 
+## Como saber se o modelo escolheu bem a ferramenta?
+
+Na aula, Toolformer oferece uma maneira de pensar sobre o valor informativo de uma chamada. Considere uma continuação de texto com um cálculo. Compare a perda de previsão da continuação sem chamada, com a chamada sem o retorno e com o resultado observado. Se a resposta da ferramenta reduz a perda o bastante frente às alternativas, o exemplo é candidato ao treino. Esse critério mede utilidade preditiva no texto. Uma transação em produção ainda precisa de um objetivo de negócio e de autorização.
+
+A discussão de Gorilla e BFCL mostra por que comparar caracteres é frágil. Duas chamadas podem diferir na ordem dos argumentos nomeados e representar a mesma operação. Uma árvore de sintaxe abstrata (*AST*) ajuda a identificar função e argumentos sem executar a chamada. Ela distingue um nome inexistente de um uso incorreto de uma função conhecida. Só uma verificação de estado consegue dizer se a alteração desejada ocorreu.
+
+Na demonstração acadêmica de MCP, o servidor intermedeia o acesso ao sistema de ensino. Esse desenho permite manter credenciais do serviço fora do contexto do modelo e aplicar regras específicas a cada operação.
+
+## Uma escrita com resposta perdida {#caso-tools}
+
+[Estudo de caso · dados ilustrativos]{.kicker}
+
+Uma equipe de suporte usa uma ferramenta para abrir um único chamado por solicitação. O modelo recebe um identificador temporário da solicitação. A aplicação deriva a chave de operação, associa a chave ao conteúdo normalizado e preserva essa associação ao retomar. Se o modelo gerar outra chave a cada tentativa, a proteção contra duplicatas perde o efeito.
+
+```{mermaid}
+sequenceDiagram
+ participant C as Cliente
+ participant S as Serviço
+ participant B as Registro
+ C->>S: Criar chamado K
+ S->>B: Gravar K e recibo R
+ B-->>S: Confirmado
+ S--xC: Resposta perdida
+ C->>S: Consultar K
+ S->>B: Ler operação
+ B-->>S: R
+ S-->>C: Mesmo recibo R
+```
+
+::: {.leitura}
+O ponto decisivo fica entre a gravação e a confirmação ao cliente. Um timeout descreve o que o cliente observou. O efeito no serviço continua pendente de verificação.
+:::
+
+### O contrato precisa distinguir quatro respostas
+
+|Resposta|O que o programa sabe|Ação permitida no exemplo|
+|---|---|---|
+|Confirmada|Existe recibo para a mesma intenção|Devolver o identificador|
+|Em processamento|O serviço reconhece a chave|Esperar dentro do prazo|
+|Conflito|A chave já representa outro conteúdo|Interromper e comparar revisões|
+|Desconhecida|A consulta foi inconclusiva|Reconciliar ou encaminhar|
+
+Imponha unicidade no ponto que produz o efeito. Uma consulta seguida por uma gravação sem proteção concorrente permite que duas requisições vejam a chave ausente. Se o efeito ocorrer em um serviço externo, uma transação no banco local só protege a parte local. Verifique se o serviço externo aceita a mesma chave e por quanto tempo a conserva.
+
+Teste duas chamadas simultâneas com conteúdo igual, uma com a mesma chave e conteúdo diferente e uma leitura logo após falha de rede. Conte chamados no serviço de destino e registre divergências entre os recibos. A taxa de respostas HTTP bem-sucedidas sozinha pode esconder duplicação.
+
+### Experimente outra condição
+
+O serviço só oferece busca por título e o índice pode demorar a atualizar. É seguro repetir a criação quando a busca retorna vazia?
+
+::: {.callout-note collapse="true"}
+## Comparar com a análise
+
+Uma busca vazia pode refletir atraso de indexação. Títulos também podem coincidir. Mantenha o estado incerto, busque um identificador confiável ou encaminhe para reconciliação. Só automatize a repetição depois de estabelecer uma garantia de deduplicação compatível com o prazo.
+:::
+
+Veja a [retomada de um fluxo com revisão](frameworks.qmd#caso-frameworks).
+
 ## Exercício
 
 Especifique três testes para o contrato acima, incluindo uma falha após a gravação.
@@ -52,5 +110,11 @@ Com revisão válida, há um recibo e um rascunho. Com revisão ausente, nenhuma
 :::
 
 ## Para aprofundar
+
+**Conexões com outras fontes do curso**
+
+[Frameworks, estado e execução durável](referencias.qmd#fonte-frameworks) · [Autoridade, privacidade e guardrails](referencias.qmd#fonte-seguranca)
+
+**Material principal e aplicação**
 
 [Vídeo](https://youtu.be/s0S38lz6O7M) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf) · [Referências da sessão](referencias.qmd#fonte-tools) · [Aplicar a skill `specify-agent-tools`](pratica.qmd#specify-agent-tools)

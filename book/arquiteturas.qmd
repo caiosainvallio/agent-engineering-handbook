@@ -1,0 +1,186 @@
+# Como escolher e combinar arquiteturas
+
+[Padrões de agentes]{.kicker}
+
+O pedido é comparar quatro fornecedores, identificar a menor proposta válida e explicar a decisão. Um preço pode estar em outra unidade. Uma proposta pode depender de um anexo. A escolha da arquitetura muda conforme a frequência dessas exceções, a existência de uma operação em lote e o custo de chamar o modelo novamente.
+
+Este capítulo usa o mesmo problema para comparar desenhos. As contas são hipóteses de projeto reproduzíveis. Os artigos vinculados ao longo do texto descrevem os métodos originais em seus próprios ambientes.
+
+## Separe três decisões antes de escolher um nome
+
+|Decisão|Alternativas|Pergunta de projeto|
+|---|---|---|
+|Quem decide o próximo passo?|Código, modelo ou ambos|Uma observação pode mudar a estratégia?|
+|Como a ação é expressa?|Função tipada, lote ou programa|Há operações repetitivas que cabem em uma execução local?|
+|O que volta à janela?|Resultado integral, resumo ou referência|Qual evidência é necessária para a próxima decisão?|
+
+[ReAct](https://arxiv.org/abs/2210.03629) organiza a alternância entre decisão, ação e observação. [CodeAct](https://arxiv.org/abs/2402.01030) permite expressar a ação como código executável. Um agente pode usar os dois. Também é possível agrupar chamadas estruturadas se o runtime permitir. A comparação útil especifica o contrato concreto de cada variante.
+
+## A mesma tarefa em quatro desenhos {#comparacao}
+
+**Workflow em lote.** Se as quatro propostas obedecem ao mesmo esquema, uma função consulta todas, normaliza unidades e devolve o mínimo com os IDs de origem. Use o modelo para redigir se houver necessidade. Preserve a lista de itens excluídos e seus motivos.
+
+**ReAct com uma consulta por decisão.** Leia a proposta A. Se a unidade estiver ausente, consulte o anexo correspondente antes de comparar. Registre o que foi observado, qual ação foi escolhida e o motivo de parada. A vantagem aparece quando uma observação muda de fato a próxima busca. Compare a taxa de chamadas úteis com uma versão que sempre pede todos os anexos.
+
+**CodeAct em ambiente isolado.** Uma ação em código pode percorrer registros, validar unidades e reter valores intermediários localmente. O exemplo abaixo considera valores inteiros em centavos, mesma moeda e ausência de frete. A comparação usa frações exatas para evitar empates artificiais por arredondamento.
+
+```python
+from fractions import Fraction
+
+def comparar(propostas):
+    validas, pendentes = {}, []
+    for codigo, centavos, unidades in propostas:
+        if centavos is None or not unidades or unidades < 0 or centavos < 0:
+            pendentes.append(codigo)
+            continue
+        validas[codigo] = Fraction(centavos, unidades)
+    minimo = min(validas.values(), default=None)
+    melhores = sorted(k for k, v in validas.items() if v == minimo)
+    return melhores, pendentes
+
+dados = [("A", 900, 3), ("B", 1100, 4), ("C", 300, None), ("D", 550, 2)]
+assert comparar(dados) == (["B", "D"], ["C"])
+```
+
+B e D empatam em 275 centavos por unidade. A proposta C ainda pode mudar a conclusão. O exemplo assume IDs únicos e entradas tipadas. Em um serviço real, valide essas premissas e a comparabilidade das condições comerciais. Se a rotina se repetir, promova a função testada ao catálogo de ferramentas e evite gerar o mesmo código a cada pedido.
+
+**Composição.** Faça a leitura inicial em lote. Use um loop limitado para resolver apenas as pendências. Recalcule por código, confira cobertura e redija. Se C continuar ambígua, informe o empate entre as propostas comparáveis e a pendência. Essa distinção deve aparecer na rubrica de qualidade.
+
+```{mermaid}
+flowchart TD
+ L[Consultar propostas em lote] --> F[Normalizar em código]
+ F --> Q{Há pendências?}
+ Q -->|Sim e há saldo| A[Escolher anexo ou pergunta]
+ A --> V{Nova evidência?}
+ V -->|Sim| F
+ V -->|Não| P[Resultado parcial]
+ Q -->|Saldo esgotado| P
+ Q -->|Não| T[Resultado completo]
+ P --> G[Conferir IDs, empates e escopo]
+ T --> G
+```
+
+## Simule o orçamento de inferência {#orcamento}
+
+Compare uma execução serial por item, um programa em lote e uma composição que consulta exceções. Altere a quantidade de itens e a fração que exige outra decisão. Os tempos representam médias assumidas para planejamento. Meça p95 nos traces reais.
+
+```{=html}
+<div class="experiment" id="arquitetura" role="group" aria-label="Comparador de arquiteturas">
+<label>Itens por pedido <b>4</b><input type="range" name="items" min="1" max="24" value="4"></label>
+<label>Fração com exceção (%) <b>25</b><input type="range" name="exceptions" min="0" max="100" step="5" value="25"></label>
+<label>Tempo por chamada ao modelo (ms) <b>900</b><input type="range" name="model" min="100" max="3000" step="100" value="900"></label>
+<label>Preparação do ambiente de código (ms) <b>600</b><input type="range" name="setup" min="0" max="5000" step="100" value="600"></label>
+<output aria-live="polite" aria-atomic="true"></output>
+<button type="button">Restaurar valores iniciais</button>
+<noscript>O cenário inicial está calculado logo abaixo.</noscript>
+</div>
+<script src="orcamento.js"></script>
+```
+
+As barras representam o tempo estimado de cada desenho. A largura é relativa à alternativa mais lenta no cenário selecionado.
+
+### Como auditar a conta
+
+Sejam n itens, e exceções arredondadas ao inteiro mais próximo, m milissegundos por chamada ao modelo e s de preparação do ambiente. Cada leitura externa leva 100 ms e ocorre em série. Cada chamada comum usa 400 tokens totais. Escrever o programa usa 700 tokens e a síntese final usa 400. O modelo simplificado mantém o contexto de cada chamada limitado e ignora filas, retries e descontos de cache.
+
+|Variante|Chamadas ao modelo|Tempo em ms|Tokens totais|
+|---|---:|---:|---:|
+|ReAct serial com exceções|n + e + 1|(n + e + 1)m + 100(n + e)|400(n + e + 1)|
+|CodeAct em lote, sinaliza pendências|2|2m + s + 100n|1.100|
+|Lote em código e ReAct nas exceções|2 + e|(2 + e)m + s + 100(n + e)|1.100 + 400e|
+
+Com quatro itens e uma exceção, o serial leva 5,9 s e usa 2.400 tokens. O lote leva 2,8 s e usa 1.100, mas deixa uma pendência. A composição leva 3,8 s e usa 1.500. Consultar uma exceção também pode falhar. Nenhum tempo calculado garante resolução.
+
+Entre o serial e a composição, sob estas premissas, o lote compensa em tempo quando a preparação custa menos que (n−1)m. Com uma ferramenta em lote já implementada, remova a geração do programa e substitua a preparação pelo custo observado do serviço. Se houver paralelismo, recalcule o caminho crítico. Se os prompts crescerem a cada turno, some tokens efetivamente enviados, inclusive texto repetido.
+
+## Como incorporar precisão e custo à decisão
+
+Monte uma amostra estratificada com pedidos uniformes, exceções resolvíveis, empates e documentos insuficientes. Compare as mesmas entradas. Defina sucesso completo, resposta parcial apropriada e erro material. Para extração, reporte precisão dos itens declarados válidos e recall dos realmente válidos. Para decisão, meça a proporção de pedidos com conjunto correto de vencedores e pendências.
+
+Calcule o custo somando entrada nova, entrada em cache e saída pelas respectivas tarifas, ferramentas, ambiente e revisão humana. Divida o total de todas as tentativas pelo número de resoluções aceitas. Com zero sucessos, relate o gasto e a ausência de resolução. Um custo médio por chamada baixo pode coexistir com custo alto por resolução.
+
+### Quanto custa uma resolução aceita? {#qualidade}
+
+Use cem pedidos pareados e a mesma regra de aceite para os três desenhos. No exemplo, uma resposta parcial é apropriada quando falta informação, mas a equipe acompanha separadamente a resolução completa. Os valores iniciais são fictícios e independentes do simulador de tempo. Substitua-os pelos resultados do seu teste. Use **todos** os pedidos no custo, inclusive os que falharam.
+
+```{=html}
+<div class="experiment quality" id="qualidade-medida" role="group" aria-label="Qualidade e custo por resolução">
+<p>Informe acertos completos em 100 pedidos e o gasto total em uma mesma unidade monetária.</p>
+<fieldset><legend>ReAct serial</legend>
+<label>Acertos <input name="a" type="number" min="0" max="100" value="90"></label>
+<label>Gasto <input name="ca" type="number" min="0" step="any" value="180"></label></fieldset>
+<fieldset><legend>CodeAct em lote</legend>
+<label>Acertos <input name="b" type="number" min="0" max="100" value="60"></label>
+<label>Gasto <input name="cb" type="number" min="0" step="any" value="90"></label></fieldset>
+<fieldset><legend>Composição</legend>
+<label>Acertos <input name="c" type="number" min="0" max="100" value="88"></label>
+<label>Gasto <input name="cc" type="number" min="0" step="any" value="132"></label></fieldset>
+<label>Mínimo de acertos em 100 pedidos <input name="floor" type="number" min="0" max="100" value="85"></label>
+<output aria-live="polite" aria-atomic="true"></output>
+<button type="button">Restaurar valores iniciais</button>
+</div>
+<script src="qualidade.js"></script>
+```
+
+No ponto inicial, o lote e a composição gastam 1,50 por resolução. Só a composição entre essas duas opções atende ao mínimo de 85 acertos. Eleve o mínimo para 90 e observe a mudança. Depois zere os acertos de uma alternativa. Sem resoluções, o quociente fica indefinido, mesmo que o gasto seja baixo.
+
+Um corte na média é apenas um primeiro filtro. Confira latência, incerteza e falhas críticas por segmento. Se uma única publicação indevida for inaceitável, exclua a variante que violou esse limite antes de ordenar por custo. Use a [comparação pareada](benchmarks.qmd#caso-benchmarks) para investigar diferenças pequenas.
+
+### Como escolher o próximo experimento
+
+|Sinal nos traces|Mudança candidata|Risco a acompanhar|
+|---|---|---|
+|Muitos turnos com a mesma transformação|Função em lote ou CodeAct|Falhas parciais invisíveis|
+|Primeiro resultado muda a próxima consulta|ReAct limitado|Loops sem evidência nova|
+|Dependências conhecidas e leituras independentes|Plano com DAG|Plano obsoleto após uma descoberta|
+|Respostas plausíveis divergem|Votação com verificação ou crítica|Erro compartilhado e custo de seleção|
+|Observações dominam o prompt|Ponteiros e mascaramento|Perda de evidência e do prefixo em cache|
+|Histórico antigo ainda contém decisões úteis|Resumo com fonte e estado protegido|Omissões e custo da compactação|
+
+## STORM e a pesquisa por perspectivas {#storm}
+
+O [STORM](https://arxiv.org/abs/2402.14207) inspira uma composição para preparar artigos com referências. Um esboço inicial oferece estrutura. Perspectivas diferentes sugerem perguntas que o esboço omitiu. A pesquisa fornece evidências e a estrutura é revisada antes da redação. O diagrama é uma adaptação para o assistente de editais.
+
+```{mermaid}
+flowchart TD
+ T[Tema do artigo] --> O[Esboço inicial]
+ T --> P[Escolher perspectivas]
+ P --> A[Dúvidas de candidatos]
+ P --> B[Dúvidas da secretaria]
+ A --> E[Pesquisar e registrar fontes]
+ B --> E
+ E --> Q{Lacuna relevante e saldo?}
+ Q -->|Sim| E
+ Q -->|Não| J[Revisar estrutura]
+ O --> J
+ J --> R[Redigir com fontes por afirmação]
+```
+
+O encadeamento ordena as fases. A delegação descobre as perspectivas. Entrevistas independentes admitem paralelo. Perguntas de seguimento refinam a pesquisa. Limite turnos e fontes, deduplique evidências e marque contradições. Uma pergunta adicional só vale o custo se aumentar cobertura ou resolver uma incerteza relevante.
+
+Compare esboço direto, busca única e pesquisa por perspectivas com o mesmo orçamento. Peça avaliação cega de organização e cobertura. Confira separadamente a sustentação de cada citação. Uma redação mais rica pode introduzir afirmações sem fonte.
+
+## Archon e a busca pela composição {#archon}
+
+O [Archon](https://proceedings.mlr.press/v267/saad-falcon25a.html) explora combinações de modelos e operações em tempo de inferência. O espaço inclui gerar candidatas, criticar, ordenar, fundir, verificar e criar ou aplicar testes. A busca de arquitetura pode usar resultados anteriores para escolher a próxima configuração a experimentar. Distinga o custo de descobrir o desenho do custo de executá-lo em cada pedido futuro.
+
+```{mermaid}
+flowchart TD
+ G[Gerar candidatas] --> C[Criticar com critérios]
+ C --> R[Ordenar]
+ R --> F[Fundir contribuições compatíveis]
+ F --> V[Verificar resultado]
+ T[Testes da tarefa] --> V
+ V --> M[Qualidade, custo e tempo]
+ M --> B[Busca no desenvolvimento]
+ B -->|Próxima configuração| G
+ M -->|Configuração congelada| H[Avaliação reservada]
+```
+
+O ciclo externo pertence ao desenvolvimento. Um pedido de produção executa o desenho escolhido. Compare um gerador único, várias amostras com seleção e uma variante com fusão. Se uma candidata correta já existia e a seleção a descartou, invista no seletor. Se a fusão introduziu contradição, preserve a melhor candidata verificada. Se nenhuma acertou, investigue evidência, diversidade e dificuldade antes de aumentar o número de amostras.
+
+## Registro de decisão para levar ao projeto
+
+Documente tarefa, baseline, autoridade, orçamento, alternativas descartadas e hipótese de ganho. Registre mediana e p95 de latência, tokens por tipo, custo por resolução, qualidade por família, incidentes e condição para reverter. Escolha entre candidatas que cumpram as restrições obrigatórias e anote qual mudança no tráfego justificaria repetir a comparação.
+
+Continue com [planejamento e reflexão](padroes.qmd), [gestão de contexto](contexto.qmd), [ameaças](riscos.qmd) e [comparações pareadas](benchmarks.qmd#caso-benchmarks). Fontes do curso sobre [padrões](referencias.qmd#fonte-padroes), [inferência](referencias.qmd#fonte-inferencia), [otimização](referencias.qmd#fonte-otimizacao) e [avaliação](referencias.qmd#fonte-benchmarks).

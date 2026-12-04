@@ -1,0 +1,281 @@
+---
+toc: false
+---
+
+# Mapa mental por assunto
+
+Comece pela decisão que precisa tomar. Abra um ramo e depois um tópico para chegar ao exemplo correspondente. Os cinco ramos também organizam o menu do livro.
+
+::: {.mindtree}
+[Engenharia de agentes]{.rootnode}
+
+```{=html}
+<div class="treebuttons" hidden><button type="button" data-open="yes">Expandir tudo</button> <button type="button" data-open="no">Recolher tudo</button></div>
+```
+
+<details class="branch" open>
+<summary><span>01</span> Padrões de workflow</summary>
+
+Quais etapas já são previsíveis?
+
+<details class="twig">
+<summary>Controle e autonomia</summary>
+
+Escolha entre uma chamada direta, um fluxo programado e um loop limitado. Separe liberdade de pesquisa e autoridade de escrita. [Explorar Controle e autonomia](fundamentos.qmd#caso-fundamentos)
+
+</details>
+
+<details class="twig">
+<summary>Encadeamento e routing</summary>
+
+Valide saídas intermediárias. Encaminhe pedidos a rotas conhecidas e conte o custo de corrigir classificações erradas. [Explorar Encadeamento e routing](workflows.qmd#chaining)
+
+</details>
+
+<details class="twig">
+<summary>Paralelização e votação</summary>
+
+Divida partes independentes ou compare soluções para a mesma pergunta. Meça dependências entre erros. [Explorar Paralelização e votação](workflows.qmd#paralelo)
+
+</details>
+
+<details class="twig">
+<summary>Orquestração e revisão</summary>
+
+Descubra subtarefas durante a leitura. Limite a revisão ao feedback que o gerador consegue usar. [Explorar Orquestração e revisão](workflows.qmd#orquestracao)
+
+</details>
+
+<details class="twig">
+<summary>DSPy, LangGraph e Temporal</summary>
+
+Separe a qualidade da transformação, as transições de estado e a recuperação após interrupção. [Explorar DSPy, LangGraph e Temporal](frameworks.qmd#caso-frameworks)
+
+</details>
+
+</details>
+
+<details class="branch">
+<summary><span>02</span> Padrões de agentes</summary>
+
+Quando a próxima ação depende do que foi observado?
+
+<details class="twig">
+<summary>ReAct e CodeAct</summary>
+
+Combine decisão adaptativa e execução em código. Compare com uma função em lote sob o mesmo orçamento. [Explorar ReAct e CodeAct](arquiteturas.qmd#orcamento)
+
+</details>
+
+<details class="twig">
+<summary>Reflexion e CRITIC</summary>
+
+Verifique uma saída, identifique o erro e decida se a lição merece persistir. [Explorar Reflexion e CRITIC](padroes.qmd#reflexao)
+
+</details>
+
+<details class="twig">
+<summary>ReWOO e LLMCompiler</summary>
+
+Planeje referências e dependências. Localize o caminho crítico e os pontos de replanejamento. [Explorar ReWOO e LLMCompiler](padroes.qmd#planejar)
+
+</details>
+
+<details class="twig">
+<summary>STORM e Archon</summary>
+
+Organize pesquisa por perspectivas ou procure combinações de geração, crítica, seleção e verificação. [Explorar STORM e Archon](arquiteturas.qmd#storm)
+
+</details>
+
+<details class="twig">
+<summary>Ferramentas e MCP</summary>
+
+Trate recibos, erros recuperáveis, escopo e escritas de resultado incerto. [Explorar Ferramentas e MCP](tools.qmd#caso-tools)
+
+</details>
+
+<details class="twig">
+<summary>Equipes e handoffs</summary>
+
+Escolha responsáveis e faça a integração com evidência. Simule o custo de coordenação. [Explorar Equipes e handoffs](equipes.qmd#simulador-equipes)
+
+</details>
+
+<details class="twig">
+<summary>Coding agents</summary>
+
+Projete observações e edições que ajudem a localizar falhas e a verificar o patch. [Explorar Coding agents](codigo.qmd#caso-codigo)
+
+</details>
+
+</details>
+
+<details class="branch">
+<summary><span>03</span> Gestão de contexto e memória</summary>
+
+O que precisa estar visível agora e o que deve sobreviver à sessão?
+
+<details class="twig">
+<summary>Foco, continuidade e KV cache</summary>
+
+Compare prefill e decode. Varie prefixo reaproveitado, tamanho da entrada e extensão da resposta. [Explorar Foco, continuidade e KV cache](inferencia.qmd#simulador-inferencia)
+
+</details>
+
+<details class="twig">
+<summary>Event log, compaction e masking</summary>
+
+Reconstrua a janela a partir de eventos. Escolha o que resumir, mascarar ou manter por referência. [Explorar Event log, compaction e masking](contexto.qmd#tecnicas)
+
+</details>
+
+<details class="twig">
+<summary>Isolamento e progressive disclosure</summary>
+
+Use o caso Pi para estudar ramificações, carregamento de skills e efeitos que persistem fora do histórico. [Explorar Isolamento e progressive disclosure](contexto.qmd#pi)
+
+</details>
+
+<details class="twig">
+<summary>RAG e recuperação iterativa</summary>
+
+Acompanhe a evidência da indexação à resposta. Simule a fusão de rankings. [Explorar RAG e recuperação iterativa](rag.qmd#caso-rag)
+
+</details>
+
+<details class="twig">
+<summary>Memória e esquecimento</summary>
+
+Diferencie episódio, fato e procedimento. Teste correção retroativa e isolamento por projeto. [Explorar Memória e esquecimento](memoria.qmd#caso-memoria)
+
+</details>
+
+</details>
+
+<details class="branch">
+<summary><span>04</span> Riscos e segurança</summary>
+
+O que pode dar errado mesmo quando o agente relata sucesso?
+
+<details class="twig">
+<summary>Acidentes e reward hacking</summary>
+
+Separe incentivo inadequado, ação errada, perda de contexto e relato sem evidência. [Explorar Acidentes e reward hacking](riscos.qmd#acidentes)
+
+</details>
+
+<details class="twig">
+<summary>Injeções, fontes e privacidade</summary>
+
+Revise procedência, escopo de leitura e destino. Inclua índices, rascunhos e logs. [Explorar Injeções, fontes e privacidade](riscos.qmd#ameacas)
+
+</details>
+
+<details class="twig">
+<summary>Alinhamento e colusão</summary>
+
+Investigue incentivos compartilhados, erros correlacionados e independência da verificação. [Explorar Alinhamento e colusão](riscos.qmd#alinhamento)
+
+</details>
+
+<details class="twig">
+<summary>Defesa por arquitetura</summary>
+
+Compare seletor restrito, plano fixado, leitor isolado, sandbox e aprovação por revisão. [Explorar Defesa por arquitetura](riscos.qmd#defesas)
+
+</details>
+
+<details class="twig">
+<summary>Utilidade sob restrições</summary>
+
+Teste se um aviso legítimo continua útil quando o histórico inclui dados de terceiros. [Explorar Utilidade sob restrições](seguranca.qmd#caso-seguranca)
+
+</details>
+
+</details>
+
+<details class="branch">
+<summary><span>05</span> Dados, avaliação e otimização</summary>
+
+Como saber se uma mudança melhorou o sistema?
+
+<details class="twig">
+<summary>Análise de erros e julgamento humano</summary>
+
+Transforme falhas reproduzíveis em regressões e examine abandono e custo de revisão. [Explorar Análise de erros e julgamento humano](andrew-ng.qmd#caso-andrew-ng)
+
+</details>
+
+<details class="twig">
+<summary>Trajetórias e ambientes</summary>
+
+Converta tutoriais em tarefas reiniciáveis com estratégias alternativas e evidência independente. [Explorar Trajetórias e ambientes](dados.qmd#caso-dados)
+
+</details>
+
+<details class="twig">
+<summary>Qualidade e currículo adaptativo</summary>
+
+Verifique alinhamento, remova vazamentos e reavalie a dificuldade conforme a política evolui. [Explorar Qualidade e currículo adaptativo](curadoria.qmd#caso-curadoria)
+
+</details>
+
+<details class="twig">
+<summary>Benchmarks e comparações pareadas</summary>
+
+Separe ganhos, regressões e incerteza. Preserve famílias na amostragem. [Explorar Benchmarks e comparações pareadas](benchmarks.qmd#caso-benchmarks)
+
+</details>
+
+<details class="twig">
+<summary>Juízes e confiabilidade</summary>
+
+Calibre contra pessoas, teste vieses e dimensione a fila de revisão. [Explorar Juízes e confiabilidade](juizes.qmd#simulador-juizes)
+
+</details>
+
+<details class="twig">
+<summary>Terminal-Bench e Harbor</summary>
+
+Decida quando reavaliar os mesmos artefatos e quando repetir as execuções. [Explorar Terminal-Bench e Harbor](terminal-bench.qmd#caso-terminal-bench)
+
+</details>
+
+<details class="twig">
+<summary>Prompts, pesos e otimização</summary>
+
+Escolha uma candidata sob restrições por grupo e preserve um teste independente. [Explorar Prompts, pesos e otimização](otimizacao.qmd#caso-otimizacao)
+
+</details>
+
+</details>
+
+:::
+
+```{=html}
+<script>
+(() => {
+  const tree = document.querySelector('.mindtree')
+  const actions = tree.querySelector('.treebuttons')
+  actions.hidden = false
+  for(const button of actions.querySelectorAll('button')){
+    button.onclick = () => {
+      for(const item of tree.querySelectorAll('details')) item.open = button.dataset.open === 'yes'
+    }
+  }
+})()
+</script>
+```
+
+## Conexões entre os ramos
+
+|Se o problema é…|Comece por…|Confira também…|
+|---|---|---|
+|Muitos turnos repetitivos|[Comparar arquiteturas](arquiteturas.qmd#comparacao)|[Custo de contexto](contexto.qmd#tecnicas)|
+|Uma escrita foi repetida|[Recibos de ferramenta](tools.qmd#caso-tools)|[Retomada do workflow](frameworks.qmd#caso-frameworks)|
+|A resposta cita a versão errada|[Recuperação](rag.qmd#caso-rag)|[Validade temporal](memoria.qmd#caso-memoria)|
+|A equipe concorda e erra|[Coordenação](equipes.qmd#caso-equipes)|[Incentivos e revisão](riscos.qmd#alinhamento)|
+|A média melhorou, mas há reclamações|[Análise de erros](andrew-ng.qmd#caso-andrew-ng)|[Regressões pareadas](benchmarks.qmd#caso-benchmarks)|
+
+Para localizar uma gravação específica, use a [correspondência com as aulas](mapa.qmd).

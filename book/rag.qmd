@@ -1,6 +1,6 @@
 # RAG da indexação à resposta
 
-[Lecture 3 · CS329Z]{.kicker}
+[Gestão de contexto e memória]{.kicker}
 
 O texto certo existe no acervo, mas o agente cita uma versão antiga. Para corrigir o erro, descubra em qual etapa a versão vigente desapareceu.
 
@@ -41,6 +41,75 @@ Faça três execuções com o mesmo gerador. Use a busca normal, depois os melho
 
 Separe falhas de cobertura, ranking e geração. Injete o trecho ideal no gerador para estimar quanto melhorar a busca ajudaria. Em *agentic RAG*, Self-RAG aprende decisões de busca e crítica, CRAG avalia a recuperação e aciona correções, e Search-R1 aprende busca iterativa por reforço. Antes de adicionar um loop, experimente uma reformulação limitada. Pare quando não surgirem fontes novas e informe a lacuna.
 
+## Quando o trecho perde o sujeito
+
+No exemplo de relatório empresarial discutido na aula, um trecho descreve crescimento de receita. Empresa, ano e trimestre estão em outra parte do documento. A pergunta contém exatamente esses termos ausentes. Um erro de segmentação aparece na superfície como baixa similaridade.
+
+Em *contextual retrieval*, gere uma descrição curta do papel do trecho e indexe descrição e texto. Preserve os campos separadamente para que uma descrição gerada incorretamente possa ser corrigida e jamais vire citação primária. Em *late chunking*, obtenha representações contextualizadas dos tokens antes de agregá-los por intervalo. Essa opção depende de acesso às representações por token e da capacidade de processar o documento. Uma API que só entrega um vetor por entrada pode limitar essa escolha.
+
+Uma terceira opção é recuperar pelo trecho e expandir a seção pai apenas na leitura. Ela preserva a precisão de localização e traz exceções vizinhas. Se o trecho nunca entra entre os candidatos, a expansão tardia não terá oportunidade de ajudar.
+
+## Duas empresas, o mesmo percentual {#caso-rag}
+
+[Estudo de caso · dados ilustrativos]{.kicker}
+
+Monte uma coleção mínima. A e B mencionam crescimento de 8%, mas pertencem a empresas diferentes. C é uma nota que muda a base de comparação de B. A pergunta pede o crescimento comparável da empresa de B. Marque B e C como necessários. Uma resposta que reproduz o percentual sem a ressalva pode ser fiel a B e incompleta para a pergunta.
+
+```{mermaid}
+flowchart TD
+ D[Relatório e seção] --> O[Trecho original e localização]
+ D --> M[Empresa, período e contexto]
+ M --> I[Índice de busca]
+ O --> I
+ I --> R[Recuperar B]
+ R --> P[Expandir seção e localizar C]
+ P --> V[Conferir afirmações nos originais]
+ O --> V
+```
+
+::: {.leitura}
+A descrição ajuda a localizar B. A evidência que autoriza a conclusão permanece nos originais B e C.
+:::
+
+### Descubra onde a evidência desaparece
+
+|Configuração|Dois primeiros trechos|Recall@2|Leitura do resultado|
+|---|---|---|---|
+|Trecho isolado|A, B|0,5|A empresa errada ocupa uma vaga|
+|Metadados e busca híbrida|B, A|0,5|Melhorou a primeira posição, ainda falta a nota|
+|Expansão da seção com o mesmo limite|B, C|1,0|As duas evidências chegaram ao leitor|
+
+Se o leitor continuar errando na última linha, peça que associe cada afirmação ao trecho que a sustenta e avalie a composição das duas evidências. Aumentar k pode encobrir o defeito e elevar o custo.
+
+Num loop de busca como o estudado com Search-R1, a política pode aprender a consultar de novo a partir da recompensa final. Para diagnosticar uma implementação, registre também a novidade de cada rodada. Uma segunda chamada que encontra C tem valor observável. Uma terceira que devolve apenas B e C consome saldo. Compare com uma regra simples de expansão antes de investir em aprendizagem da política.
+
+### Quando duas listas mudam o vencedor? {#simulador-rag}
+
+O trecho A aparece só em primeiro na busca lexical. B fica em segundo na lexical e na posição escolhida na densa. Cada presença contribui com 1/(c + posição). Comece com c = 60. Depois use c = 0 e mova B para a quarta posição. Observe como a constante altera a vantagem do primeiro lugar.
+
+```{=html}
+<div class="experiment" data-experiment="rag" role="group" aria-label="Quando duas listas mudam o vencedor?">
+<label>Constante c da fusão <b aria-hidden="true">60</b><input type="range" name="constante" min="0" max="100" step="1" value="60" aria-label="Constante c da fusão"></label>
+<label>Posição de B na busca densa <b aria-hidden="true">2</b><input type="range" name="posicao" min="1" max="20" step="1" value="2" aria-label="Posição de B na busca densa"></label>
+<output aria-live="polite" aria-atomic="true"></output>
+<button type="button">Restaurar valores iniciais</button>
+<noscript>Ative o JavaScript para alterar os valores.</noscript>
+</div>
+<script src="experimentos.js"></script>
+```
+
+### Experimente outra condição
+
+O recuperador trouxe B e C, mas C é uma nota de outra edição. Como mudar o teste?
+
+::: {.callout-note collapse="true"}
+## Comparar com a análise
+
+Inclua versão e relação de escopo nos rótulos. Meça cobertura do conjunto compatível por pergunta e crie um negativo difícil com texto semelhante e vigência diferente. Se a edição correta faltar no acervo, a resposta aceitável deve explicitar essa lacuna.
+:::
+
+A [curadoria de famílias de exemplos](curadoria.qmd#caso-curadoria) ajuda a evitar que cópias do mesmo relatório contaminem o teste.
+
 ## Exercício
 
 Há quatro trechos relevantes. Os três primeiros resultados são irrelevante, relevante e relevante. Calcule hit, recall e contribuição ao MRR. Explique como a resposta ainda pode falhar.
@@ -52,5 +121,11 @@ Hit@3 vale 1, recall@3 vale 0,5 e a contribuição ao MRR vale 0,5. Pode faltar 
 :::
 
 ## Para aprofundar
+
+**Conexões com outras fontes do curso**
+
+[Inferência e Context Engineering](referencias.qmd#fonte-inferencia) · [Qualidade, diversidade e learnability](referencias.qmd#fonte-curadoria)
+
+**Material principal e aplicação**
 
 [Vídeo](https://youtu.be/psLc-46GqY0) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf) · [Referências da sessão](referencias.qmd#fonte-rag) · [Aplicar a skill `evaluate-agent-retrieval`](pratica.qmd#evaluate-agent-retrieval)

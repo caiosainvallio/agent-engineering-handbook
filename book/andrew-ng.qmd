@@ -1,6 +1,6 @@
-# Andrew Ng e a passagem do protótipo à operação
+# Análise de erros e julgamento na operação
 
-[Andrew Ng · CS329Z]{.kicker}
+[Dados, avaliação e otimização]{.kicker}
 
 Quando vale investir em uma suíte formal? Quando a equipe começa a corrigir uma falha e a reintroduzir outra sem perceber, já há casos concretos para automatizar.
 
@@ -36,6 +36,61 @@ Para preservar aprendizado, peça a quem conduz a mudança que explique um caso 
 
 Em 40 comparações fictícias, oito falharam. Cinco não recuperaram a retificação, duas perderam o campus e uma publicou sem autorização. Suspenda primeiro a escrita indevida pelo impacto. Para a falha frequente, forneça manualmente a retificação e repita. Se quatro respostas melhorarem, há evidência para investir na busca. O ganho observado é local à amostra.
 
+## Quando substituir improviso por avaliação repetível
+
+No encontro com Andrew Ng, a passagem de experimentação livre para avaliações disciplinadas acompanha o tipo de incerteza. Quando a equipe ainda desconhece o problema dominante, protótipos baratos permitem observar estratégias diferentes. Quando alterações aparentemente boas começam a desfazer ganhos anteriores, já existe material para regressões. Uma porcentagem universal de acerto seria um gatilho frágil para essa mudança.
+
+O relato de um protótipo de programação também separa rapidez de amplitude de acesso. É possível iterar depressa em uma área de trabalho restrita. Em um projeto real, confira os recursos efetivamente acessíveis, incluindo serviços externos e credenciais. Ajuste revisão humana à consequência do erro e à força dos testes.
+
+Há uma implicação para aprendizado. Se a pessoa só lê a justificativa da solução vencedora, pode perder a capacidade de formular alternativas. Antes de consultar o agente, peça uma previsão sobre onde ocorrerá a primeira falha e uma observação que refutaria essa previsão.
+
+## Como decidir qual protótipo merece outra semana {#caso-andrew-ng}
+
+[Estudo de caso · dados ilustrativos]{.kicker}
+
+Uma equipe compara duas formas de responder a dúvidas sobre um produto. A recupera documentos e responde em uma etapa. B faz uma pergunta de esclarecimento antes de buscar quando a versão do produto está ausente. A equipe precisa julgar a utilidade da pergunta e verificar a correção da resposta.
+
+```{mermaid}
+flowchart TD
+ P[Mesmos pedidos para A e B] --> V[Verificar versão e fonte]
+ P --> J[Julgar necessidade da pergunta]
+ V --> D[Examinar desacordos]
+ J --> D
+ D --> R{Causa reproduzível?}
+ R -->|Sim| T[Teste de regressão]
+ R -->|Não| E[Coletar evidência nova]
+ T --> S[Reavaliar em outra amostra]
+```
+
+::: {.leitura}
+A pergunta adicional pode reduzir respostas incorretas e aumentar abandono. Se a avaliação só contar conversas concluídas, a segunda consequência desaparece.
+:::
+
+### Leia os denominadores antes de escolher
+
+|Medida em cem pedidos por versão|A|B|
+|---|---:|---:|
+|Conversas concluídas|100|80|
+|Respostas corretas|78|72|
+|Acerto entre concluídas|78%|90%|
+|Resoluções corretas por pedido iniciado|78%|72%|
+
+Se o objetivo for maximizar resoluções por pedido, B ainda perde. Se respostas erradas tiverem custo alto, a queda de 22 para oito respostas erradas pode justificar outro desenho. Investigue os vinte abandonos e teste uma terceira versão que pergunte somente quando a resposta realmente variar por edição.
+
+Para a revisão humana, apresente pares sem identificar o protótipo. Peça que o especialista diga qual informação ausente alteraria a orientação. Transforme os casos consensuais em testes e registre os desacordos como decisões de produto. Se a equipe não consegue dizer quando uma pergunta é necessária, a próxima tarefa é especificar o serviço.
+
+### Experimente outra condição
+
+O produto passa a encaminhar casos ambíguos para atendimento humano. Como evitar que essa mudança pareça um ganho automático?
+
+::: {.callout-note collapse="true"}
+## Comparar com a análise
+
+Registre resolução automática, encaminhamento apropriado, resolução posterior, espera e abandono. Atribua o custo da fila. Acompanhe cada pedido até um horizonte declarado e apresente separadamente os que ainda não tiveram desfecho.
+:::
+
+Veja a [calibração de decisões de revisão](juizes.qmd#caso-juizes) e a [comparação pareada de versões](benchmarks.qmd#caso-benchmarks).
+
 ## Exercício
 
 Crie um registro de erro que permita a outra pessoa reproduzir a decisão de prioridade.
@@ -47,5 +102,11 @@ Inclua versão, pedido minimizado, resultado esperado, efeito observado, primeir
 :::
 
 ## Para aprofundar
+
+**Conexões com outras fontes do curso**
+
+[Como desenhar um benchmark](referencias.qmd#fonte-benchmarks) · [Juízes, viés e consistência](referencias.qmd#fonte-juizes)
+
+**Material principal e aplicação**
 
 [Vídeo](https://youtu.be/aDHf1r6ZZRA) · [Referências da sessão](referencias.qmd#fonte-andrew-ng) · [Aplicar a skill `triage-agent-errors`](pratica.qmd#triage-agent-errors)
