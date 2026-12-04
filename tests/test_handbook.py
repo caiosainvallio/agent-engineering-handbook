@@ -28,7 +28,7 @@ class Handbook(unittest.TestCase):
             self.assertFalse(avaliar(output))
 
     def test_broken_skill_rejected(self):
-        src = ROOT/"skills"/"design-agent-evals"
+        src = ROOT/"skills"/"agent-evals"
         with tempfile.TemporaryDirectory() as tmp:
             dest = shutil.copytree(src, Path(tmp)/src.name)
             skill(dest)

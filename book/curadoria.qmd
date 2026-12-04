@@ -110,4 +110,4 @@ Mantenha cada família em uma única partição e reporte a escassez de família
 
 **Material principal e aplicação**
 
-[Vídeo](https://youtu.be/y2cwbmOy12U) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf) · [Referências da sessão](referencias.qmd#fonte-curadoria) · [Aplicar a skill `curate-agent-data`](pratica.qmd#curate-agent-data)
+[Vídeo](https://youtu.be/y2cwbmOy12U) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf) · [Referências da sessão](referencias.qmd#fonte-curadoria) · [Aplicar a skill `agent-evals`](pratica.qmd#agent-evals)

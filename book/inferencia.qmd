@@ -127,4 +127,4 @@ O total cai de dez para nove segundos se a taxa permanecer igual. O início cont
 
 **Material principal e aplicação**
 
-[Vídeo](https://youtu.be/Vr1NzH8bT44) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf) · [Referências da sessão](referencias.qmd#fonte-inferencia) · [Aplicar a skill `budget-agent-context`](pratica.qmd#budget-agent-context)
+[Vídeo](https://youtu.be/Vr1NzH8bT44) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf) · [Referências da sessão](referencias.qmd#fonte-inferencia) · [Aplicar a skill `agent-architecture`](pratica.qmd#agent-architecture)

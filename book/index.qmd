@@ -47,7 +47,7 @@ Desenhe o [benchmark](benchmarks.qmd), calibre o [juiz](juizes.qmd) e confira a 
 
 ### O que levar ao projeto?
 
-Abra a [biblioteca de 13 skills](pratica.qmd). Cada pacote inclui um procedimento, um modelo de decisão e um exemplo.
+Abra a [biblioteca de duas skills](pratica.qmd). Escolha pelo trabalho que precisa entregar. Uma ajuda a projetar o sistema e a outra a investigar falhas e comparar versões.
 :::
 :::
 

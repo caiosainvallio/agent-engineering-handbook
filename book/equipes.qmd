@@ -129,4 +129,4 @@ Se o prazo obrigatório for dez minutos e o custo couber no orçamento, valide a
 
 **Material principal e aplicação**
 
-[Vídeo](https://youtu.be/TlX_ft_PQIM) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf) · [Referências da sessão](referencias.qmd#fonte-equipes) · [Aplicar a skill `coordinate-agent-team`](pratica.qmd#coordinate-agent-team)
+[Vídeo](https://youtu.be/TlX_ft_PQIM) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf) · [Referências da sessão](referencias.qmd#fonte-equipes) · [Aplicar a skill `agent-architecture`](pratica.qmd#agent-architecture)

@@ -71,4 +71,4 @@ Foram observados zero efeitos indevidos em vinte casos proibidos e 20% de conclu
 
 ## Fontes e aplicação
 
-A [sessão de segurança](referencias.qmd#fonte-seguranca) orienta este capítulo. Cruze-a com [memória](referencias.qmd#fonte-memoria), [coordenação](referencias.qmd#fonte-equipes) e [avaliação](referencias.qmd#fonte-benchmarks). Aplique a [matriz de privacidade](seguranca.qmd#caso-seguranca) e a skill [bound-agent-actions](pratica.qmd#bound-agent-actions).
+A [sessão de segurança](referencias.qmd#fonte-seguranca) orienta este capítulo. Cruze-a com [memória](referencias.qmd#fonte-memoria), [coordenação](referencias.qmd#fonte-equipes) e [avaliação](referencias.qmd#fonte-benchmarks). Aplique a [matriz de privacidade](seguranca.qmd#caso-seguranca) e a skill [agent-architecture](pratica.qmd#agent-architecture).

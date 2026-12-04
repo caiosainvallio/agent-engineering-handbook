@@ -117,4 +117,4 @@ Com revisão válida, há um recibo e um rascunho. Com revisão ausente, nenhuma
 
 **Material principal e aplicação**
 
-[Vídeo](https://youtu.be/s0S38lz6O7M) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf) · [Referências da sessão](referencias.qmd#fonte-tools) · [Aplicar a skill `specify-agent-tools`](pratica.qmd#specify-agent-tools)
+[Vídeo](https://youtu.be/s0S38lz6O7M) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf) · [Referências da sessão](referencias.qmd#fonte-tools) · [Aplicar a skill `agent-architecture`](pratica.qmd#agent-architecture)

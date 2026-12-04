@@ -1,5 +1,15 @@
 # Registro de verificações
 
+## Revisão das skills por decisão de projeto
+
+As 13 entradas já tratavam de assuntos, mas exigiam escolher entre etapas próximas, como desenhar um benchmark, calibrar o juiz e analisar erros. A revisão mantém duas decisões independentes. Uma define como o sistema deve funcionar. A outra verifica o que aconteceu e se há evidência para mudar. Os guias específicos ficam dentro dos pacotes. O histórico abaixo registra as contagens das edições anteriores.
+
+- O build local verificou 28 páginas, 2.074 referências internas, 17 sessões e dois ZIPs. Os 13 destinos de seção antigos da biblioteca continuam no guia de migração. Os endereços de download mudaram.
+- Os 11 testes passaram. Entre os casos negativos há gravação duplicada, divulgação de recibo sem autorização, entrada incompleta e falha crítica oculta por melhora da média.
+- Os dois pacotes passaram no validador de formato do Codex. Extraí os ZIPs em uma pasta temporária e executei os dois auxiliares fora do repositório. Os exemplos usam dados sintéticos.
+- O teste em Chrome passou nas larguras de 390 e 1280 pixels, incluindo os 43 diagramas.
+- A descoberta automática nos três clientes e o impacto em projetos reais continuam sem medição. O [protocolo comparativo](tests/avaliar-skills.md) descreve como testar essas duas hipóteses separadamente.
+
 ## Edição temática
 
 As 15 aulas e os dois encontros foram consultados individualmente no NotebookLM. Dois mapas e uma síntese de arquitetura orientaram a organização por assunto. Os materiais de trabalho não foram incorporados ao repositório. O livro usa referências públicas e distingue os estudos originais dos cenários de engenharia construídos para esta edição.

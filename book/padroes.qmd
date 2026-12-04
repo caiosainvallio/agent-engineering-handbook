@@ -136,4 +136,4 @@ Em série são 10 segundos. Em paralelo são 8. Se a segunda consulta depender d
 
 **Material principal e aplicação**
 
-[Vídeo](https://youtu.be/JC_pLC5EX_w) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf) · [Referências da sessão](referencias.qmd#fonte-padroes) · [Aplicar a skill `design-agent-workflow`](pratica.qmd#design-agent-workflow)
+[Vídeo](https://youtu.be/JC_pLC5EX_w) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf) · [Referências da sessão](referencias.qmd#fonte-padroes) · [Aplicar a skill `agent-architecture`](pratica.qmd#agent-architecture)

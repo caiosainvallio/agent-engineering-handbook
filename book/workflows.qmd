@@ -71,4 +71,4 @@ Use routing para separar os dois formatos. Encadeie extração, validação e re
 
 ## Fontes e aplicação
 
-Cruze [padrões](referencias.qmd#fonte-padroes), [coordenação](referencias.qmd#fonte-equipes), [avaliação](referencias.qmd#fonte-benchmarks) e [julgamento](referencias.qmd#fonte-juizes). A skill [design-agent-workflow](pratica.qmd#design-agent-workflow) organiza a decisão.
+Cruze [padrões](referencias.qmd#fonte-padroes), [coordenação](referencias.qmd#fonte-equipes), [avaliação](referencias.qmd#fonte-benchmarks) e [julgamento](referencias.qmd#fonte-juizes). A skill [agent-architecture](pratica.qmd#agent-architecture) organiza a decisão.

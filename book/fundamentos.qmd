@@ -110,4 +110,4 @@ Encerre com resposta quando cada diferença tiver fonte e vigência. Peça escla
 
 **Material principal e aplicação**
 
-[Vídeo](https://youtu.be/DGI4vucR71w) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf) · [Referências da sessão](referencias.qmd#fonte-fundamentos) · [Aplicar a skill `design-agent-workflow`](pratica.qmd#design-agent-workflow)
+[Vídeo](https://youtu.be/DGI4vucR71w) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf) · [Referências da sessão](referencias.qmd#fonte-fundamentos) · [Aplicar a skill `agent-architecture`](pratica.qmd#agent-architecture)

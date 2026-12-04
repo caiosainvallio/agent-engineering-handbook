@@ -1,0 +1,5 @@
+case,slice,base,candidate,base_cost,candidate_cost
+a,routine,fail,pass,1,1.5
+b,routine,fail,pass,1,1.5
+c,restricted,fail,fail,1,1.5
+d,restricted,pass,critical,1,1.5

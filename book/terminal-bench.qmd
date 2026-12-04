@@ -109,4 +109,4 @@ Coloque a tarefa em quarentena, compare estados, dependências, relógio e logs 
 
 **Material principal e aplicação**
 
-[Vídeo](https://youtu.be/7GW-9ug2nvw) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf) · [Referências da sessão](referencias.qmd#fonte-terminal-bench) · [Aplicar a skill `design-agent-evals`](pratica.qmd#design-agent-evals)
+[Vídeo](https://youtu.be/7GW-9ug2nvw) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf) · [Referências da sessão](referencias.qmd#fonte-terminal-bench) · [Aplicar a skill `agent-evals`](pratica.qmd#agent-evals)

@@ -107,4 +107,4 @@ Fixe modelo, tarefas, contexto inicial e orçamento. Varie apenas a interface de
 
 **Material principal e aplicação**
 
-[Vídeo](https://youtu.be/kx6314HoVPI) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture18.pdf) · [Referências da sessão](referencias.qmd#fonte-codigo) · [Aplicar a skill `evaluate-coding-harness`](pratica.qmd#evaluate-coding-harness)
+[Vídeo](https://youtu.be/kx6314HoVPI) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture18.pdf) · [Referências da sessão](referencias.qmd#fonte-codigo) · [Aplicar a skill `agent-evals`](pratica.qmd#agent-evals)
