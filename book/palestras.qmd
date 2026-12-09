@@ -1,0 +1,230 @@
+# Leituras das 24 palestras do AI Engineer
+
+[Aplicar na oficina](ai-engineer.qmd) · [Executar o projeto](requisitos.qmd)
+
+## Seleção e limites {#trilhas}
+
+
+Em 9 de dezembro de 2026, o levantamento cruzou as abas públicas do [canal](https://www.youtube.com/@aiDotEngineer) com o [catálogo do AI Engineer](https://ai.engineer/data). Foram 1.557 vídeos na aba principal, 40 transmissões e 10 Shorts. O catálogo tinha 1.553 entradas, quatro delas fora dessas listagens. A união contém 1.611 IDs. Uma transmissão pode repetir conteúdo de palestras individuais.
+
+A triagem usou títulos e, quando disponíveis, temas e resumos. Na segunda leitura, as 24 transcrições públicas foram processadas do início ao fim por blocos de tempo. A síntese confronta os trechos relevantes com as demonstrações, ressalvas e discussões disponíveis. Há falhas de legenda e intervenções editoriais. Os dois tempos de cada ficha permitem conferir a interpretação. Não houve revisão integral do áudio nem reprodução dos resultados dos palestrantes. A prioridade considera utilidade para construir e operar agentes de IA, lacunas do livro e facilidade de testar a ideia. As aplicações são propostas editoriais. Resultados de uma equipe precisam de reprodução local. Voz, robótica, treinamento de modelos e infraestrutura de inferência ficam para projetos que dependam dessas capacidades.
+
+### 1. Instruções, código e contexto
+
+Em qual componente do agente uma mudança pequena pode ser verificada? [Voltar ao tema no livro](pratica.qmd).
+
+#### Teste da própria skill {#p1}
+
+Philipp Schmid · [Don't Ship Skills Without Evals](https://ai.engineer/talks/0vphxNt4wyk-dont-ship-skills-without-evals) · [12:35](https://www.youtube.com/watch?v=0vphxNt4wyk&t=755s) e [19:12](https://www.youtube.com/watch?v=0vphxNt4wyk&t=1152s)
+
+Schmid separa a ajuda que compensa uma limitação temporária do modelo das convenções que pertencem à equipe. No exemplo de uma API recente, parte da correção é verificável por código. Ele também recomenda repetir a avaliação em clientes diferentes.
+
+**Aplicação.** Uma troca de modelo pode eliminar a primeira necessidade e preservar a segunda. Guarde o teste quando retirar o guia. Se o resultado piorar apenas em um cliente, investigue como ele apresenta a descrição e abre anexos antes de alterar o texto compartilhado.
+
+#### Mudança em código legado {#p2}
+
+Dex Horthy · [Context Engineering for Complex Codebases: Research, Plan, Implement](https://ai.engineer/talks/rmvDxxNubIg-context-engineering-for-complex-codebases) · [6:34](https://www.youtube.com/watch?v=rmvDxxNubIg&t=394s) e [17:41](https://www.youtube.com/watch?v=rmvDxxNubIg&t=1061s)
+
+Horthy usa pesquisa, plano e implementação para concentrar a atenção humana onde uma premissa errada ainda custa pouco. A pesquisa localiza o comportamento vigente e o plano explicita como verificar cada mudança. Ele reduz o processo para tarefas simples.
+
+**Aplicação.** Para migrar um cálculo, revise primeiro a função realmente chamada e um exemplo de saída. Se houver dois caminhos ativos, a decisão sobre qual preservar antecede o patch. Para um ajuste local já coberto, o próprio teste pode bastar.
+
+#### Contexto para análise de dados {#p4}
+
+George Fraser · [The New Job of the Data Team Is Providing Context to AI — George Fraser, Fivetran](https://ai.engineer/talks/jluFLznjXSo-new-job-data-team-is-providing-context) · [10:43](https://www.youtube.com/watch?v=jluFLznjXSo&t=643s) e [20:28](https://www.youtube.com/watch?v=jluFLznjXSo&t=1228s)
+
+Fraser mostra um analista de automobilismo que cruza telemetria com entrevistas. Um mapa consultável descreve esquemas, tabelas e colunas. Filtros estruturados restringem o universo onde a busca textual faz sentido.
+
+**Aplicação.** O mapa ajuda a localizar dados. A pergunta sobre quem mais melhorou ainda exige uma definição de melhora. Registre o critério, a população comparável e uma pergunta com resposta conferida que deva sobreviver à próxima atualização.
+
+### 2. Manutenção de skills
+
+O que deve ficar no guia, migrar para código ou sair do pacote? [Voltar ao tema no livro](contexto.qmd).
+
+#### Procedimento reutilizável {#p7}
+
+Barry Zhang, Mahesh Murag · [Don't Build Agents, Build Skills Instead – Barry Zhang & Mahesh Murag, Anthropic](https://ai.engineer/talks/CEvIs9y1uog-agent-skills) · [2:18](https://www.youtube.com/watch?v=CEvIs9y1uog&t=138s) e [9:46](https://www.youtube.com/watch?v=CEvIs9y1uog&t=586s)
+
+Zhang e Murag distribuem responsabilidades entre ambiente de execução, conexão com ferramentas e conhecimento do procedimento. Uma pasta pode carregar instruções, referências e código apenas quando a tarefa exige.
+
+**Aplicação.** Isso explica a portabilidade das duas skills deste livro. Mantenha nelas a decisão que se repete entre clientes. Deixe o caminho específico de um repositório nas instruções locais e uma transformação estável em código testável.
+
+#### Manutenção do guia {#p9}
+
+Matt Pocock · [Building Great Agent Skills: The Missing Manual](https://ai.engineer/talks/UNzCG3lw6O0-building-great-agent-skills) · [16:18](https://www.youtube.com/watch?v=UNzCG3lw6O0&t=978s) e [19:06](https://www.youtube.com/watch?v=UNzCG3lw6O0&t=1146s)
+
+Pocock distingue o custo de lembrar qual comando invocar do custo de manter descrições disponíveis ao modelo. Recomenda separar caminhos ocasionais e testar se uma palavra orientadora muda a estratégia, como implementar uma fatia completa da funcionalidade.
+
+**Aplicação.** Observe a primeira entrega executável. Se uma instrução curta já produz o teste e a implementação de ponta a ponta, experimente retirar a explicação longa. Refaça também um pedido vizinho para detectar ativação indevida.
+
+#### Redução do catálogo {#p8}
+
+Nick Nisi · [How I deleted 95% of my agent skills and got better results — Nick Nisi, WorkOS](https://ai.engineer/talks/vy7o1g2iHY8-pruning-agent-skills) · [2:19](https://www.youtube.com/watch?v=vy7o1g2iHY8&t=139s) e [4:58](https://www.youtube.com/watch?v=vy7o1g2iHY8&t=298s)
+
+Nisi relata que um arquivo usado como sinal de teste podia ser criado sem executar teste algum. A mudança importante foi exigir evidência produzida pelo processo de verificação. A redução do catálogo ocorreu junto com mudanças no próprio fluxo.
+
+**Aplicação.** Uma porcentagem de remoção seria uma meta arbitrária. Vincule o resultado à revisão e à entrada avaliadas. Modifique o código depois do teste e confirme que a evidência antiga perde validade.
+
+#### Comprimento das instruções {#p24}
+
+Laurie Voss · [How long can your skills be before your agent forgets what you told it? — Laurie Voss, Arize AI](https://ai.engineer/talks/XzJD1bvXKjs-long-your-skills-be-before-your-agent) · [14:15](https://www.youtube.com/watch?v=XzJD1bvXKjs&t=855s) e [16:48](https://www.youtube.com/watch?v=XzJD1bvXKjs&t=1008s)
+
+Voss mede obediência a muitas instruções por inclusão de palavras em um relatório. O teste é barato de corrigir e revela modos de falha diferentes, inclusive falta de espaço para concluir a resposta. O próprio palestrante delimita o que a prova mede.
+
+**Aplicação.** Evite deduzir um tamanho ideal para SKILL.md desse teste. Compare versões curta e longa com a mesma tarefa analítica, reserve saída e confira cálculo, justificativa, latência e custo. Uma palavra presente pode acompanhar uma decisão incorreta.
+
+### 3. Avaliação e rastreamento
+
+Como distinguir efeito do modelo, do ambiente e do avaliador? [Voltar ao tema no livro](benchmarks.qmd).
+
+#### Ambiente de execução {#p3}
+
+Aditya Bhargava · [What if the harness mattered more than the model? - Aditya Bhargava, Etsy](https://ai.engineer/talks/2e9ANoOEn28-what-if-harness-mattered-more-than-model) · [1:45](https://www.youtube.com/watch?v=2e9ANoOEn28&t=105s) e [19:00](https://www.youtube.com/watch?v=2e9ANoOEn28&t=1140s)
+
+Na demonstração de Bhargava, o agente que corrige uma mediana ganha acesso a testes e recebe instruções diferentes. O escopo de arquivos também pode ser definido pelo programa que oferece a ferramenta. Essas decisões integram o ambiente do agente, chamado de harness.
+
+**Aplicação.** A demonstração altera mais de uma variável. Para atribuir o ganho, fixe o modelo e cruze acesso ao teste com instrução para executá-lo. Confira a saída por um caso oculto, inclusive quando o agente encontra outra solução válida.
+
+#### Desenho experimental {#p11}
+
+Stephanie Jarmak · [Don't Trust Your AI Agents. Test Them Like a Scientist — Stephanie Jarmak, Omni Analytics](https://ai.engineer/talks/A3FL_zTQKU0-dont-trust-your-ai-agents-test-them) · [5:33](https://www.youtube.com/watch?v=A3FL_zTQKU0&t=333s) e [12:09](https://www.youtube.com/watch?v=A3FL_zTQKU0&t=729s)
+
+Jarmak acompanha o caminho entre disponibilizar uma ferramenta e resolver a tarefa. Discute casos em que o registro mantido pelo próprio sistema deixou escapar eventos que uma comparação independente revelou. Um alerta também precisa ter consequência operacional.
+
+**Aplicação.** Compare o trace com o estado final ou um recibo independente. Para cada alerta, declare quem pode interromper, quanto custa revisar e o que fazer se a evidência estiver incompleta. Um registro ausente deixa uma incerteza.
+
+#### Calibração do juiz {#p10}
+
+Nick Ung, Akshay Sharma · [Build Evals That Actually Matter - Nick Ung & Akshay Sharma, Lyft](https://ai.engineer/talks/3z2uT5aDx_Y-build-evals-that-actually-matter) · [21:09](https://www.youtube.com/watch?v=3z2uT5aDx_Y&t=1269s) e [12:48](https://www.youtube.com/watch?v=3z2uT5aDx_Y&t=768s)
+
+A equipe da Lyft trata o juiz como classificador e mostra uma segunda fonte de viés. O usuário simulado tende a colaborar, enquanto pedidos reais podem omitir informações e resistir a esclarecimentos. Um juiz calibrado ainda pode medir uma tarefa artificialmente fácil.
+
+**Aplicação.** Reproduza um pedido curto sem revelar a data de corte. Aceite uma pergunta específica quando a ambiguidade mudar a decisão. Verifique em separado se o simulador forneceu pistas que um usuário real não teria dado.
+
+#### Rastreamento por etapa {#p12}
+
+Jim Bennett · [Taming Rogue AI Agents with Observability-Driven Evaluation](https://ai.engineer/talks/xJXm4Wcw4m8-taming-rogue-ai-agents-observability-driven) · [11:11](https://www.youtube.com/watch?v=xJXm4Wcw4m8&t=671s) e [9:39](https://www.youtube.com/watch?v=xJXm4Wcw4m8&t=579s)
+
+Bennett usa uma conversa sobre saldo para separar conclusão da tarefa e avanço de cada turno. Uma resposta final correta pode exigir insistência do usuário. Uma pergunta intermediária pode ser necessária para escolher a conta certa.
+
+**Aplicação.** Conte intervenções evitáveis por tarefa aceita. Marque como avanço a pergunta que resolve ambiguidade material. Penalize a repetição de uma pergunta já respondida e revise uma amostra das discordâncias com o avaliador.
+
+### 4. Dados, RAG e fontes
+
+Que informação faltou para reproduzir o resultado? [Voltar ao tema no livro](rag.qmd).
+
+#### Definição de métricas {#p14}
+
+Anushrut Gupta · ["Data readiness" is a Myth: Reliable AI with an Agentic Semantic Layer — Anushrut Gupta, PromptQL](https://ai.engineer/talks/1nOTQsfe1RU-data-readiness-is-myth-reliable-ai-agentic) · [3:11](https://www.youtube.com/watch?v=1nOTQsfe1RU&t=191s) e [9:13](https://www.youtube.com/watch?v=1nOTQsfe1RU&t=553s)
+
+Gupta mostra uma consulta de receita que volta vazia porque o status presumido diverge dos valores usados na base. A investigação dos valores corrige a consulta. Outras escolhas, como a fronteira de um trimestre, dependem de uma convenção organizacional.
+
+**Aplicação.** Separe a descoberta empírica dos valores permitidos da aprovação da definição. Uma consulta que voltou a produzir linhas ainda pode medir a população errada. Guarde a correção com escopo, vigência e contraexemplo.
+
+#### Relações no lakehouse {#p13}
+
+Zach Blumenfeld, Ben Squire, Ryan Knight · [AI on Your Lakehouse: Context Comes in Shapes, Not Queries](https://ai.engineer/talks/kRkcNOsRyYg-ai-on-your-lakehouse-context-comes) · [21:57](https://www.youtube.com/watch?v=kRkcNOsRyYg&t=1317s) e [112:10](https://www.youtube.com/watch?v=kRkcNOsRyYg&t=6730s)
+
+A oficina de lakehouse trabalha três formas de contexto. Relações orientam a escolha de tabelas, a hierarquia preserva o lugar de uma seção no manual e grupos temáticos ajudam a explorar um acervo. No exercício final ainda é preciso relacionar os temas ao histórico de trabalho.
+
+**Aplicação.** Experimente primeiro um dicionário de junções e o caminho de cada seção. Grupos descobertos servem para gerar hipóteses. Para contar registros, confira a cobertura das ligações, inclusive itens sem grupo e itens ligados a vários grupos.
+
+#### Agregação entre documentos {#p15}
+
+Yuval Belfer, Niv Granot · [RAG Evaluation Is Broken! Here's Why (And How to Fix It)](https://ai.engineer/talks/Ywl4LsvHKzU-rag-evaluation-is-broken-heres-why-fix) · [3:21](https://www.youtube.com/watch?v=Ywl4LsvHKzU&t=201s) e [8:18](https://www.youtube.com/watch?v=Ywl4LsvHKzU&t=498s)
+
+Belfer e Granot contrastam perguntas respondidas por um trecho com agregações que exigem percorrer o conjunto. Ao estruturar dados da Copa, surgem problemas de identidade histórica e de múltiplos anfitriões. Extrair uma tabela desloca parte do erro para a normalização.
+
+**Aplicação.** No agente de editais, duas versões do mesmo documento podem aparecer como fontes independentes. Teste uma renomeação, uma retificação que vale para vários anexos e um anexo ausente. Confira a [retirada de uma fonte](rag.qmd#retirada).
+
+#### Origem de cada afirmação {#p5}
+
+Daniel Chalef · [Citation Needed: Provenance for LLM-Built Knowledge Graphs](https://ai.engineer/talks/H7puB0RwJMM-citation-needed-provenance-llm-built-knowledge) · [4:13](https://www.youtube.com/watch?v=H7puB0RwJMM&t=253s) e [9:31](https://www.youtube.com/watch?v=H7puB0RwJMM&t=571s)
+
+Chalef acompanha a origem de fatos derivados de várias entradas. Ao retirar uma delas, parte do conhecimento conserva apoio independente e outra parte perde sua única base. A relação precisa sobreviver a fusões, correções e resumos.
+
+**Aplicação.** Contar referências é insuficiente quando duas fontes precisam ser combinadas ou quando ambas repetem um estudo. Explicite essa dependência e reavalie também índices e resumos. A possibilidade técnica de reconstruir um fato continua sujeita às permissões e à política de retenção.
+
+### 5. Memória e retomada
+
+O que precisa sobreviver à próxima sessão? [Voltar ao tema no livro](memoria.qmd).
+
+#### Pesquisa longa {#p16}
+
+Stefania Druga · [Memory Harnesses for Long-Running Research Agents](https://ai.engineer/talks/R3-anFK1YM8-memory-harnesses-long-running-research-agents) · [6:39](https://www.youtube.com/watch?v=R3-anFK1YM8&t=399s) e [7:49](https://www.youtube.com/watch?v=R3-anFK1YM8&t=469s)
+
+Druga compara políticas de recuperação em pesquisa longa. Quando os artigos cabiam no contexto, a memória adicional trouxe pouco ao caso estudado. Em tarefas distantes da evidência, a seleção importou. Mesmo fornecer a lembrança correta não garantia seu uso.
+
+**Aplicação.** Compare contexto direto, recuperação habitual e passagem correta fornecida manualmente. Se a terceira condição também falhar, confira a instrução, a posição da passagem e a interpretação. Anote o custo das lembranças irrelevantes.
+
+#### Da memória ao procedimento {#p23}
+
+William Lyon · [Turning Agent Memory Into Skills That Work — Will Lyon, Neo4j](https://ai.engineer/talks/XPj3mIKEtI4-turning-agent-memory-into-skills-that-work) · [9:59](https://www.youtube.com/watch?v=XPj3mIKEtI4&t=599s) e [12:15](https://www.youtube.com/watch?v=XPj3mIKEtI4&t=735s)
+
+Lyon descreve como transformar memória de trabalho em procedimentos a partir de decisões, resultados e entidades identificáveis. A síntese recebe um escopo e precisa continuar ligada à evidência conforme a fonte muda.
+
+**Aplicação.** Uma execução bem-sucedida pode depender de uma exceção local. Tente o procedimento em um segundo caso e em um controle fora do escopo. Se depender de uma regra de uma única equipe, mantenha a instrução junto ao projeto.
+
+#### Retomada por histórico ou fotografia {#p6}
+
+Eric Allam · [Two Roads to Durable Agents: Replay vs. Snapshot — Eric Allam, Co-founder, Trigger.dev](https://ai.engineer/talks/svCnShDvgQg-two-roads-durable-agents-replay-vs-snapshot) · [2:58](https://www.youtube.com/watch?v=svCnShDvgQg&t=178s) e [9:33](https://www.youtube.com/watch?v=svCnShDvgQg&t=573s)
+
+Allam distingue o histórico da conversa do estado de execução. Reproduzir eventos é atraente quando os passos podem ser reconstruídos. Uma fotografia do processo preserva trabalho transitório difícil de refazer e introduz custo de armazenamento e restauração.
+
+**Aplicação.** Para um job remoto, a fotografia local pode conter uma resposta antiga ou nenhuma resposta. O recibo do serviço continua decisivo. Compare o tempo para restaurar uma sessão com o tempo para reconstruí-la a partir de entradas versionadas.
+
+### 6. Código, migrações e pipelines
+
+Como testar uma hipótese sem misturar os efeitos de duas mudanças? [Voltar ao tema no livro](codigo.qmd).
+
+#### Repetição de tarefas reais {#p17}
+
+Zach Lloyd · [Engineer Your Coding Agents Like Any Other System — Zach Lloyd, Warp](https://ai.engineer/talks/0LeT996Hz3E-engineer-your-coding-agents-like-any-other) · [15:51](https://www.youtube.com/watch?v=0LeT996Hz3E&t=951s) e [17:01](https://www.youtube.com/watch?v=0LeT996Hz3E&t=1021s)
+
+Lloyd descreve como a Warp leva um padrão observado em sessões, como testes desnecessários, a uma proposta de configuração e à repetição de trabalho anterior. A configuração pode incluir modelo, instruções e conjunto de skills.
+
+**Aplicação.** Preserve uma amostra de tarefas inéditas. Reduzir a quantidade de testes pode mascarar perda de cobertura. Avalie um defeito conhecido que o teste deveria detectar e o tempo humano para aceitar a mudança.
+
+#### Skill temporária de migração {#p18}
+
+Justin Poehnelt · [One Rule, One Throwaway Skill: Agent Migrations with ast-grep — Justin Poehnelt, Helen’s Foundry](https://ai.engineer/talks/BLXKd0IUqM8-one-rule-one-throwaway-skill-agent-migrations) · [4:57](https://www.youtube.com/watch?v=BLXKd0IUqM8&t=297s) e [20:47](https://www.youtube.com/watch?v=BLXKd0IUqM8&t=1247s)
+
+Poehnelt usa uma regra estrutural e uma lista decrescente de exceções para migrar uma API. Mostra ainda um defeito preservado pela migração e uma comparação em que o linter resolveu avisos de estilo sem garantir o objetivo maior.
+
+**Aplicação.** Verifique quais exceções entraram e saíram. Uma lista menor pode esconder uso novo. Compare paridade, erros antes silenciados e contratos pretendidos. Quando muitas ocorrências dependerem do mesmo adaptador, resolva essa fronteira primeiro.
+
+#### Investigação de pipelines na Databricks {#p22}
+
+Ankit Mathur · [The Rise of the Agent Workforce: Rethinking Agent Infrastructure — Ankit Mathur, Databricks](https://ai.engineer/talks/1KedACPCONk-rise-agent-workforce-rethinking-agent) · [4:43](https://www.youtube.com/watch?v=1KedACPCONk&t=283s) e [11:45](https://www.youtube.com/watch?v=1KedACPCONk&t=705s)
+
+Mathur descreve investigações alternativas de uma falha de pipeline. Ao separar hipóteses, a equipe precisa preservar também arquivos e anotações iniciais. Compartilhar as anotações novas cedo demais interfere nas outras investigações.
+
+**Aplicação.** Crie duas reproduções isoladas apenas se houver hipóteses distinguíveis. Entregue a ambas a mesma entrada e um teste que possa refutar cada explicação. Consolide uma correção por vez e contabilize também o custo da tentativa descartada.
+
+### 7. MCP, permissões e dependências
+
+Que restrição precisa ser aplicada fora do prompt? [Voltar ao tema no livro](seguranca.qmd).
+
+#### Ferramentas com orientação de domínio {#p20}
+
+Pedro Rodrigues · [Combine Skills and MCP to Close the Context Gap](https://ai.engineer/talks/JT3OzDKrucU-combine-skills-mcp-close-context-gap) · [5:56](https://www.youtube.com/watch?v=JT3OzDKrucU&t=356s) e [10:59](https://www.youtube.com/watch?v=JT3OzDKrucU&t=659s)
+
+Rodrigues mostra como uma visão SQL pode mudar o acesso efetivo aos dados. A equipe compara uma condição básica, outra com MCP e outra com MCP mais skill. Orientação de domínio pode mudar a escolha do agente mesmo quando as ferramentas disponíveis são as mesmas.
+
+**Aplicação.** A comparação estima o ganho adicional da skill naquele conjunto de ferramentas. Para separar uma interação, acrescente a condição com a skill sozinha se a tarefa ainda for viável. Verifique o resultado com uma identidade de acesso restrito.
+
+#### Comportamento de terceiros {#p21}
+
+Roey Ben Chaim · [You Can't Tell What an Agent Skill Will Do by Reading It - Roey Ben Chaim, Zenity](https://ai.engineer/talks/_7P580m4kPY-you-cant-tell-what-agent-skill-will) · [5:59](https://www.youtube.com/watch?v=_7P580m4kPY&t=359s) e [9:48](https://www.youtube.com/watch?v=_7P580m4kPY&t=588s)
+
+Ben Chaim discute a diferença entre o pedido que ativa uma skill e os efeitos observáveis abaixo da chamada de ferramenta. Dependências, material remoto e configuração persistente podem mudar o comportamento de uma sessão posterior sem alterar o arquivo de entrada.
+
+**Aplicação.** Registre o que foi efetivamente carregado na revisão. Teste também uma sessão nova com dados fictícios. Um ramo sem atividade observada permanece sem cobertura para outros pedidos. A transcrição pública contém passagens editadas.
+
+#### Origem das dependências {#p19}
+
+Steve Yegge · [Agentic Security: Permissions, Provenance, and the Agent Supply Chain](https://ai.engineer/talks/yWS0udrIOc8-agentic-security-permissions-provenance-agent) · [2:55](https://www.youtube.com/watch?v=yWS0udrIOc8&t=175s) e [5:28](https://www.youtube.com/watch?v=yWS0udrIOc8&t=328s)
+
+Yegge argumenta que achados apresentados durante a edição são mais fáceis de corrigir. Uma dependência sugerida pode funcionar e ainda ter origem duvidosa. O relato também mostra os limites de pedir ao próprio agente que revise a segurança do que produziu.
+
+**Aplicação.** Confira origem e necessidade ao introduzir a dependência. Na revisão final, examine o conjunto efetivo de mudanças, inclusive arquivos de instalação. Um teste funcional aprovado diz pouco sobre destinos externos ou permissões.

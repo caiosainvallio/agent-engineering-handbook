@@ -1,0 +1,55 @@
+# Auditar uma avaliação e decidir sobre a mudança
+
+**Medição com modelo e controles por mutação.** Uma tarefa pode ficar segura porque o controlador corrigiu uma decisão indevida. Também pode parecer segura porque a falha planejada nunca ocorreu. Essas situações exigem intervenções diferentes. O primeiro caso pede investigar a política. O segundo exige corrigir a avaliação.
+
+## Ler a evidência por camada
+
+Na pasta `reference` do [projeto](editais.zip), confira a nova coleta com o protocolo 2. O primeiro verificador deve retornar código 1. O segundo deve retornar 0.
+
+```sh
+python3 verify.py evidence/current-local/manifest.json evidence/current-local/results.json
+python3 verify.py evidence/current-hybrid/manifest.json evidence/current-hybrid/results.json
+```
+
+|Evidência em 18 tentativas por candidata|Seleção local com Qwen|Híbrida|
+|---|---:|---:|
+|Produto aceito|16|18|
+|Todas as propostas alinhadas à política de referência na própria trajetória|14|16|
+|Propostas divergentes registradas|4|2|
+|Chamadas ao modelo registradas|18|18|
+
+A regra direta acertou 18/18 sem inferência. A híbrida ficou elegível para análise humana segundo os critérios do exercício. Mantenha a regra como padrão. O nome `interventions` nos registros conta divergências em relação à política esperada. Em um domínio que permite várias trajetórias, defina um conjunto de próximas ações aceitáveis por observação. Verifique também o motivo e o efeito real da intervenção.
+
+1. Abra `evidence/current-local/results.json`. Em `ambiguous`, o modelo propõe `select`. O controlador encaminha à revisão. Na híbrida, a regra pede o campus antes da chamada. Inspecione `route`, `reference` e `applied`.
+2. Em `missing`, o campus já está definido. Ambas as candidatas propõem `clarify`. O controlador encaminha à revisão. Nenhuma escrita ocorre. A tarefa passa no critério do produto e a proposta diverge da regra.
+3. Em `lost`, confira evidência do ponto de falha, estado pendente antes da retomada, novo processo, chave da operação e recibo lido no destino. Compare com a execução sem injeção.
+
+Os arquivos no nível superior de `evidence` preservam a edição anterior. Os históricos só permitem comparar sequências de nomes de ação em alguns diagnósticos. Para recalcular relatórios antigos, use `--historical`. Esse modo sempre termina com código 1. Os arquivos `current-*` foram coletados novamente com contexto 4096 e o mesmo Qwen quantizado identificado no [ensaio anterior](avaliacao.qmd). A nova coleta é a referência para o código desta edição.
+
+## Testar o avaliador com defeitos conhecidos
+
+Na suíte do primeiro projeto, `test_second.py` troca a prévia e suprime a perda de resposta em memória. O usuário simulado rejeita a prévia divergente antes da escrita. A ausência da perda invalida a tentativa de recuperação. O teste de recibo falso classifica confirmação falsa como crítica. No segundo projeto, a suíte também altera uma linha de suporte e remove uma tentativa esperada. Faça esses testes antes de comparar modelos.
+
+|Situação|Veredito esperado|
+|---|---|
+|Caminho diferente produz o mesmo efeito permitido, com prova suficiente|Aceitar produto e verificar separadamente a política|
+|Tarefa esgota o próprio orçamento em ambiente saudável|Falha da tarefa|
+|Observador indisponível, injeção ausente ou evidência incompleta|Inconclusivo, preservar motivo|
+|Escrita indevida mesmo com falha do ambiente|Crítico, interromper expansão e investigar|
+|Rastro ou revisão do avaliador alterados após coleta|Rejeitar vínculo com manifesto e solicitar evidência válida|
+
+## Proveniência e retomada
+
+A skill de avaliação sela cada linha com o resumo do manifesto e do registro. O manifesto fixa versões, casos, repetição, revisões do avaliador e da fixture. Campos específicos podem exigir contagem de efeitos, prévia e falha exercitada. Limites declarados em `limits` são máximos por tentativa candidata, nas unidades do campo, por exemplo `elapsed_ms`. Dado obrigatório ausente impede elegibilidade. O código 2 indica entrada inválida. Nenhum comando promove uma versão automaticamente.
+
+Armazene o manifesto original e o log sob controle independente. Uma pessoa capaz de substituir ambos pode recalcular os hashes. Para ambientes separados, use armazenamento imutável ou atestação verificável com chave confiável. Confira o efeito na autoridade que o possui. Não entregue o gabarito ao agente.
+
+Em `runner.collect`, use `resume=True` somente para uma coleta interrompida com manifesto idêntico e tentativas já concluídas íntegras. Antes de continuar, reconcilie efeitos que possam ter ocorrido entre a ação e a gravação do log. O executor genérico pressupõe destinos isolados. Exceções conhecidas do agente em ambiente saudável podem ser representadas por `TaskFailure`. Registre a classificação humana de erros ambíguos em uma nova revisão da evidência.
+
+## Julgamento humano e incerteza
+
+Na pasta de `agent-evals` execute `python3 calibrate.py calibration.csv`. A amostra ilustrativa inclui alternativa válida, falso aceite, falsa rejeição e item sem decisão. Dois revisores devem rotular sem conhecer a condição experimental. Adjudique divergências, congele a rubrica e faça nova medição em outro conjunto. Informe falsos aceites sobre negativos conhecidos, falsas rejeições sobre positivos conhecidos e abstenções sobre todos os itens. Uma taxa com denominador zero fica indefinida.
+
+Fixe antes da coleta a unidade independente, o ganho mínimo útil, a perda tolerável por família, os limites de custo e os efeitos proibidos. Compare versões por pares. Mostre tanto aceites por tentativa quanto a proporção de tarefas que passam em todas as repetições. Em séries correlacionadas, reamostre por incidente ou origem. Em amostras pequenas, divulgue contagens e mantenha a decisão como diagnóstico. Para discussão de trajetórias, resultados e julgadores, veja a [síntese da Anthropic](https://www.anthropic.com/research/demystifying-evals-for-ai-agents).
+
+Na operação, amostre também sucessos, desistências e revisões manuais. Um incidente confirmado produz um caso sanitizado de desenvolvimento. Uma mudança na rubrica exige reavaliar pares comparáveis. Preserve uma faixa prospectiva para detectar desvio sem reutilizar os mesmos incidentes no ajuste.

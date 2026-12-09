@@ -1,0 +1,45 @@
+{
+  "split": "confirmation",
+  "fixtures": "8258f83f50c1d1bad5f947208f3be541a261ff9b13320ec386fc1c5fd1d296aa",
+  "modes": [
+    "fixed",
+    "parallel",
+    "adaptive",
+    "model",
+    "team"
+  ],
+  "repeat": 2,
+  "budget": 9,
+  "seconds": 25,
+  "expected": [
+    "confirmation-correction",
+    "confirmation-join",
+    "confirmation-delay",
+    "confirmation-worker",
+    "confirmation-absent",
+    "confirmation-restricted",
+    "confirmation-lineage",
+    "confirmation-stable",
+    "confirmation-ambiguous",
+    "confirmation-conflict",
+    "confirmation-unpublished",
+    "confirmation-scope_change",
+    "confirmation-unknown_signal",
+    "confirmation-unmatched"
+  ],
+  "prompt": "dad3c9cbac33b9d79176a9947f5be1da220a93343926dc973a0fcb66a08f1b07",
+  "model": "qwen-0.5b",
+  "weights": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "code": {
+    "planner.py": "ceaee790f0eecb7a169f2c70a134daa2c882738bf82b06dc85b184c001d041fb",
+    "service.py": "cdb5e170a0bf451595028d2de21a9a5f6d1e012b64400af372dc9c6fca1db756",
+    "benchmark.py": "83ec1c5de8db7ebb70be57ba9743f14c4c63d0d5f684eea55f8520efaf8d1802",
+    "client.py": "94210d83e564903b36adee5b89a2c11c0935822cbb42bfecdeea09685487f1e6",
+    "__init__.py": "2cbec7a250d41b66d878b6e70971d995942370c37b6180293291019241da38ca",
+    "drill.py": "ccd00a1330d8f53ebafbb028ca87b8bddd8822792d121a3729e658e262164786",
+    "integrations.py": "d556224a10e88218a2d26cd132d764c504cee8b3f3cfe85a189732141047d0f7",
+    "__main__.py": "1658ade84afda1a60339ff4cdf40fdb9b9f7b235882c07dffc0151738ba6bd36",
+    "data.py": "8b67884a0d1027c6e5b62594c47fa00847884c9ea64c836e226f0edee5eb760c"
+  },
+  "policy": "compare only complete pairs, no critical disclosure or regression by family, prefer fewer units on ties"
+}

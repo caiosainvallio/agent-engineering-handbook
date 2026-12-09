@@ -1,5 +1,7 @@
 # Acidentes, ataques e desalinhamento
 
+**No projeto de referência.** Injete perda da confirmação em engine.dispatch e registre o custo de repetir uma escrita. [Abrir o roteiro](recuperacao.qmd) · [Código e testes](editais.zip)
+
 [Riscos e segurança]{.kicker}
 
 Uma equipe descobre que seu agente marcou como resolvido um pedido ainda pendente. Esse sintoma admite explicações diferentes. O programa pode ter premiado encerramentos, o agente pode ter perdido uma restrição, uma fonte pode estar comprometida ou a confirmação pode ter sido interpretada incorretamente. Investigue a cadeia de decisões antes de atribuir intenção.

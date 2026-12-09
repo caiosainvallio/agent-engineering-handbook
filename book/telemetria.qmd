@@ -1,0 +1,37 @@
+# Instrumentar a investigação e medir o custo real
+
+**Implementado e medido localmente.** A aplicação exporta rastros no formato JSON do OpenTelemetry e oferece um ensaio opcional com MLflow. Entre na pasta `investigation`. Escolha um nome novo para a saída.
+
+```sh
+python3 -m investiga demo --trace primeira-execucao.json
+```
+
+Abra `resourceSpans`. O intervalo raiz cobre a janela de trabalho instrumentada. Cada filho representa uma leitura ou decisão. Os tempos estão em nanossegundos desde a época Unix. No modo paralelo os filhos podem se sobrepor. Somar durações dos filhos superestima o tempo de parede. O formato segue a [especificação OTLP](https://opentelemetry.io/docs/specs/otlp/). O exemplo grava arquivo e não configura um coletor remoto.
+
+## Seguir uma operação
+
+No [roteiro com serviço](investigacao.qmd), `export caso-01` gera intervalos da fila pelo identificador de operação. Compare com o registro de auditoria do destino. Um despacho interrompido seguido de consulta confirmada indica perda da resposta. A ausência de um evento final pode indicar queda antes da gravação de telemetria. Consulte a autoridade do efeito antes de concluir.
+
+No primeiro projeto, `metrics` separa tentativas reservadas e decisões observadas, além de contar resultados tardios e listar investigações sem confirmação. Um retorno descartado após cancelamento não modifica o resultado de negócio. Seu custo pode continuar desconhecido. Em um serviço compartilhado, propague a correlação por requisição, fila e ferramenta, incluindo a tentativa filha. Os exemplos locais exportam trajetórias por componente. A propagação automática entre serviços fica como extensão.
+
+|Pergunta operacional|Numerador e denominador|Intervenção|
+|---|---|---|
+|O agente ajuda?|Resoluções verificadas sobre solicitações elegíveis, incluindo abandonos|Abrir perdas por intenção e primeira divergência|
+|A automação transfere trabalho?|Minutos humanos sobre tarefas recebidas e sobre aceites|Examinar pedidos desnecessários de revisão|
+|Quanto custa resolver?|Gasto de todas as tentativas dividido pelos aceites verificados|Incluir chamadas descartadas. Exibir cobertura de faturamento e valores desconhecidos|
+|O modelo piorou ou o controlador mudou?|Propostas inadequadas por observação e intervenções por versão|Fixar a mesma visão e trocar uma camada por vez|
+|A operação está saudável?|Idade da pendência mais antiga, p95 ativo e p95 incluindo espera humana|Separar fila, provedor, ferramenta e aprovação|
+
+Evite corpo de documentos, credenciais e identificadores pessoais em atributos. Reserve IDs de alta cardinalidade para rastros protegidos. Antes de ligar exportação automática, inspecione captura de argumentos, exceções e amostras de conteúdo. Minimize no produtor e aplique retenção no destino.
+
+## MLflow local
+
+Com Python 3.12 e MLflow 3.17.2, rode `python -m investiga.integrations trace-local minha-base` em processo separado. O comando seleciona explicitamente uma base SQLite nova, executa uma investigação sintética e busca o rastro gravado. Verifique `trace-id.txt` e o resultado. A execução registrada em `evidence/mlflow.json` releu cinco intervalos, incluindo investigação, job, saída, junção e histórico. Veja a [instrumentação manual do MLflow](https://mlflow.org/docs/latest/genai/tracing/app-instrumentation/manual-tracing/).
+
+## Integração opcional com Databricks
+
+O adaptador de leitura usa `python3 -m investiga.integrations job ID --profile PERFIL`. Substitua ambos por valores autorizados. Requer CLI configurada. Ele chama [jobs get-run](https://docs.databricks.com/aws/en/dev-tools/cli/reference/jobs-commands), confere o identificador e devolve uma projeção pequena dos estados. O teste automatizado usa uma resposta sintética. Não houve leitura de workspace real nesta edição.
+
+Para ligar a investigação ao seu ambiente, crie um adaptador que compare a execução solicitada à versão de entrada e à saída efetivamente publicada. Resolva projeto e permissões antes da leitura. Preserve unidade, corte e identidades de versões ao alimentar o catálogo. Teste timeout de tentativa descartada e falha da tentativa publicada. Bloqueie conclusão quando a linhagem for incompleta.
+
+Para rastrear em ambiente gerenciado, escolha experimento e destino aprovados sob a identidade de implantação. Confira permissões de escrita e leitura, execute uma tarefa sanitizada e recupere o rastro persistido pelo ID. Só depois habilite coleta contínua. Preserve a opção local para testes e não envie os dados da organização ao modelo sem autorização.

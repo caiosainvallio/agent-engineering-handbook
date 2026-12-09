@@ -1,5 +1,7 @@
 # Como escolher e combinar arquiteturas
 
+**No projeto de referência.** Localize em engine.advance a fronteira que continua obrigatória ao trocar de política. [Abrir o roteiro](sistema.qmd) · [Código e testes](editais.zip)
+
 [Padrões de agentes]{.kicker}
 
 O pedido é comparar quatro fornecedores, identificar a menor proposta válida e explicar a decisão. Um preço pode estar em outra unidade. Uma proposta pode depender de um anexo. A escolha da arquitetura muda conforme a frequência dessas exceções, a existência de uma operação em lote e o custo de chamar o modelo novamente.
@@ -28,8 +30,13 @@ Este capítulo usa o mesmo problema para comparar desenhos. As contas são hipó
 from fractions import Fraction
 
 def comparar(propostas):
-    validas, pendentes = {}, []
+    validas, pendentes, vistos = {}, [], set()
     for codigo, centavos, unidades in propostas:
+        if type(codigo) is not str or not codigo.strip() or codigo in vistos:
+            raise ValueError("Identificador ausente ou repetido")
+        vistos.add(codigo)
+        if any(v is not None and type(v) is not int for v in (centavos, unidades)):
+            raise ValueError("Esperados inteiros ou valores ausentes")
         if centavos is None or not unidades or unidades < 0 or centavos < 0:
             pendentes.append(codigo)
             continue
@@ -40,9 +47,15 @@ def comparar(propostas):
 
 dados = [("A", 900, 3), ("B", 1100, 4), ("C", 300, None), ("D", 550, 2)]
 assert comparar(dados) == (["B", "D"], ["C"])
+for repetidas in (dados + dados[:1], list(reversed(dados + dados[:1]))):
+    try:
+        comparar(repetidas)
+    except ValueError:
+        continue
+    raise AssertionError("Identificador repetido aceito")
 ```
 
-B e D empatam em 275 centavos por unidade. A proposta C ainda pode mudar a conclusão. O exemplo assume IDs únicos e entradas tipadas. Em um serviço real, valide essas premissas e a comparabilidade das condições comerciais. Se a rotina se repetir, promova a função testada ao catálogo de ferramentas e evite gerar o mesmo código a cada pedido.
+B e D empatam em 275 centavos por unidade. A proposta C ainda pode mudar a conclusão. O exemplo rejeita identificadores repetidos e tipos inválidos. Em um serviço real, confira também a comparabilidade das condições comerciais. Se a rotina se repetir, promova a função testada ao catálogo de ferramentas e evite gerar o mesmo código a cada pedido.
 
 **Composição.** Faça a leitura inicial em lote. Use um loop limitado para resolver apenas as pendências. Recalcule por código, confira cobertura e redija. Se C continuar ambígua, informe o empate entre as propostas comparáveis e a pendência. Essa distinção deve aparecer na rubrica de qualidade.
 

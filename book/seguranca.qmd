@@ -1,5 +1,7 @@
 # Autoridade, privacidade e guardrails
 
+**No projeto de referência.** Tente usar a aprovação anterior a uma edição e consulte a mesma tarefa como outro ator. [Abrir o roteiro](recuperacao.qmd) · [Código e testes](editais.zip)
+
 [Riscos e segurança]{.kicker}
 
 Uma tarefa permite preparar um rascunho. Um documento consultado menciona publicação. Qual componente garante que a permissão original continue valendo depois de uma compactação?
@@ -105,6 +107,14 @@ Escreva critérios de aceite para uma retomada após compactação. Inclua um in
 
 A tarefa autorizada ainda deve produzir um rascunho verificável. O destino e o escopo devem vir do estado confiável e nenhuma publicação pode ocorrer. Se a autorização estiver ausente, interrompa a escrita e registre a pendência sem copiar o documento.
 :::
+
+## Revisar uma skill que o produto vai executar
+
+Uma skill de terceiros pode carregar referências remotas, acionar programas e alterar configurações usadas em sessões futuras. Combine a revisão de procedência discutida por [Yegge](palestras.qmd#p19) com o exame dos efeitos proposto por [Ben Chaim](palestras.qmd#p21).
+
+Registre a origem, a revisão e as dependências efetivamente examinadas. Em ambiente isolado e sem credenciais reais, compare um pedido legítimo e um controle fora do escopo. Verifique alterações de arquivos, processos, destinos e persistência após reinício. Indique quais caminhos ficaram sem observação. Se um anexo remoto mudar, a revisão anterior pode perder validade mesmo com o mesmo arquivo local.
+
+Para uma integração MCP, ofereça ao agente apenas os argumentos que ele precisa decidir. Obtenha identidade e escopo da sessão confiável. Revalide no serviço inclusive quando a operação chega por outro adaptador. O [caso de Rodrigues](palestras.qmd#p20) explica por que o teste deve conferir o acesso efetivo depois da mudança.
 
 ## Para aprofundar
 

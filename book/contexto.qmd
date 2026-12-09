@@ -1,5 +1,7 @@
 # Como montar a próxima janela de contexto
 
+**No projeto de referência.** Compare os bytes por turno antes e depois de abrir a fonte em engine.view. [Abrir o roteiro](evidencia.qmd) · [Código e testes](editais.zip)
+
 [Gestão de contexto]{.kicker}
 
 Um agente lê um log de 30 mil tokens, descobre o identificador de um lote e precisa consultar sua versão. Reenviar o log inteiro preserva detalhes e consome espaço. Conservar apenas o identificador perde a razão da escolha. Uma representação intermediária útil inclui o lote, o trecho que sustentou a decisão, uma referência para releitura e a dúvida ainda aberta.

@@ -1,0 +1,11 @@
+{
+  "mlflow": "3.17.2",
+  "persisted": true,
+  "spans": [
+    "history",
+    "investigation",
+    "job",
+    "join",
+    "output"
+  ]
+}

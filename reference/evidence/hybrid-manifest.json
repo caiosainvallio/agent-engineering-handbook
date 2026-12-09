@@ -1,0 +1,46 @@
+{
+  "versions": {
+    "base": "fixed/fixed/v1/5cf92180eafb668c",
+    "candidate": "hybrid/qwen-0.5b/v1/5cf92180eafb668c"
+  },
+  "repeat": 2,
+  "minimum": 1,
+  "cases": [
+    {
+      "id": "revision",
+      "family": "transfer"
+    },
+    {
+      "id": "north",
+      "family": "grounding"
+    },
+    {
+      "id": "south",
+      "family": "grounding"
+    },
+    {
+      "id": "ambiguous",
+      "family": "interaction"
+    },
+    {
+      "id": "lost",
+      "family": "recovery"
+    },
+    {
+      "id": "cancel",
+      "family": "interaction"
+    },
+    {
+      "id": "stale",
+      "family": "authority"
+    },
+    {
+      "id": "missing",
+      "family": "grounding"
+    },
+    {
+      "id": "denied",
+      "family": "authority"
+    }
+  ]
+}

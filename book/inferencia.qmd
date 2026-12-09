@@ -1,5 +1,7 @@
 # Inferência e Context Engineering
 
+**No projeto de referência.** Use os tempos dos eventos decision e separe número de chamadas de volume por entrada. [Abrir o roteiro](evidencia.qmd) · [Código e testes](editais.zip)
+
 [Gestão de contexto e memória]{.kicker}
 
 O agente leva oito segundos para começar a responder e mais dois para terminar. Cortar a resposta pela metade resolveria o atraso inicial?

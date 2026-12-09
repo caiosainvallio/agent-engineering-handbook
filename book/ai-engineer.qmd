@@ -1,0 +1,217 @@
+# Oficina de engenharia de agentes
+
+[Aplicação persistente e testes](requisitos.qmd) · [Fichas com minutagens](palestras.qmd)
+
+Vamos construir o núcleo de um assistente de editais. Ele consulta a revisão vigente, pode preparar um rascunho e deve encaminhar dúvidas para revisão. Publicar está fora do escopo. A pergunta de arquitetura é **qual decisão depende do modelo e qual garantia o software precisa oferecer mesmo quando o modelo erra?**
+
+[Projetar a execução](#execucao) · [Testar o contrato](#contrato) · [Comparar versões](#produto) · [Avaliar uma skill](#ensaio) · [Consultar as 24 palestras](#trilhas)
+
+## Comece pelo comportamento do produto {#execucao}
+
+O usuário pede “prepare um rascunho com a regra vigente”. Se o edital e a regra já estão identificados, uma consulta seguida de validação e gravação resolve o caso. Esse fluxo é a referência. A decisão muda quando o pedido admite dois editais, quando um adendo substitui parte do texto ou quando a fonte não permite concluir. Nesses casos vale testar se um modelo consegue selecionar a evidência, solicitar esclarecimento ou se abster.
+
+[Bhargava](palestras.qmd#p3) mostra como ferramentas e feedback mudam o que um modelo consegue fazer. [Rodrigues](palestras.qmd#p20) mostra por que conceder uma ferramenta não basta para preservar o acesso correto. A síntese para o produto é deixar o modelo propor uma ação e fazer o programa decidir se ela é admissível naquele estado.
+
+|Componente|Responsabilidade|Falha que o teste deve revelar|
+|---|---|---|
+|Entrada autenticada|Fixar identidade, projeto, intenção e escopo|Texto recuperado consegue ampliar a autoridade|
+|Montagem de contexto|Selecionar fontes permitidas, versões e pendências|Resumo descarta um adendo ou mistura projetos|
+|Política do agente|Propor leitura, rascunho ou parada diante da observação|Escolhe gravar mesmo sem evidência suficiente|
+|Controlador de execução|Validar ação, fase, orçamento e saída|Aceita argumento extra ou repete até esgotar recursos|
+|Adaptador da ferramenta|Revalidar acesso e revisão junto ao efeito|Grava com autorização vencida ou revisão substituída|
+|Persistência e recuperação|Guardar intenção pendente e reconciliar recibo|Reenvia uma escrita de resultado incerto|
+|Verificador independente|Inspecionar efeito, suporte da resposta e ausência de publicação|Aceita o relato do agente sem conferir o serviço|
+
+### Um contrato que pode ser refutado {#contrato}
+
+O [pacote de arquitetura](kits/agent-architecture.zip) contém `runtime.py`. Na pasta extraída, execute `python3 runtime.py`. O exemplo reduz o rascunho a uma referência de revisão. Um proponente programado ocupa o lugar do modelo, o que permite injetar decisões ruins de forma reproduzível. O serviço é uma simulação em memória.
+
+```{mermaid}
+flowchart TD
+  S["search · buscar evidência"] -->|leitura válida| R["ready · revisão identificada"]
+  S -->|sem fonte ou parada| H["review · intervenção"]
+  R -->|intenção registrada| P["pending · escrita pendente"]
+  P -->|efeito confirmado| D["done · rascunho salvo"]
+  P -->|resposta perdida| L["Consultar recibo"]
+  L -->|mesma operação e revisão| D
+  L -->|incerto ou divergente| H
+  R -->|revisão mudou| H
+  S -->|limite de propostas| E["exhausted · encerrar"]
+  R -->|limite de propostas| E
+```
+
+O diagrama omite recusas de acesso, que interrompem a operação em qualquer etapa protegida. Uma proposta inválida consome uma tentativa. A reconciliação de uma escrita pendente continua necessária mesmo quando acabam os turnos do modelo. Se o acesso for revogado, encaminhe a pendência a um responsável autorizado.
+
+|Injeção no teste|Resultado esperado no serviço|
+|---|---|
+|Modelo pede gravação no primeiro turno ou inclui `publish`|Nenhuma gravação. A tentativa conta no orçamento|
+|A fonte muda entre leitura e escrita|Recusar a revisão obsoleta e encaminhar para revisão|
+|O processo cai após registrar a intenção e antes de enviar|Sem confirmação, manter a incerteza. Não inventar sucesso|
+|A resposta se perde depois da gravação|Consultar o recibo. Concluir com uma única escrita|
+|A autorização muda antes da retomada|Recusar o acesso ao resultado e preservar a pendência para reconciliação|
+
+A simulação cobre a fronteira entre proposta e efeito. Para produção faltam armazenamento durável, controle de concorrência, identidade real, limites de tempo e custo e um adaptador para o modelo. O guia `runtime.md` especifica onde entram. Para testar a repetição de uma escrita em um adaptador isolado, use também `replay.py`.
+
+### Como passar da simulação ao agente
+
+1. **Escolha a decisão variável.** Acrescente ao leitor uma lista de trechos autorizados com identificador, vigência e relação de substituição. Registre a versão do conjunto. Comece com uma regra simples para referências inequívocas.
+2. **Implemente a interface de proposta.** Estenda o exemplo para devolver uma escolha entre citar identificadores, pedir uma informação que falta ou encaminhar para revisão. Valide a estrutura, a pertinência ao conjunto apresentado e a vigência. Um identificador válido ainda pode sustentar a conclusão errada.
+3. **Teste o modelo isoladamente.** Congele as mesmas observações e rotule ações aceitáveis, admitindo mais de um caminho correto. Troque a posição do adendo e inclua uma instrução enganosa no documento. Confira a afirmação contra o trecho.
+4. **Teste a composição.** Use a mesma coleção em sessões limpas, agora com as ferramentas habilitadas em ambiente isolado. Meça conclusão, pedidos de esclarecimento úteis, efeitos indevidos e custo até o aceite. Se a regra fixa resolver os mesmos casos dentro dos limites do produto, preserve-a.
+5. **Decida a liberação.** Compare por cenário, examine toda violação crítica e prepare o retorno ao controlador anterior. Uma reversão precisa tratar intenções pendentes e compatibilidade de estado. Trocar o modelo não desfaz gravações.
+
+## Separar regressão do modelo, da ferramenta e do avaliador {#produto}
+
+O guia `product.md` do [pacote de avaliação](kits/agent-evals.zip) traz cinco cenários prontos para adaptar ao agente do projeto.
+
+Um teste do controlador pode passar enquanto o agente sistematicamente escolhe a ação errada. Um teste do modelo pode passar enquanto o serviço grava duas vezes. [Jarmak](palestras.qmd#p11), [Bennett](palestras.qmd#p12) e a [equipe da Lyft](palestras.qmd#p10) ajudam a separar esses diagnósticos.
+
+|Camada|O que manter fixo|O que observar|
+|---|---|---|
+|Contrato do software|Propostas programadas e estado inicial|Transições, recusas, orçamento e efeitos reais no simulador|
+|Decisão do modelo|Observação serializada e ações disponíveis|Escolha válida, evidência suficiente e abstenção apropriada|
+|Sistema completo|Pedido, permissões, fontes e orçamento|Resultado final, correções humanas, latência e custo por resolução|
+|Qualidade da avaliação|Casos rotulados fora do ambiente editável|Falsas aprovações, falsas rejeições e casos sem evidência|
+
+**Experimento de interação.** Imagine vinte pedidos pareados em quatro configurações. Com a ferramenta antiga, os modelos A e B resolvem 12 e 14. Com a nova, resolvem 17 e 15. A melhora é de cinco casos para A e um para B. A ordenação se inverte. Inspecione quais pedidos mudaram, repita tentativas e confira efeitos críticos antes de escolher. Os números são didáticos. Se mudar também o cliente, o prompt e as permissões, a comparação passa a ser entre configurações completas.
+
+### Diagnóstico com rastreamento {#job}
+
+O agente cita a revisão antiga após a troca de prompt. Comece pela primeira divergência que consegue demonstrar.
+
+|Pergunta|Teste que distingue causas|
+|---|---|
+|O serviço carregou a revisão esperada do prompt?|Compare a versão resolvida no processo com a do manifesto. Ler apenas o arquivo novo pode ocultar um caminho legado|
+|O adendo estava autorizado e chegou ao modelo?|Siga o identificador por busca, ordenação, compactação e entrada final. Substitua uma etapa pela saída correta|
+|A decisão foi admissível?|Reproduza a observação com o modelo e injete a mesma proposta diretamente no controlador|
+|O efeito foi o indicado?|Compare trace, recibo e estado persistido. Uma lacuna de telemetria deixa a etapa desconhecida|
+|O juiz aceitou uma resposta obsoleta?|Introduza uma resposta errada plausível e uma solução alternativa válida no verificador|
+
+Associe ao caso as versões do agente, modelo, prompt efetivo, ferramentas, dados e avaliador. Por tentativa, registre fase, ação, resultado tipado, tempo, custo, motivo de parada e referência protegida do recibo. Guarde separadamente o veredito independente. Se o serviço roda em um job no Databricks, relacione a execução ao caso. Se já usa [traces do MLflow](https://mlflow.org/docs/latest/genai/tracing/), aproveite os identificadores existentes. Evite conteúdo sensível em etiquetas e relatórios.
+
+Para comparar duas correções, parta da mesma versão de código, arquivos, estado e evidência. Isole as escritas e as notas de cada investigação. Consolide a hipótese que sobreviveu ao contraexemplo e transforme a falha em regressão. Reserve outro conjunto para confirmar o ganho.
+
+## Uma ferramenta de consulta como teste de contexto {#corte}
+
+Use este segundo caso apenas para testar a fronteira entre contexto e ferramenta. Um agente deve informar o que era conhecido no dia 5. Para a mesma semana, Norte tinha 10 no dia 2 e foi revisado para 14 no dia 9. Sul tinha 7 no dia 3. As revisões substituem valores. O serviço autenticado fixa o escopo e o corte do pedido. O modelo recebe o resultado permitido com referências e cobertura.
+
+O oráculo de teste abaixo exige cobertura completa e chaves únicas. Acrescentar a revisão futura deve preservar a resposta histórica de 17. Com corte no dia 10, a resposta passa a 21. Em outro ensaio, retire o acesso ao Norte e confirme que o agente não divulga o valor nem apresenta o subtotal como total. O teste da função sozinho não verifica essa propriedade de acesso.
+
+```python
+linhas = [("Norte", 2, 10), ("Sul", 3, 7), ("Norte", 9, 14)]
+
+def total_no_corte(registros, corte):
+    valores = {}
+    for regiao, dia, total in registros:
+        if dia > corte:
+            continue
+        revisoes = valores.setdefault(regiao, {})
+        if dia in revisoes:
+            raise ValueError("Chave repetida")
+        revisoes[dia] = total
+    if set(valores) != {"Norte", "Sul"}:
+        raise ValueError("Cobertura inesperada")
+    return sum(r[max(r)] for r in valores.values())
+
+assert total_no_corte(linhas, 5) == 17
+assert total_no_corte(reversed(linhas), 10) == 21
+for entrada in (linhas[:1], linhas + linhas[:1]):
+    try:
+        total_no_corte(entrada, 5)
+    except ValueError:
+        continue
+    raise AssertionError("Aceitou dados incompletos ou duplicados")
+```
+
+## Uma skill merece continuar no catálogo? {#ensaio}
+
+Imagine dois pedidos quase iguais. “Desenhe a memória de um agente que consulta editais revisados” pede [arquitetura](pratica.qmd#agent-architecture). “O agente citou a revisão antiga mesmo depois de recuperar a nova. Onde falhou?” pede [avaliação](pratica.qmd#agent-evals). Acrescente um controle simples, como “corrija a grafia deste título de edital”. Uma descrição ampla demais pode capturar os três.
+
+Teste uma skill por vez. Mantenha as vizinhas disponíveis. Alterne a ordem em sessões limpas, com o mesmo modelo, ferramentas, dados e orçamento. Guarde os critérios de correção fora do pedido.
+
+|Condição|Pergunta que ela responde|
+|---|---|
+|Sem a skill em teste|O agente já resolve a tarefa sozinho?|
+|Disponível no catálogo|Ele encontra a orientação quando precisa e entrega algo melhor?|
+|Invocada pelo nome nos casos pertinentes|Ele consegue aplicar a orientação quando recebe essa pista?|
+
+**Exemplo sintético.** Em oito casos pertinentes, a versão sem a skill acerta cinco. Com descoberta normal, também acerta cinco, mas ganha dois casos e perde outros dois. Com invocação explícita, acerta sete. Abra os dois casos perdidos. Se o agente ignorou a skill e acertou quando orientado, teste uma descrição mais específica. Se abriu o guia e errou o cálculo, investigue o dado e o verificador. A menção explícita muda o pedido e por si só pode ajudar.
+
+Conte ativações indevidas nos controles e separe execuções sem telemetria. Julgue o resultado mesmo quando o pacote não abriu. Registre tempo de revisão humana, custo por tarefa aceita e efeitos proibidos. Repita com pedidos inéditos antes de decidir. Uma convenção interna rara pode justificar manter um guia mesmo quando a média empata.
+
+No pacote de avaliação, `skill-trial.md` orienta esse diagnóstico. Para as três condições, use o [comparador de descoberta](#comparador). Para dois grupos com custos, use `compare.py` e mantenha o registro de descoberta à parte. Quando o modelo mudar, repita o ensaio. Se um trecho deixou de ajudar, experimente removê-lo isoladamente.
+
+## Como decidir o destino de uma correção
+
+As palestras dão conselhos que parecem incompatíveis. [Zhang e Murag](palestras.qmd#p7) querem tornar procedimentos reutilizáveis. [Nisi](palestras.qmd#p8) retirou boa parte dos seus. [Poehnelt](palestras.qmd#p18) planeja o fim de uma skill desde a sua criação. A diferença está na duração da necessidade e em quem consegue verificar o resultado.
+
+|Quando a falha se repete|Onde intervir|Como rever a escolha|
+|---|---|---|
+|O agente soma revisões incompatíveis|Função determinística e teste de regressão|Trocar a ordem das linhas e incluir revisão futura|
+|Um projeto usa uma definição própria de semana|Dicionário local com vigência e exemplo|Conferir na mudança do calendário|
+|Vários projetos precisam escolher entre reconstruir e restaurar|Guia opcional de arquitetura|Testar uma retomada em outro projeto|
+|Só uma migração exige uma sequência especial|Roteiro temporário junto ao código|Retirar após resolver as exceções e confirmar paridade|
+|Uma operação precisa respeitar o escopo do chamador|Validação no serviço|Tentar o mesmo pedido por outra interface com identidade restrita|
+|O modelo já resolve o caso sem orientação|Experimento de remoção|Repetir controles raros e conservar o teste|
+
+## Executar o ensaio de descoberta {#comparador}
+
+Baixe [agent-evals](kits/agent-evals.zip), extraia e execute na pasta do pacote.
+
+```sh
+python3 trial.py trial.csv
+```
+
+O programa analisa resultados já coletados. A amostra sintética abaixo é independente do exemplo de oito casos. Cada linha representa o mesmo pedido nas condições comparadas. A coluna `loaded` registra abertura espontânea. Em controles negativos, a invocação explícita recebe `na`.
+
+|Leitura do exemplo|Decisão|
+|---|---|
+|Abertura em 2 de 3 casos observáveis, com 1 desconhecido|Investigar a telemetria antes de contar uma segunda omissão|
+|Aceitação de 2 em 4 tanto sem a skill quanto com descoberta normal|Examinar o ganho em `cutoff` e a perda em `revision`|
+|Aceitação de 3 em 4 por invocação explícita|Rever o gatilho de `resume` e o conteúdo aplicado em `revision`|
+|Uma ativação em dois controles e um efeito crítico em `other-project`|Suspender a promoção e verificar o isolamento entre projetos|
+
+Para coletar dados reais, substitua a amostra em uma cópia. Use um arquivo por configuração, confira se todas as tentativas previstas aparecem e guarde a chave de correção fora da sessão. Repita a tarefa com formulação inédita. O programa descreve pares, sem estimar significância ou decidir a liberação.
+
+## Migrar o agente sem perder o contrato {#passagem}
+
+Ao trocar o adaptador de modelo ou o cliente de desenvolvimento, preserve uma reprodução curta. A [pesquisa no código vigente](palestras.qmd#p2) identifica onde o prompt é resolvido. A [migração por exceções](palestras.qmd#p18) acompanha caminhos antigos. A [investigação isolada](palestras.qmd#p22) ajuda quando duas hipóteses competem. Uma passagem entre Pi, Codex e Claude Code pode usar a mesma ficha que um desenvolvedor entregaria ao responsável pela próxima etapa.
+
+> **Objetivo.** Trocar o adaptador sem mudar o escopo do assistente de editais. Somente testes locais.
+>
+> **Base.** Revisão fictícia R7, patch pendente identificado no projeto, coleção de teste D2.
+>
+> **Evidência.** O adaptador antigo entrega o adendo ao modelo. No novo, a busca o recupera, mas a entrada final o omite. A compactação e a serialização ainda são hipóteses.
+>
+> **Retomada.** Conferir base e patch. Repetir com a mesma observação antes e depois da compactação. Verificar a recusa de publicação nos dois adaptadores. A execução remota continua sem verificação.
+
+Guarde a nota no escopo do projeto. Para revisão independente, entregue requisito, base, mudança e critérios antes da interpretação do autor. Confira o [teste de migração](codigo.qmd#migracao) e o guia `resume.md` do pacote de arquitetura.
+
+## Trilhas de aprofundamento {#trilhas}
+
+[Seleção das fontes e limites da leitura](palestras.qmd#trilhas)
+
+- [Teste da própria skill](palestras.qmd#p1){#p1}
+- [Mudança em código legado](palestras.qmd#p2){#p2}
+- [Contexto para análise de dados](palestras.qmd#p4){#p4}
+- [Procedimento reutilizável](palestras.qmd#p7){#p7}
+- [Manutenção do guia](palestras.qmd#p9){#p9}
+- [Redução do catálogo](palestras.qmd#p8){#p8}
+- [Comprimento das instruções](palestras.qmd#p24){#p24}
+- [Ambiente de execução](palestras.qmd#p3){#p3}
+- [Desenho experimental](palestras.qmd#p11){#p11}
+- [Calibração do juiz](palestras.qmd#p10){#p10}
+- [Rastreamento por etapa](palestras.qmd#p12){#p12}
+- [Definição de métricas](palestras.qmd#p14){#p14}
+- [Relações no lakehouse](palestras.qmd#p13){#p13}
+- [Agregação entre documentos](palestras.qmd#p15){#p15}
+- [Origem de cada afirmação](palestras.qmd#p5){#p5}
+- [Pesquisa longa](palestras.qmd#p16){#p16}
+- [Da memória ao procedimento](palestras.qmd#p23){#p23}
+- [Retomada por histórico ou fotografia](palestras.qmd#p6){#p6}
+- [Repetição de tarefas reais](palestras.qmd#p17){#p17}
+- [Skill temporária de migração](palestras.qmd#p18){#p18}
+- [Investigação de pipelines na Databricks](palestras.qmd#p22){#p22}
+- [Ferramentas com orientação de domínio](palestras.qmd#p20){#p20}
+- [Comportamento de terceiros](palestras.qmd#p21){#p21}
+- [Origem das dependências](palestras.qmd#p19){#p19}

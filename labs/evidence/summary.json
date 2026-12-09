@@ -1,0 +1,23 @@
+{
+  "absent": {
+    "accepted": 8,
+    "attempts": 12
+  },
+  "architecture": {
+    "accepted": 1,
+    "attempts": 2
+  },
+  "available": {
+    "accepted": 6,
+    "attempts": 12
+  },
+  "evals": {
+    "accepted": 1,
+    "attempts": 2
+  },
+  "explicit": {
+    "accepted": 3,
+    "attempts": 10
+  },
+  "routing_matches": 2
+}

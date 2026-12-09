@@ -1,22 +1,47 @@
 # Guia de leitura {.unnumbered}
 
 ::: {.hero}
-[MANUAL DE CAMPO  /  CS329Z]{.eyebrow}
+[ARQUITETURA E ENGENHARIA DE SOFTWARE AGÊNTICO]{.eyebrow}
 
-[Da primeira decisão ao teste de produção]{.headline}
+[Do pedido ao efeito verificável]{.headline}
 
-Como saber se um agente precisa de mais contexto, de uma ferramenta melhor ou de menos autonomia? Acompanhe um assistente de editais da primeira consulta à avaliação do resultado.
+Um assistente encontra dois editais, pede o campus e prepara um rascunho. A confirmação da gravação se perde. Como descobrir se é seguro continuar? Construa, teste e opere o mesmo sistema ao longo de oito partes.
 
-[Explorar o mapa mental](temas.qmd){.cta} [Comparar arquiteturas](arquiteturas.qmd#orcamento){.cta}
+[Começar o projeto](requisitos.qmd){.cta} [Baixar aplicação em Python](editais.zip){.cta}
 :::
 
-## Cinco assuntos para orientar o projeto
+## Escolha seu projeto
 
-1. [Padrões de workflow](workflows.qmd) para encadear, rotear, dividir, delegar e revisar trabalho.
-2. [Padrões de agentes](arquiteturas.qmd) para combinar ReAct, CodeAct, planejamento e verificação.
-3. [Gestão de contexto e memória](contexto.qmd) para preservar evidência e controlar o custo de sessões longas.
-4. [Riscos e segurança](riscos.qmd) para limitar efeitos, proteger dados e avaliar utilidade.
-5. [Dados, avaliação e otimização](andrew-ng.qmd) para transformar erros observados em mudanças testáveis.
+|Percurso|O que você vai demonstrar|Material|
+|---|---|---|
+|[Editais](requisitos.qmd)|Uma aprovação corresponde ao efeito, mesmo depois de uma resposta perdida.|[Aplicação 1](editais.zip)|
+|[Investigação de dados](investigacao.qmd)|Uma conclusão pode ser reproduzida com o conhecimento disponível em cada data.|[Aplicação 2](investiga.zip)|
+|[Prática independente](trilhas.qmd)|Você consegue implementar, diagnosticar, migrar e recuperar uma operação em outro domínio.|[Exercícios](laboratorios.zip)|
+
+[Resultados com modelo real](decisoes.qmd) · [Testar o avaliador](auditoria.qmd) · [Operar o serviço](homologacao.qmd) · [Medir as skills](campo.qmd)
+
+## Três pontos de partida
+
+**Construir o primeiro agente.** Execute o [pedido completo](requisitos.qmd), desenhe as [fronteiras](sistema.qmd) e troque a [política de decisão](politicas.qmd). Depois exercite a perda de confirmação e compare os efeitos.
+
+**Diagnosticar um agente existente.** Parta de uma [tentativa que falhou](avaliacao.qmd). Localize o primeiro desvio na [entrada](evidencia.qmd), na [ação](execucao.qmd) ou no [efeito](recuperacao.qmd). Se houver risco ativo, comece pela [interrupção e reconciliação](operacao.qmd).
+
+**Evoluir um sistema existente.** Siga uma operação pela [migração de contrato](evolucao.qmd), verifique [autoridade e consentimento](autoridade.qmd) e ensaie a [reversão](homologacao.qmd) com trabalho em andamento.
+
+## Construir em oito etapas
+
+Cada parte começa com uma decisão aplicada. Use a pasta `reference` para editais, `investigation` para investigação de dados e `labs` para os exercícios. O caminho principal funciona sem credenciais. Para revisar um projeto existente, comece pela primeira etapa em que falta evidência.
+
+1. [Fundamentos e engenharia de requisitos](requisitos.qmd)
+2. [Arquitetura de software agêntico](sistema.qmd)
+3. [Padrões de agentes e orquestração](politicas.qmd)
+4. [Harness engineering, ferramentas e execução](execucao.qmd)
+5. [Contexto, conhecimento e memória](evidencia.qmd)
+6. [Segurança, confiabilidade e supervisão humana](recuperacao.qmd)
+7. [Avaliação, experimentação e otimização](avaliacao.qmd)
+8. [Implantação, observabilidade e operação](operacao.qmd)
+
+**Para trabalhar no seu repositório**, use as [duas skills](pratica.qmd) para passar do desenho aos testes. Para estudar por assunto, abra o [mapa interativo](temas.qmd). Para conferir as origens, consulte as [aulas](mapa.qmd), a [oficina](ai-engineer.qmd), as [24 palestras](palestras.qmd) e a [leitura crítica dos sete repositórios](repositorios.qmd).
 
 ## Escolha um percurso
 

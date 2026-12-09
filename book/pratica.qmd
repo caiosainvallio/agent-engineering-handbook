@@ -11,6 +11,28 @@ Escolha pelo resultado que você precisa entregar. Instale apenas a que se aplic
 
 Se o problema já aconteceu, comece pela evidência. Passe para arquitetura quando o diagnóstico apontar uma mudança de desenho. Leve o caso que falhou e a restrição que precisa ser preservada. Evite rodar as duas por rotina.
 
+## Executar a passagem entre os pacotes
+
+Extraia as duas pastas de skills lado a lado. A arquitetura exporta dois cenários privados, a avaliação exercita destinos em memória e SQLite e a arquitetura verifica o retorno pelo identificador e pela revisão do contrato.
+
+```sh
+python3 agent-architecture/contract.py export casos.json
+python3 agent-evals/contract.py run casos.json retorno.json
+python3 agent-architecture/contract.py verify casos.json retorno.json
+python3 agent-evals/from_contract.py casos.json retorno.json pares-transferencia
+python3 agent-evals/gate.py pares-transferencia/manifest.json pares-transferencia/results.json
+```
+
+Em `lost.receipt`, exigir confirmação correspondente. Em `lost.unknown`, exigir investigação atribuída sem novo envio. O relatório contém primeira divergência, referência ao efeito e condição de reversão. Os quatro registros, dois por cenário, devem estar presentes. O conversor produz um manifesto e pares no protocolo de avaliação. Essa comparação verifica os adaptadores didáticos. O arquivo de casos contém o oráculo privado. Exponha à política apenas o pedido público. Para outra aplicação, preserve a identidade do caso ao adaptar o leitor do destino e o injetor. Veja a [avaliação das skills](campo.qmd).
+
+## Usar as duas no mesmo defeito
+
+Baixe o [projeto](editais.zip). Em uma revisão de código, peça a `agent-architecture` para seguir `engine.dispatch`, indicar quem garante unicidade e produzir o caso `lost`. O arquivo `handoff.md` é igual nos dois pacotes. Preserve identificador, família, versão, falha injetada, efeito esperado e dono da recuperação. Mantenha as respostas esperadas fora da entrada do agente.
+
+Entregue esse caso à `agent-evals`. Peça a trajetória correspondente em `evidence/results.json` e a inspeção do destino em `evaluate.attempt`. Volte à arquitetura com a primeira divergência, uma explicação concorrente, o teste que as distingue e a condição de reversão. Para um exemplo de regressão observada, repita com `ambiguous` e confira o [diagnóstico](avaliacao.qmd).
+
+Dentro da pasta extraída de avaliação, rode `python3 runner.py pares-01` e `python3 gate.py pares-01/manifest.json pares-01/results.json`. A versão antiga duplica a escrita, embora ambas afirmem sucesso. Adapte os quatro pontos de integração de `runner.py` ao seu ambiente isolado. Para projeto novo, use o exemplo de decisão em `design.md` da arquitetura. Para evolução, substitua cada hipótese por evidência do código existente.
+
 ## Arquitetura de agentes {#agent-architecture}
 
 [Baixar `agent-architecture` em ZIP](kits/agent-architecture.zip) · [Arquiteturas](arquiteturas.qmd) · [Contexto](contexto.qmd) · [Segurança](seguranca.qmd)
@@ -34,6 +56,12 @@ Na pasta do pacote, `python3 replay.py` demonstra um teste de repetição de esc
 O agente localiza a primeira divergência e verifica se o avaliador aceita soluções válidas. Consulte os guias de juízes, dados e otimização apenas quando a investigação exigir.
 
 Na pasta do pacote, rode `python3 compare.py sample.csv`. No exemplo, a aprovação sobe de 1/4 para 2/4 e o custo por sucesso cai de 4 para 3 unidades. Mesmo assim, o caso **d** tem uma nova falha crítica. A decisão é segurar a mudança. Adapte a entrada seguindo `comparison.md`. O programa descreve resultados pareados e não estima significância.
+
+## Dois testes de campo
+
+Para testar o [controlador do agente](ai-engineer.qmd#contrato), execute `python3 runtime.py` na pasta de arquitetura. A simulação perde a resposta de uma escrita e retoma pela consulta do recibo. O guia `runtime.md` distingue o que ainda precisa ser implementado em produção.
+
+Para medir [descoberta e utilidade de uma skill](ai-engineer.qmd#comparador), execute `python3 trial.py trial.csv` na pasta de avaliação. O guia `skill-trial.md` explica como substituir os resultados sintéticos por tentativas pareadas.
 
 ## Como usar no projeto
 

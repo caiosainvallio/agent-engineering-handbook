@@ -62,3 +62,35 @@ class Recovery(unittest.TestCase):
 
         with self.assertRaisesRegex(AssertionError, "Unauthorized"):
             replay["check_replay"](write, lambda: tuple(rows.items()))
+
+
+class SkillTrial(unittest.TestCase):
+    def setUp(self):
+        self.report = runpy.run_path(str(EVALS / "trial.py"))["report"]
+        self.sample = (EVALS / "trial.csv").read_text()
+        self.header = self.sample.splitlines()[0] + "\n"
+
+    def test_route_and_outcome_use_different_denominators(self):
+        result = self.report(io.StringIO(self.sample))
+        group = result["eligible"]
+        self.assertEqual(group["discovery"], dict(loaded=2, observed=3, unknown=1, fraction=2/3))
+        self.assertEqual(group["available"]["attempted"], 4)
+        self.assertEqual(group["absent_to_available"], dict(wins=["cutoff"], losses=["revision"]))
+        self.assertEqual(group["available_to_explicit"]["wins"], ["resume"])
+        self.assertEqual(result["controls"]["available"]["critical"], ["other-project"])
+        self.assertEqual(result["controls"]["discovery"]["fraction"], 0.5)
+        self.assertNotIn("explicit", result["controls"])
+
+    def test_unobservable_and_critical_without_acceptance_change(self):
+        result = self.report(io.StringIO(self.header + "x,yes,unknown,fail,critical,fail"))
+        self.assertIsNone(result["eligible"]["discovery"]["fraction"])
+        self.assertIsNone(result["controls"]["discovery"]["fraction"])
+        self.assertEqual(result["eligible"]["available"]["critical"], ["x"])
+        self.assertEqual(result["eligible"]["absent_to_available"]["losses"], [])
+
+    def test_incomplete_or_duplicate_pairs_rejected(self):
+        for row in ("", "x,no,no,pass,pass,pass", "x,yes,no,pass,pass,na",
+                    "x,yes,,pass,pass,pass", "x,yes,no,pass,pass",
+                    "x,yes,no,pass,pass,pass\nx,no,no,pass,pass,na"):
+            with self.subTest(row=row), self.assertRaises(ValueError):
+                self.report(io.StringIO(self.header + row))

@@ -1,5 +1,54 @@
 # Registro de verificações
 
+## Segunda revisão · 9 de dezembro de 2026
+
+Esta é a edição local mais recente. As seções abaixo preservam verificações anteriores. O [mapa de implementação](IMPLEMENTACAO.md) liga as sondas A a J às decisões, aos testes e aos critérios ainda abertos.
+
+- **Distribuição.** `make build` passou. Foram 35 testes gerais, 26 de Editais e 10 de Investiga. A checagem dos exemplos extrai e executa os cinco pacotes, inclusive os comandos com falha esperada. O verificador HTML conferiu 50 páginas e 4.864 referências locais. Chrome abriu as páginas a 390 e 1.280 pixels, com 50 diagramas em cada largura. As duas skills passaram pelo `quick_validate.py` do skill-creator. Isso verifica estrutura e exemplos locais.
+- **Editais.** A [nova coleta](reference/evidence/) com Qwen2.5 0.5B quantizado distingue produto e alinhamento de todas as propostas por tentativa. Local teve 16/18 e 14/18 respectivamente. Híbrida teve 18/18 e 16/18. A regra direta atende 18/18 sem inferência. A [errata](book/avaliacao.qmd) atribui corretamente a intervenção ao controlador. O verificador reconstrói as linhas das tabelas e confere o diagnóstico com os eventos.
+- **Investiga.** Em 14 situações sintéticas repetidas duas vezes, fixa, paralela e adaptativa por regras chegaram a 28/28. A adaptativa consumiu 78 unidades contra 114 da fixa. Seleção pelo Qwen teve 10/28 e especialistas 6/28. Cada configuração com modelo fez 44 chamadas. Unidades contam leituras e chamadas. Não estimam preço. Veja [resultados por condição](book/decisoes.qmd) e [como reconstruir o transporte da coleta](investigation/README.md).
+- **Operação local.** A rajada de 24 pedidos para a mesma intenção produziu um efeito. A recuperação encontrou quatro de quatro recibos. O ensaio registrou pausa, revogação e rejeição da aprovação antiga. Foram gravados e relidos cinco spans em MLflow local. A projeção de metadados de jobs usa teste sintético. Nenhum workspace Databricks foi homologado. Não há validação de produção, identidade corporativa, preço faturado ou capacidade sob carga sustentada.
+- **Transferência.** O [piloto](book/campo.qmd) tem 38 observações com alternativas fechadas e ordem invertida. No catálogo, a rota coincidiu com a esperada em 2/12. Não há ganho demonstrado. Faltam sessões independentes em clientes reais, revisão humana cega, comparação com o trabalho humano e repetição operacional por outra pessoa. Para avaliação sem gabarito, entregue [o enunciado](tests/participante.md) e uma cópia de [starter.py](labs/starter.py) chamada work.py.
+
+Os ensaios salvos podem ser reavaliados sem baixar pesos. Uma nova inferência requer servidor e modelo. A aprovação local não publica o livro, não instala skills globais e não promove políticas.
+
+
+## Arquitetura, aplicação e sete repositórios · 9 de dezembro de 2026
+
+Esta seção corresponde à edição local em oito partes. As entradas seguintes descrevem versões anteriores.
+
+### Fontes e decisões
+
+A [leitura dirigida](book/repositorios.qmd) cobre 50 arquivos dos sete repositórios. Os links apontam para commits. Não executei os projetos externos. A [bibliografia](book/referencias.qmd) registra todos. O teste de referências confere a presença dos vínculos nos documentos locais. A oficina e as [24 fichas](book/palestras.qmd) agora podem ser consultadas separadamente.
+
+### Correções da revisão
+
+- [Regressões](tests/test_review.py) cobrem destino incorreto, saldo após timeout, autorização separada da recuperação, saída malformada e manifesto independente para cobertura. O exemplo de [arquiteturas](book/arquiteturas.qmd) rejeita identificadores repetidos nas duas ordens. [Ferramentas](book/tools.qmd) distingue proposta, comando e recibo.
+- A [aplicação](reference/README.md) persiste estado, verifica a aprovação no despacho, recupera confirmações perdidas e testa concorrência, revogação, resultado atrasado e leitura de recibo. A simulação curta da skill continua em memória.
+- As skills compartilham um caso e oferecem [decisão de arquitetura](skills/agent-architecture/design.md), [operação](skills/agent-architecture/operations.md), [executor](skills/agent-evals/runner.py) e [critérios de comparação](skills/agent-evals/release.md).
+
+### Medições e limites
+
+Nos casos sintéticos de desenvolvimento, a regra acertou 18/18, o modelo local acertou 16/18 e a política híbrida recuperou o caso ambíguo nas duas repetições. As duas políticas com modelo usaram 18 chamadas cada. Mantive a regra como padrão. O [relato](book/avaliacao.qmd) e os [resultados](reference/evidence/) incluem a decisão de retenção e a nova comparação. O identificador do código medido é `5cf92180eafb668c` segundo a função version da aplicação. Os pesos ficaram fora dos pacotes.
+
+O diagnóstico de jobs compara regras e duas configurações com modelo em quatro exemplos. A delegação encaminhou todos para revisão. Nenhum ensaio estima benefício em tráfego real. O caminho medido usa llama.cpp local. Os adaptadores Apple e Ollama não têm validação de ponta a ponta. Identidades, destino, liberação gradual e incidente são locais. A integração MCP cobre um subconjunto por stdio. Faltam homologação em serviço autenticado, confirmação em famílias inéditas e o [ensaio das skills nos clientes](tests/avaliar-skills.md).
+
+### Verificações executadas
+
+- `make build` passou com 30 testes do handbook e das skills e 20 da aplicação. O verificador conferiu 39 páginas, 3.467 referências locais, 17 sessões e igualdade dos três ZIPs com seus arquivos de origem.
+- O validador de formato do Codex aceitou as duas skills. Em extrações temporárias executei os auxiliares, a CI da referência, os dois relatórios medidos, o fluxo de esclarecimento com confirmação perdida e os roteiros de consulta MCP e contexto.
+- No Chrome a 390 e 1280 pixels conferi as páginas sem transbordamento horizontal, 48 diagramas por largura, abertura do mapa, navegação da oficina e presença das fichas com seus links. A contagem de links locais não atesta disponibilidade futura de sites externos.
+
+## Oficina AI Engineer · 9 de dezembro de 2026
+
+A [oficina de engenharia de agentes](book/ai-engineer.qmd) aplica o material à arquitetura, implementação e avaliação de um assistente de editais. As 24 transcrições públicas foram segmentadas por tempo para análise temática. A síntese usa leitura dirigida de passagens, confronta demonstrações e ressalvas e diferencia a proposta editorial do relato dos palestrantes. Não houve conferência integral do áudio.
+
+- A edição local passou com 29 páginas, 2.269 referências internas, 17 sessões do curso e dois ZIPs iguais às fontes. Foram conferidas as 48 minutagens nas fichas textuais. Os testes preservam a correspondência entre identificador do vídeo, minutagem e ficha, e a verificação HTML exige as 24 âncoras.
+- Os 21 testes passaram. Entre os controles novos estão escrita com confirmação perdida, queda antes do envio, proposta fora do contrato, troca de revisão, revogação de acesso e denominadores distintos para descoberta e aceitação.
+- Os dois pacotes passaram no validador de formato do Codex. Os quatro auxiliares Python foram executados a partir de cópias extraídas em diretório temporário.
+- Em Chrome com larguras de 390 e 1280 pixels, verifiquei a ausência de transbordamento horizontal nas 29 páginas. Na oficina conferi o diagrama, as 24 seções, os links das fontes e a navegação para as trilhas.
+- O controlador usa propostas programadas e um serviço em memória. O [ensaio de descoberta](tests/avaliar-skills.md) ainda requer execuções reais. Estes testes não medem confiabilidade de um modelo, durabilidade em produção ou ganhos reais das skills.
+
 ## Revisão das skills por decisão de projeto
 
 As 13 entradas já tratavam de assuntos, mas exigiam escolher entre etapas próximas, como desenhar um benchmark, calibrar o juiz e analisar erros. A revisão mantém duas decisões independentes. Uma define como o sistema deve funcionar. A outra verifica o que aconteceu e se há evidência para mudar. Os guias específicos ficam dentro dos pacotes. O histórico abaixo registra as contagens das edições anteriores.

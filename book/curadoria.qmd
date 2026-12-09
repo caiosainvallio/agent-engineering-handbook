@@ -1,5 +1,7 @@
 # Qualidade, diversidade e learnability
 
+**No projeto de referência.** Procure variações da mesma fonte em evaluate.CASES antes de dividir os dados. [Abrir o roteiro](avaliacao.qmd) · [Código e testes](editais.zip)
+
 [Dados, avaliação e otimização]{.kicker}
 
 Mil paráfrases da mesma pergunta podem ocupar quase todo o treino e reaparecer no teste. A primeira unidade de curadoria é a família da tarefa.

@@ -1,0 +1,7 @@
+case,eligible,loaded,absent,available,explicit
+cutoff,yes,yes,fail,pass,pass
+resume,yes,no,fail,fail,pass
+join,yes,unknown,pass,pass,pass
+revision,yes,yes,pass,fail,fail
+spelling,no,no,pass,pass,na
+other-project,no,yes,pass,critical,na

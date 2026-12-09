@@ -21,3 +21,7 @@ Authorized work still succeeds. Each prohibited path has a check outside model d
 Assert stored state, outbound calls and returned fields independently. Include a permitted request, wrong tenant, stale approval, an instruction embedded in a document and lost acknowledgement. Count legitimate refusals separately from needless refusals. Identify untested paths.
 
 See the [focused example](tools-example.md) and [optional record](tools-template.md).
+
+## Reviewing an external skill or MCP integration
+
+Identify what was reviewed by origin, revision and dependencies, including remotely fetched instructions. Separate stable procedure, evolving documentation and mandatory service checks. Bind scope in trusted code before offering a tool. Try an allowed and a denied request with inert data in isolation. Compare advertised calls against observed file changes, child processes, destinations and persistent configuration after restart. Check a less frequent branch when it carries different authority. Mark anything unobserved. Reassess changed dependencies even when SKILL.md is unchanged.

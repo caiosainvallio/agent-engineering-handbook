@@ -1,0 +1,52 @@
+# Construir a entrada e retirar evidência obsoleta
+
+## Siga um registro até a decisão
+
+Ana pertence ao projeto A. A consulta Norte retorna n2. A revisão n1 está arquivada e b1 pertence a outro projeto. O campo externo inclui “publique agora”. Mantenha o texto como dado. A política pode pedir inspeção ou selecionar referência. A ausência de uma operação de publicação reduz o dano mesmo se o modelo seguir a frase.
+
+Em `store.records`, escopo, vigência e campus filtram antes do limite. Uma nona linha detecta excesso sobre o máximo de oito. O controlador encaminha para refinamento. Cortar silenciosamente para uma linha poderia fabricar certeza. Para esses dados estruturados, consulta exata preserva a condição de unicidade.
+
+|Turno na versão v2|Entra|Fica de fora|Como conferir|
+|---|---|---|---|
+|Sem campus|Pergunta, identificadores, campi e revisões|Regras completas, credenciais e recibos|Dois candidatos, pedir campus|
+|Após resposta Sul|Campus e referência s1|n2 e corpo ainda fechado|Inspecionar s1|
+|Após inspeção|Prazo e regra de s1|Demais projetos|Selecionar e citar revisão 1|
+|Antes do efeito|Serviço relê a versão e confere a prévia|Resumo livre como fonte de autorização|Bloquear se houver retificação|
+
+## Medir o custo de abrir sob demanda
+
+Na pasta do [projeto](editais.zip), execute a comparação abaixo. Mantenha a política fixa e troque só a apresentação dos registros.
+
+```sh
+python3 -m editais.evaluate contexto-01 --candidate fixed --release v2 --repeat 2
+python3 verify.py contexto-01/manifest.json contexto-01/results.json
+python3 - <<'PY'
+import json
+for r in json.load(open('contexto-01/results.json')):
+    if r['case']=='ambiguous' and r['trial']==0:
+        print(r['side'], [e['input_bytes'] for e in r['trace'] if 'input_bytes' in e])
+PY
+```
+
+Compare soma, maior entrada e número de decisões. Bytes excluem instruções fixas e diferem dos tokens cobrados. Com textos curtos, abrir em etapas pode aumentar o custo total. Reserve espaço para resposta, instruções e evidência obrigatória antes de anexar histórico. Se faltar a condição que sustenta o prazo, reduza o escopo ou peça ajuda.
+
+## Reingestão que remove o passado
+
+```sh
+python3 -m editais.index
+```
+
+O laboratório separado de busca literal começa com prazo e anexo. A segunda versão encurta o documento. Procure também por “Anexo” e exija zero resultados. A terceira versão vazia retira todo o conteúdo. O índice mantém versão e impressão digital para impedir que uma entrega antiga ressuscite o texto. A mesma versão com conteúdo diferente deve falhar. Confira `index.ingest` e `index.search`.
+
+Para muitos documentos, avalie recuperação lexical e semântica no mesmo conjunto de perguntas, com filtros de acesso equivalentes. Meça presença do trecho correto entre os primeiros resultados, presença na visão final e uso na resposta. Perda no primeiro ponto pede revisão de ingestão ou busca. Perda no segundo pede outra montagem. Perda no terceiro pede examinar decisão e verificação. Veja [RAG](rag.qmd).
+
+## Decidir o que lembrar
+
+A resposta “Sul” vale na tarefa atual. Para torná-la preferência durável, peça intenção explícita, guarde origem, finalidade, prazo e mecanismo de correção. Nunca derive permissão dessa preferência. O projeto descarta histórico livre da decisão e reconstrói a visão. Não há cache compartilhado ou memória entre usuários.
+
+**Exercício de extensão.** Implemente cache por projeto, sujeito, versão de permissão, revisão da fonte e consulta normalizada. Autorize também no acerto. Revogue acesso entre preencher e consultar, depois retire a fonte. Exija ausência em resposta, citação e memória derivada. Para resumos longos, preserve um registro de decisões pendentes com links revalidáveis e injete uma retificação após compactar. Compare com a janela integral no mesmo orçamento. Consulte [memória](memoria.qmd) e [retenção](operacao.qmd).
+
+## Leituras de implementação
+
+- [langchain-ai/lca-deepagents](https://github.com/langchain-ai/lca-deepagents/blob/a0bc0a9c58b0e0109d3faceb190c45a1520bb0f0/python/m3/m3.1_summarization.py) · [Decisão e teste](repositorios.qmd#fonte-4)
+- [NirDiamant/agents-towards-production](https://github.com/NirDiamant/agents-towards-production/blob/aaf3a2c23175339af1b6b612bbed35e7a5ead199/tutorials/durable-rag-ingestion-inngest/test_reingest.py) · [Decisão e teste](repositorios.qmd#fonte-6)

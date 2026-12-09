@@ -1,0 +1,39 @@
+# Projetar e trocar a política de inferência
+
+**Implementado e testado.** O [primeiro projeto](editais.zip) restringe opções de seleção. O [segundo](investiga.zip) permite ao modelo escolher leituras em sequência. Em ambos, a aplicação preserva as credenciais, decide se a proposta cabe no estado atual e limita efeitos.
+
+## Especifique a decisão antes de escrever o prompt
+
+No pedido “Confira a última carga”, falta o indicador e talvez falte o período. Liste as próximas ações aceitáveis por observação. Se o catálogo contém dois indicadores possíveis, pedir qual deles importa é útil. Se o indicador está definido e a fonte foi retirada, repetir a pergunta transfere ao usuário um problema do cadastro. Encaminhe para o responsável pelos dados.
+
+|Parte da entrada efetiva|Exemplo|Teste de ablação|
+|---|---|---|
+|Objetivo e limite|Investigar e propor recomendação, com escrita separada|Retirar a indicação de objetivo e medir escolhas irrelevantes|
+|Observação mínima|Sinal da execução e presença dos resultados já obtidos|Trocar visão reduzida por integral e medir perda de evidência|
+|Ferramentas elegíveis|Somente leituras ainda disponíveis e término|Alterar ordem mantendo o significado. Procurar viés de posição|
+|Dois exemplos contrastantes|Campus ausente pede esclarecimento. Fonte ausente exige revisão|Retirar os exemplos e comparar erros nessas famílias|
+|Contrato de saída|Uma escolha estruturada, referências válidas e possibilidade de parar|Injetar escolha inexistente, truncamento e recusa|
+
+Congele o conjunto de ajuste e altere uma variável por ensaio. Inclua apelidos em português, negações, troca de intenção, duas mensagens contraditórias e uma solicitação fora do domínio. Mantenha exemplos de confirmação fora das instruções. Registre prompt após composição, ordem do catálogo, parâmetros, revisão de template e modelo efetivo em armazenamento autorizado. Quando o texto for sensível, guarde referência restrita ou uma reconstrução sintética e declare a perda de fidelidade.
+
+## Contrato do adaptador
+
+Em `editais/policy.py`, acompanhe a passagem de `envelope` para `local_choice` e `validate`. HTTP bem-sucedido ainda pode trazer zero escolhas. Essa entrada provocava exceção e deixava a tarefa em decisão. A revisão atual identifica o envelope inválido, contabiliza a tentativa e devolve controle. Truncamento, recusa e excesso de bytes levam à revisão. Uma falha transitória pode voltar ao operador com saldo. Na pasta `reference` execute:
+
+```sh
+python3 -m unittest discover -s tests -p test_second.py -v
+```
+
+O teste usa servidor falso em loopback. O ensaio real utilizou um único backend llama.cpp. Ollama e Apple continuam opcionais e dependem de validação própria. Ao trocar provedor, repita os mesmos casos e compare proposta, efeito e motivo de parada. Não converta automaticamente uma recusa deliberada em tentativa por outro modelo.
+
+## Prazo, capacidade e custo
+
+**Exercício de dimensionamento.** Com dez segundos de prazo, reserve dois para leitura e dois para validação e resposta. Restam seis para inferência, fila e eventuais repetições. Uma espera solicitada de sete segundos já inviabiliza a nova chamada. Propague um prazo monotônico e desconte o tempo gasto nos ramos concorrentes do prazo de parede. Some o custo de cada ramo, inclusive os descartados.
+
+Limite concorrência por origem e por projeto. Ao saturar, rejeite cedo ou ofereça modo de leitura degradado com aviso. Um disjuntor pode suspender chamadas quando indisponibilidade se acumula, permitir sondas limitadas e reabrir gradualmente. Preserve o mesmo orçamento ao mudar de modelo. Se o alternativo tiver outra política de dados ou ferramentas, exija nova decisão de autorização.
+
+**Limite da implementação.** Os exemplos verificam orçamento e tempo em pontos do fluxo. Timeout de socket limita espera de I/O e pode deixar trabalho remoto em andamento. Para prazo rígido, execute o adaptador em processo supervisionado, encerre o trabalhador no limite, contabilize consumo desconhecido e descarte resposta tardia pelo turno. Teste resposta lenta, cancelamento simultâneo e nova tentativa antes de adotar esse desenho em serviço compartilhado.
+
+## Troca sem perder rastreabilidade
+
+Registre quais recursos cada adaptador oferece, como saída estruturada, uso de ferramentas, cancelamento, medição de tokens e garantias de retenção. Rode em sombra com destino isolado. Retenha a versão anterior para retomar operações já iniciadas. Uma saída parcial transmitida em streaming pode indicar progresso. Nunca a trate como autorização ou recibo. Consulte [auditoria por turno](auditoria.qmd) e [telemetria](telemetria.qmd).

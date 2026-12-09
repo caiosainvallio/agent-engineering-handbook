@@ -4,7 +4,9 @@ toc: false
 
 # Mapa mental por assunto
 
-Comece pela decisão que precisa tomar. Abra um ramo e depois um tópico para chegar ao exemplo correspondente. Os cinco ramos também organizam o menu do livro.
+Comece pela decisão que precisa tomar. Abra um ramo e depois um tópico para chegar ao exemplo correspondente. Os cinco ramos cruzam as oito etapas do projeto.
+
+[Oficina transversal com 24 palestras do AI Engineer](ai-engineer.qmd) · [Testar uma skill](ai-engineer.qmd#ensaio) · [Testar o controlador](ai-engineer.qmd#contrato) · [Avaliar o sistema completo](ai-engineer.qmd#produto)
 
 ::: {.mindtree}
 [Engenharia de agentes]{.rootnode}

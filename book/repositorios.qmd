@@ -1,0 +1,186 @@
+# Sete repositórios de engenharia de agentes
+
+Leitura dirigida de 50 arquivos em 9 de dezembro de 2026, incluindo os sete guias iniciais. Examinei código, testes e materiais didáticos nas revisões vinculadas. Os projetos externos não foram executados. As adaptações são implementações próprias. Uma aula propõe uma hipótese, e o teste local delimita o que podemos afirmar.
+
+**Ordem sugerida.** Para começar um produto, leia Hugging Face e GenAI Agents. Para retomar trabalho e delegar, combine os dois cursos LangChain. Antes de liberar escrita, confronte Microsoft com os testes de ingestão do Agents Towards Production e as medições da Anthropic.
+
+## Registro de transferência
+
+Revisão local de 9 de dezembro de 2026. Abra as fichas abaixo para os commits de origem. Os testes exercitam nossas adaptações. Cada linha indica quando revisitar a decisão.
+
+|Fonte|Símbolo ou artefato local|Verificação e condição para reabrir|
+|---|---|---|
+|Microsoft|editais.engine.dispatch|Prévia alterada rejeitada. Entre domínios de confiança, testar assinatura e rotação de chaves.|
+|Hugging Face|editais.policy.envelope|Resposta sem escolha tratada. Repetir ao trocar provedor.|
+|LangChain Academy|editais.engine.advance|Turno tardio descartado e contado. Rever se houver mensagens enfileiradas.|
+|Deep Agents|investiga.knowledge.Library.resume|Mudança de revisão exige revalidação. Rever em memória distribuída.|
+|GenAI Agents|editais.policy.needs_campus|Regra de esclarecimento recuperou duas tentativas. Reavaliar com linguagem livre.|
+|Agents Towards Production|editais.index.ingest|Anexo removido desaparece da busca. Ensaiar atraso em índice remoto.|
+|Anthropic|investiga.benchmark e investiga.drill|Comparação de cinco políticas e recibos restaurados. Repetir com novas famílias e carga representativa.|
+
+## Como combinar as fontes em uma revisão de mudança
+
+|Mudança recebida|O que ler em conjunto|Evidência que eu pediria no projeto|
+|---|---|---|
+|Adicionar escrita a uma ferramenta|Interface de reembolso do GenAI Agents e autorização da Microsoft|Proposta mínima, comando resolvido pelo serviço, aprovação editada rejeitada e recibo verificável|
+|Retomar chat após interrupção|Mensagens concorrentes da Academy e supervisão do Deep Agents|Uma decisão atrasada não consegue substituir o cancelamento. A nova sessão revalida identidade e revisão|
+|Reduzir custo de contexto|Observações do Hugging Face, compactação do Deep Agents e memória da Anthropic|Mesmo conjunto de perguntas, bytes por turno, chamadas por resolução e sobrevivência da evidência decisiva|
+|Atualizar uma base frequentemente|Reingestão do Agents Towards Production e recuperação da Microsoft|O trecho novo aparece, o removido desaparece e um usuário revogado perde acesso|
+|Adicionar um revisor ou equipe|Padrões da Anthropic e loops do GenAI Agents|Comparação com regra e leitura paralela. Limite de custo e contagem de revisões desnecessárias|
+
+**O que manter opcional.** Framework de grafos, memória persistente, execução de código e filas distribuídas resolvem problemas diferentes. Introduza cada dependência quando um caso reproduzível exigir a capacidade. O [ensaio de políticas](avaliacao.qmd) mostra uma correção em código que recuperou duas tentativas sem trocar de framework ou de modelo.
+
+## Microsoft · aprovar o efeito exato {#fonte-1}
+
+[microsoft/ai-agents-for-beginners](https://github.com/microsoft/ai-agents-for-beginners) · [Exemplo central](https://github.com/microsoft/ai-agents-for-beginners/blob/ee20681bf677292124454a047e8c1908305fced3/18-securing-ai-agents/code_samples/human-authorization-receipts.ipynb) · [Leitura complementar](https://github.com/microsoft/ai-agents-for-beginners/blob/ee20681bf677292124454a047e8c1908305fced3/18-securing-ai-agents/code_samples/test_signed_receipts.py)
+
+A aula de produção liga avaliação offline a sinais de operação. O exemplo de autorização separa o que a pessoa aprovou do que o serviço executou. Os testes alteram conteúdo e chave. Essa separação importa quando o usuário edita a prévia entre dois turnos.
+
+**Transferência para o projeto.** Compare os resumos da aprovação e do envio em engine.py. Edite a nota e tente aprovar com o token anterior. Exija rejeição e zero gravações. O hash local detecta mudança sob a mesma confiança. Entre serviços independentes, vincule identidade, destinatário, validade, operação e conteúdo a um recibo assinado, com chave de verificação confiável e proteção contra repetição.
+
+[Aplicar no capítulo](recuperacao.qmd)
+
+::: {.callout-note collapse="true"}
+## Arquivos examinados nesta revisão
+
+- [README.md](https://github.com/microsoft/ai-agents-for-beginners/blob/ee20681bf677292124454a047e8c1908305fced3/README.md)
+- [05-agentic-rag / README.md](https://github.com/microsoft/ai-agents-for-beginners/blob/ee20681bf677292124454a047e8c1908305fced3/05-agentic-rag/README.md)
+- [10-ai-agents-production / README.md](https://github.com/microsoft/ai-agents-for-beginners/blob/ee20681bf677292124454a047e8c1908305fced3/10-ai-agents-production/README.md)
+- [12-context-engineering / README.md](https://github.com/microsoft/ai-agents-for-beginners/blob/ee20681bf677292124454a047e8c1908305fced3/12-context-engineering/README.md)
+- [16-deploying-scalable-agents / README.md](https://github.com/microsoft/ai-agents-for-beginners/blob/ee20681bf677292124454a047e8c1908305fced3/16-deploying-scalable-agents/README.md)
+- [18-securing-ai-agents / code\_samples / test\_signed\_receipts.py](https://github.com/microsoft/ai-agents-for-beginners/blob/ee20681bf677292124454a047e8c1908305fced3/18-securing-ai-agents/code_samples/test_signed_receipts.py)
+- [18-securing-ai-agents / code\_samples / human-authorization-receipts.ipynb](https://github.com/microsoft/ai-agents-for-beginners/blob/ee20681bf677292124454a047e8c1908305fced3/18-securing-ai-agents/code_samples/human-authorization-receipts.ipynb)
+:::
+
+## Hugging Face · separar decisão e observação {#fonte-2}
+
+[huggingface/agents-course](https://github.com/huggingface/agents-course) · [Exemplo central](https://github.com/huggingface/agents-course/blob/cab39fb8dc2e9ea60fa356040c7e8f6e5bbd196a/units/en/unit1/dummy-agent-library.mdx) · [Leitura complementar](https://github.com/huggingface/agents-course/blob/cab39fb8dc2e9ea60fa356040c7e8f6e5bbd196a/units/en/unit1/observations.mdx)
+
+O agente mínimo deixa visível onde termina a geração e começa a observação da ferramenta. Os módulos de recuperação e monitoramento ajudam a localizar uma escolha ruim mesmo quando o texto final parece correto. CodeAct amplia a superfície de execução.
+
+**Transferência para o projeto.** Troque a política mantendo o controlador. Injete uma referência inventada e uma observação vazia em testes distintos. O primeiro defeito é de seleção, o segundo pode ser de dados. Para quatro intenções tipadas, executar Python gerado acrescentaria permissões sem resolver o caso.
+
+[Aplicar no capítulo](execucao.qmd)
+
+::: {.callout-note collapse="true"}
+## Arquivos examinados nesta revisão
+
+- [README.md](https://github.com/huggingface/agents-course/blob/cab39fb8dc2e9ea60fa356040c7e8f6e5bbd196a/README.md)
+- [units / en / unit1 / dummy-agent-library.mdx](https://github.com/huggingface/agents-course/blob/cab39fb8dc2e9ea60fa356040c7e8f6e5bbd196a/units/en/unit1/dummy-agent-library.mdx)
+- [units / en / unit1 / observations.mdx](https://github.com/huggingface/agents-course/blob/cab39fb8dc2e9ea60fa356040c7e8f6e5bbd196a/units/en/unit1/observations.mdx)
+- [units / en / unit2 / smolagents / code\_agents.mdx](https://github.com/huggingface/agents-course/blob/cab39fb8dc2e9ea60fa356040c7e8f6e5bbd196a/units/en/unit2/smolagents/code_agents.mdx)
+- [units / en / unit3 / agentic-rag / agent.mdx](https://github.com/huggingface/agents-course/blob/cab39fb8dc2e9ea60fa356040c7e8f6e5bbd196a/units/en/unit3/agentic-rag/agent.mdx)
+- [units / en / bonus-unit2 / monitoring-and-evaluating-agents-notebook.mdx](https://github.com/huggingface/agents-course/blob/cab39fb8dc2e9ea60fa356040c7e8f6e5bbd196a/units/en/bonus-unit2/monitoring-and-evaluating-agents-notebook.mdx)
+:::
+
+## LangChain Academy · decidir o destino de uma segunda mensagem {#fonte-3}
+
+[langchain-ai/langchain-academy](https://github.com/langchain-ai/langchain-academy) · [Exemplo central](https://github.com/langchain-ai/langchain-academy/blob/c91e13b761d58623e331d4019ede9d24157b342d/module-6/double-texting.ipynb) · [Leitura complementar](https://github.com/langchain-ai/langchain-academy/blob/c91e13b761d58623e331d4019ede9d24157b342d/module-3/time-travel.ipynb)
+
+Os módulos de estados e redutores mostram como combinar ramos com donos diferentes. Editar ou bifurcar um checkpoint cria outra trajetória. Um efeito já confirmado continua existindo. O módulo de mensagens concorrentes explicita as alternativas de recusar, enfileirar, interromper ou voltar.
+
+**Transferência para o projeto.** Em editais, uma resposta só entra em clarify. Uma decisão tardia precisa do turno vigente. Cancele durante a inferência e entregue o resultado antigo. A tarefa deve continuar cancelada. Para ramos em paralelo, agregue por identificador e trate duplicata divergente como conflito.
+
+[Aplicar no capítulo](sistema.qmd)
+
+::: {.callout-note collapse="true"}
+## Arquivos examinados nesta revisão
+
+- [README.md](https://github.com/langchain-ai/langchain-academy/blob/c91e13b761d58623e331d4019ede9d24157b342d/README.md)
+- [module-2 / state-reducers.ipynb](https://github.com/langchain-ai/langchain-academy/blob/c91e13b761d58623e331d4019ede9d24157b342d/module-2/state-reducers.ipynb)
+- [module-2 / multiple-schemas.ipynb](https://github.com/langchain-ai/langchain-academy/blob/c91e13b761d58623e331d4019ede9d24157b342d/module-2/multiple-schemas.ipynb)
+- [module-3 / time-travel.ipynb](https://github.com/langchain-ai/langchain-academy/blob/c91e13b761d58623e331d4019ede9d24157b342d/module-3/time-travel.ipynb)
+- [module-3 / edit-state-human-feedback.ipynb](https://github.com/langchain-ai/langchain-academy/blob/c91e13b761d58623e331d4019ede9d24157b342d/module-3/edit-state-human-feedback.ipynb)
+- [module-4 / map-reduce.ipynb](https://github.com/langchain-ai/langchain-academy/blob/c91e13b761d58623e331d4019ede9d24157b342d/module-4/map-reduce.ipynb)
+- [module-6 / double-texting.ipynb](https://github.com/langchain-ai/langchain-academy/blob/c91e13b761d58623e331d4019ede9d24157b342d/module-6/double-texting.ipynb)
+:::
+
+## Deep Agents · preservar autoridade ao reduzir contexto {#fonte-4}
+
+[langchain-ai/lca-deepagents](https://github.com/langchain-ai/lca-deepagents) · [Exemplo central](https://github.com/langchain-ai/lca-deepagents/blob/a0bc0a9c58b0e0109d3faceb190c45a1520bb0f0/python/m3/m3.1_summarization.py) · [Leitura complementar](https://github.com/langchain-ai/lca-deepagents/blob/a0bc0a9c58b0e0109d3faceb190c45a1520bb0f0/python/m5/sales_assistant/subagents.py)
+
+O curso força uma janela pequena para tornar a sumarização observável. Os exemplos de interrupção, especialistas, arquivos e identidade mostram onde uma tarefa pode perder o vínculo com a pessoa que a iniciou.
+
+**Transferência para o projeto.** A versão v2 testa abertura seletiva de documentos. Ela permite medir o custo de uma leitura adicional. Para experimentar compactação de histórico, retire a regra antiga depois do resumo e tente aprovar. Preserve a referência canônica fora do resumo. Delegue uma pergunta com escopo e prazo, sem transferir a aprovação.
+
+[Aplicar no capítulo](evidencia.qmd)
+
+::: {.callout-note collapse="true"}
+## Arquivos examinados nesta revisão
+
+- [README.md](https://github.com/langchain-ai/lca-deepagents/blob/a0bc0a9c58b0e0109d3faceb190c45a1520bb0f0/README.md)
+- [python / m1 / m1.8\_hitl\_respond.py](https://github.com/langchain-ai/lca-deepagents/blob/a0bc0a9c58b0e0109d3faceb190c45a1520bb0f0/python/m1/m1.8_hitl_respond.py)
+- [python / m2 / m2.4\_eval\_agent.py](https://github.com/langchain-ai/lca-deepagents/blob/a0bc0a9c58b0e0109d3faceb190c45a1520bb0f0/python/m2/m2.4_eval_agent.py)
+- [python / m3 / m3.1\_summarization.py](https://github.com/langchain-ai/lca-deepagents/blob/a0bc0a9c58b0e0109d3faceb190c45a1520bb0f0/python/m3/m3.1_summarization.py)
+- [python / m3 / m3.2\_scratch\_agent\_skills.py](https://github.com/langchain-ai/lca-deepagents/blob/a0bc0a9c58b0e0109d3faceb190c45a1520bb0f0/python/m3/m3.2_scratch_agent_skills.py)
+- [python / m5 / sales\_assistant / subagents.py](https://github.com/langchain-ai/lca-deepagents/blob/a0bc0a9c58b0e0109d3faceb190c45a1520bb0f0/python/m5/sales_assistant/subagents.py)
+- [python / m6 / dvd\_rental\_analyst / identity.py](https://github.com/langchain-ai/lca-deepagents/blob/a0bc0a9c58b0e0109d3faceb190c45a1520bb0f0/python/m6/dvd_rental_analyst/identity.py)
+:::
+
+## GenAI Agents · mudar a interface antes de ampliar o loop {#fonte-5}
+
+[nirdiamant/genai_agents](https://github.com/nirdiamant/genai_agents) · [Exemplo central](https://github.com/nirdiamant/genai_agents/blob/263bf621682c51dadcf6efe9a5be1435ee6b9ae3/all_agents_tutorials/designing_tools_for_agents.ipynb) · [Leitura complementar](https://github.com/nirdiamant/genai_agents/blob/263bf621682c51dadcf6efe9a5be1435ee6b9ae3/all_agents_tutorials/agent_while_loop_from_scratch.ipynb)
+
+A comparação de ferramentas de reembolso sugere testar a própria superfície de ação. Os exemplos de lotes com violações conhecidas, roteamento, plano fixado e custo de escrita ajudam a escolher controles. Um plano pode ficar obsoleto quando a fonte muda.
+
+**Transferência para o projeto.** O adaptador local restringe as escolhas aos identificadores apresentados. Compare com uma interface aberta sob os mesmos casos. Conte seleções erradas que continuam sintaticamente válidas. Revalide no envio e limite turnos mesmo quando o modelo pede outra tentativa. A comparação aberta fica como experimento.
+
+[Aplicar no capítulo](politicas.qmd)
+
+::: {.callout-note collapse="true"}
+## Arquivos examinados nesta revisão
+
+- [README.md](https://github.com/nirdiamant/genai_agents/blob/263bf621682c51dadcf6efe9a5be1435ee6b9ae3/README.md)
+- [all\_agents\_tutorials / agent\_while\_loop\_from\_scratch.ipynb](https://github.com/nirdiamant/genai_agents/blob/263bf621682c51dadcf6efe9a5be1435ee6b9ae3/all_agents_tutorials/agent_while_loop_from_scratch.ipynb)
+- [all\_agents\_tutorials / context\_engineering\_from\_scratch.ipynb](https://github.com/nirdiamant/genai_agents/blob/263bf621682c51dadcf6efe9a5be1435ee6b9ae3/all_agents_tutorials/context_engineering_from_scratch.ipynb)
+- [all\_agents\_tutorials / designing\_tools\_for\_agents.ipynb](https://github.com/nirdiamant/genai_agents/blob/263bf621682c51dadcf6efe9a5be1435ee6b9ae3/all_agents_tutorials/designing_tools_for_agents.ipynb)
+- [all\_agents\_tutorials / human\_in\_the\_loop\_approval\_agent.ipynb](https://github.com/nirdiamant/genai_agents/blob/263bf621682c51dadcf6efe9a5be1435ee6b9ae3/all_agents_tutorials/human_in_the_loop_approval_agent.ipynb)
+- [all\_agents\_tutorials / one\_step\_decision\_router.ipynb](https://github.com/nirdiamant/genai_agents/blob/263bf621682c51dadcf6efe9a5be1435ee6b9ae3/all_agents_tutorials/one_step_decision_router.ipynb)
+- [all\_agents\_tutorials / plan\_then\_execute\_from\_scratch.ipynb](https://github.com/nirdiamant/genai_agents/blob/263bf621682c51dadcf6efe9a5be1435ee6b9ae3/all_agents_tutorials/plan_then_execute_from_scratch.ipynb)
+- [all\_agents\_tutorials / read\_vs\_write\_cost.ipynb](https://github.com/nirdiamant/genai_agents/blob/263bf621682c51dadcf6efe9a5be1435ee6b9ae3/all_agents_tutorials/read_vs_write_cost.ipynb)
+:::
+
+## Agents Towards Production · testar a segunda ingestão {#fonte-6}
+
+[NirDiamant/agents-towards-production](https://github.com/NirDiamant/agents-towards-production) · [Exemplo central](https://github.com/NirDiamant/agents-towards-production/blob/aaf3a2c23175339af1b6b612bbed35e7a5ead199/tutorials/durable-rag-ingestion-inngest/test_reingest.py) · [Leitura complementar](https://github.com/NirDiamant/agents-towards-production/blob/aaf3a2c23175339af1b6b612bbed35e7a5ead199/tutorials/durable-rag-ingestion-inngest/pipeline.py)
+
+Os testes de reingestão exercitam documentos menores e vazios. Verificar só a presença da versão nova deixa escapar fragmentos antigos. Os exemplos de API, rastreamento e usuário simulado sugerem separar disponibilidade, qualidade da resposta e efeito no destino.
+
+**Transferência para o projeto.** O laboratório index.py substitui as seções em transação. Busque também pelo anexo que deveria desaparecer. Em um índice remoto, prepare uma geração, valide cobertura, troque o ponteiro ativo e retire a antiga. A CLI não mede streaming, carga HTTP ou disponibilidade de rede.
+
+[Aplicar no capítulo](evidencia.qmd)
+
+::: {.callout-note collapse="true"}
+## Arquivos examinados nesta revisão
+
+- [README.md](https://github.com/NirDiamant/agents-towards-production/blob/aaf3a2c23175339af1b6b612bbed35e7a5ead199/README.md)
+- [tutorials / durable-rag-ingestion-inngest / pipeline.py](https://github.com/NirDiamant/agents-towards-production/blob/aaf3a2c23175339af1b6b612bbed35e7a5ead199/tutorials/durable-rag-ingestion-inngest/pipeline.py)
+- [tutorials / durable-rag-ingestion-inngest / test\_reingest.py](https://github.com/NirDiamant/agents-towards-production/blob/aaf3a2c23175339af1b6b612bbed35e7a5ead199/tutorials/durable-rag-ingestion-inngest/test_reingest.py)
+- [tutorials / fastapi-agent / scripts / fastapi\_agent.py](https://github.com/NirDiamant/agents-towards-production/blob/aaf3a2c23175339af1b6b612bbed35e7a5ead199/tutorials/fastapi-agent/scripts/fastapi_agent.py)
+- [tutorials / fastapi-agent / tests / test\_fastapi\_agent.py](https://github.com/NirDiamant/agents-towards-production/blob/aaf3a2c23175339af1b6b612bbed35e7a5ead199/tutorials/fastapi-agent/tests/test_fastapi_agent.py)
+- [tutorials / tracing-with-langsmith / langsmith\_basics.ipynb](https://github.com/NirDiamant/agents-towards-production/blob/aaf3a2c23175339af1b6b612bbed35e7a5ead199/tutorials/tracing-with-langsmith/langsmith_basics.ipynb)
+- [tutorials / agent-evaluation-intellagent / intellagent-evaluation-tutorial.ipynb](https://github.com/NirDiamant/agents-towards-production/blob/aaf3a2c23175339af1b6b612bbed35e7a5ead199/tutorials/agent-evaluation-intellagent/intellagent-evaluation-tutorial.ipynb)
+:::
+
+## Anthropic · exigir uma condição de saída e observar cada chamada {#fonte-7}
+
+[anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks) · [Exemplo central](https://github.com/anthropics/claude-cookbooks/blob/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/patterns/agents/evaluator_optimizer.ipynb) · [Leitura complementar](https://github.com/anthropics/claude-cookbooks/blob/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/tool_evaluation/tool_evaluation.ipynb)
+
+Os padrões distinguem roteamento, paralelismo, coordenação e revisão. No exemplo de revisão o laço espera aprovação do avaliador. A avaliação de ferramentas relaciona chamada e resultado. Os cadernos sobre telemetria, busca de ferramentas e memória ajudam a investigar custo e exposição de conteúdo.
+
+**Transferência para o projeto.** Antes de adicionar um revisor, compare com uma única decisão. Limite tentativas e interrompa repetição sem ganho. Em jobs, verifique acertos por classe e chamadas por caso. Exporte identificadores e duração. Mantenha conteúdo sensível fora dos atributos. O ensaio mede delegação. Um otimizador iterativo exigiria outro ensaio.
+
+[Aplicar no capítulo](avaliacao.qmd)
+
+::: {.callout-note collapse="true"}
+## Arquivos examinados nesta revisão
+
+- [README.md](https://github.com/anthropics/claude-cookbooks/blob/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/README.md)
+- [patterns / agents / basic\_workflows.ipynb](https://github.com/anthropics/claude-cookbooks/blob/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/patterns/agents/basic_workflows.ipynb)
+- [patterns / agents / evaluator\_optimizer.ipynb](https://github.com/anthropics/claude-cookbooks/blob/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/patterns/agents/evaluator_optimizer.ipynb)
+- [patterns / agents / orchestrator\_workers.ipynb](https://github.com/anthropics/claude-cookbooks/blob/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/patterns/agents/orchestrator_workers.ipynb)
+- [tool\_evaluation / tool\_evaluation.ipynb](https://github.com/anthropics/claude-cookbooks/blob/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/tool_evaluation/tool_evaluation.ipynb)
+- [observability / opentelemetry\_tracing.ipynb](https://github.com/anthropics/claude-cookbooks/blob/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/observability/opentelemetry_tracing.ipynb)
+- [tool\_use / context\_engineering / context\_engineering\_tools.ipynb](https://github.com/anthropics/claude-cookbooks/blob/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/tool_use/context_engineering/context_engineering_tools.ipynb)
+- [tool\_use / tool\_search\_alternate\_approaches.ipynb](https://github.com/anthropics/claude-cookbooks/blob/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/tool_use/tool_search_alternate_approaches.ipynb)
+:::

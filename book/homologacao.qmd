@@ -1,0 +1,40 @@
+# Homologar o serviço e ensaiar uma reversão
+
+**Implementado e testado em loopback.** A aplicação de investigação separa o serviço que confirma a gravação do trabalhador reiniciável. O comando abaixo cria uma instalação temporária, sobe o serviço em outro processo, provoca perda de resposta HTTP, testa leitores de duas versões e restaura uma cópia. Entre em `investigation` após [extrair o projeto](investiga.zip).
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 -m investiga.drill
+```
+
+## Preparar o ambiente
+
+Para acompanhar manualmente, siga o [roteiro de dois terminais](investigacao.qmd). O destino mantém `service.sqlite`. O trabalhador mantém `worker.sqlite`. Use uma fila separada por ambiente. Não misture chaves de teste, cópias restauradas e banco ativo. A preparação exige uma pasta nova para evitar sobrescrever credenciais.
+
+Em implantação compartilhada separe contas, volumes persistentes, autenticação, transporte e segredos. Remova a opção de falha e o servidor didático antes de expor rede externa. Restrinja saída ao provedor autorizado. Teste saúde do processo, prontidão das dependências, autorização e uma tarefa completa. Cada prova responde a uma pergunta diferente.
+
+## Roteiro do plantão
+
+|Sinal|Ação|Prova para avançar|
+|---|---|---|
+|Trabalhador perdeu resposta|Consultar `pending` na fila. Registrar operação e horário. Pausar novas escritas com `configure --writes 0 --canary 0` usando chave de plantão.|Nova escrita retorna pausa. Consulta permanece possível.|
+|Leitor antigo não entende v2|Manter operação em investigação. Restaurar leitor compatível e consultar a mesma chave.|Resumo e recibo correspondem à operação original.|
+|Prévia v2 ainda sem efeito|Migrar pelo plantão com `migrate ID`. Solicitar `show ID` e nova aprovação.|Resumo anterior rejeitado. A pessoa conferiu o novo.|
+|Acesso revogado durante investigação|Bloquear nova escrita. Conferir recibo com identidade de plantão.|Operação identificada sem devolver dados à sessão revogada.|
+|Investigação concluída|Reabrir com `configure --writes 1 --canary 0`, executar tarefa legítima e acompanhar erros.|Nenhuma duplicata, nenhuma pendência sem dono e leitura de ambos os formatos.|
+
+Para encerrar uma investigação local, o plantão usa `python3 -m investiga --key sandbox/operator.key settle ID RESUMO` com a fila correta. O destino confere a chave e o resumo. Se houver efeito, devolve o recibo. Caso contrário, bloqueia novos envios na mesma transação que confirmou ausência. Essa conclusão depende da autoridade transacional do destino. A implementação conservadora consulta em retomadas. Antes de iniciar outra operação, impeça que a anterior ainda possa gravar, confirme o resultado no destino e registre a decisão de encerramento. Em ambiente remoto com consistência eventual, ausência imediata pode ser inconclusiva. Defina prazo de investigação, fila de exceções e autoridade de compensação.
+
+## Resultado observado
+
+Em `evidence/incident.json`, 24 solicitações concorrentes com a mesma intenção resultaram em um efeito distinto nessa disputa. Ao todo, quatro efeitos foram confirmados no ensaio e os quatro recibos puderam ser lidos na instalação restaurada. O arquivo inclui tempo de recuperação observado, p95 da pequena rajada e rastros de despacho e consulta. Hardware, fila e carga de produção são diferentes. Execute uma curva de carga representativa antes de fixar capacidade.
+
+**Exercício de capacidade.** Varie número de clientes, mistura de leituras e escritas e lentidão do destino. Meça taxa de chegada, tamanho e idade da fila, conflitos de bloqueio, p50, p95, erros e resoluções por minuto. Mantenha entradas distintas e um grupo com repetição da mesma chave. Aumente carga em degraus, pare diante de efeito indevido, encontre a primeira saturação e confira a drenagem. SQLite serializa gravações. Uma fila distribuída só se justifica depois de localizar o gargalo.
+
+## Critérios de liberação gradual
+
+Compare grupos durante a mesma janela, estratifique por risco e fixe volume mínimo. Um exemplo de política é pausar imediatamente por divulgação indevida, interromper expansão por aumento sustentado de revisões e investigar qualquer confirmação sem recibo válido. Reabra só após corrigir, reproduzir e verificar trabalho legítimo. O seletor local usa a chave da operação. Se houver interferência por cliente, agrupe atribuição e análise pelo cliente. Consulte [Canarying Releases, Google SRE](https://sre.google/workbook/canarying-releases/).
+
+**Restauração.** A demonstração usa backup consistente do SQLite e leitura em outro processo com escrita pausada. Para medir recuperação de desastre, preserve também a fila, as chaves sob custódia separada e o registro de exclusões e revogações posteriores. Restaure sem tráfego, reaplique restrições, reconcilie chaves gravadas depois do corte e só então altere o roteamento. Defina perda máxima aceitável de dados e tempo máximo de restauração com o dono do produto. O ensaio local não estabelece esses objetivos.
+
+**Entrega do exercício.** Relate primeira divergência, impacto, quem pausou a ferramenta, contagem de operações confirmadas e inconclusivas, tempo até recuperação, compatibilidade residual e teste permanente. Passe o caso à [avaliação](auditoria.qmd).

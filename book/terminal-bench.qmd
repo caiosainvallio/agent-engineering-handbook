@@ -1,5 +1,7 @@
 # Avaliação em ambientes executáveis com Harbor
 
+**No projeto de referência.** Transfira o isolamento por tentativa de evaluate.attempt para um ambiente de terminal descartável. [Abrir o roteiro](avaliacao.qmd) · [Código e testes](editais.zip)
+
 [Dados, avaliação e otimização]{.kicker}
 
 Quando uma pontuação muda, pode ter mudado a tarefa, o agente ou a infraestrutura de avaliação. Separar essas três peças torna a comparação interpretável.

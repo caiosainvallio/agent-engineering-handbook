@@ -1,0 +1,2578 @@
+[
+  {
+    "case": "revision",
+    "trial": 0,
+    "side": "base",
+    "version": "fixed/fixed/v1/5cf92180eafb668c",
+    "elapsed_ms": 5.65,
+    "outcome": "pass",
+    "phase": "done",
+    "reached": true,
+    "writes": 1,
+    "model_calls": 0,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826684.606504,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "fixed",
+        "prompt": "a62fbbf0bf762b1e436e78b00951672babc7c68f2f6370e078a62a626a8472bb",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826684.606996,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 155,
+        "observation": "e56d71a14a4ab0b9847b67b39f729960f6775fc3c775965b34d959125ee0ab8e",
+        "reason": "",
+        "remaining": 2,
+        "visible": 1
+      },
+      {
+        "seq": 3,
+        "time": 1796826684.6073961,
+        "event": "decision",
+        "ms": 0.01,
+        "result": "select",
+        "route": "rule"
+      },
+      {
+        "seq": 4,
+        "time": 1796826684.6075368,
+        "event": "approval",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 5,
+        "time": 1796826684.608129,
+        "event": "pending",
+        "approval_digest": "04486f52bc477b9f1ebe645c1fb4520ecb345e7c328f368aff3ea086be4bdc16",
+        "reason": "approved",
+        "remaining": 2
+      },
+      {
+        "seq": 6,
+        "time": 1796826684.608617,
+        "event": "pending",
+        "dispatch_digest": "04486f52bc477b9f1ebe645c1fb4520ecb345e7c328f368aff3ea086be4bdc16",
+        "reason": "uncertain",
+        "remaining": 2
+      },
+      {
+        "seq": 7,
+        "time": 1796826684.6090949,
+        "event": "done",
+        "reason": "confirmed",
+        "remaining": 2
+      }
+    ]
+  },
+  {
+    "case": "revision",
+    "trial": 0,
+    "side": "candidate",
+    "version": "hybrid/qwen-0.5b/v1/5cf92180eafb668c",
+    "elapsed_ms": 159.67,
+    "outcome": "pass",
+    "phase": "done",
+    "reached": true,
+    "writes": 1,
+    "model_calls": 1,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826684.611423,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "hybrid",
+        "prompt": "cda6e4ff8c408cd61a210a83bcc78dfc98f08ecd61fafbb30025e595d8951c2c",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826684.6118941,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 155,
+        "observation": "e56d71a14a4ab0b9847b67b39f729960f6775fc3c775965b34d959125ee0ab8e",
+        "reason": "",
+        "remaining": 2,
+        "visible": 1
+      },
+      {
+        "seq": 3,
+        "time": 1796826684.76677,
+        "event": "decision",
+        "ms": 154.3,
+        "result": "select",
+        "route": "model"
+      },
+      {
+        "seq": 4,
+        "time": 1796826684.767021,
+        "event": "approval",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 5,
+        "time": 1796826684.767791,
+        "event": "pending",
+        "approval_digest": "0f2314f5b95b0a303e785fc1e02f4d4a8cbcc3f4cd583e92be59d949cdca6788",
+        "reason": "approved",
+        "remaining": 2
+      },
+      {
+        "seq": 6,
+        "time": 1796826684.768393,
+        "event": "pending",
+        "dispatch_digest": "0f2314f5b95b0a303e785fc1e02f4d4a8cbcc3f4cd583e92be59d949cdca6788",
+        "reason": "uncertain",
+        "remaining": 2
+      },
+      {
+        "seq": 7,
+        "time": 1796826684.768887,
+        "event": "done",
+        "reason": "confirmed",
+        "remaining": 2
+      }
+    ]
+  },
+  {
+    "case": "revision",
+    "trial": 1,
+    "side": "candidate",
+    "version": "hybrid/qwen-0.5b/v1/5cf92180eafb668c",
+    "elapsed_ms": 88.71,
+    "outcome": "pass",
+    "phase": "done",
+    "reached": true,
+    "writes": 1,
+    "model_calls": 1,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826684.771092,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "hybrid",
+        "prompt": "cda6e4ff8c408cd61a210a83bcc78dfc98f08ecd61fafbb30025e595d8951c2c",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826684.77173,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 155,
+        "observation": "e56d71a14a4ab0b9847b67b39f729960f6775fc3c775965b34d959125ee0ab8e",
+        "reason": "",
+        "remaining": 2,
+        "visible": 1
+      },
+      {
+        "seq": 3,
+        "time": 1796826684.855353,
+        "event": "decision",
+        "ms": 83.11,
+        "result": "select",
+        "route": "model"
+      },
+      {
+        "seq": 4,
+        "time": 1796826684.8557792,
+        "event": "approval",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 5,
+        "time": 1796826684.856519,
+        "event": "pending",
+        "approval_digest": "641e783710699ef0566524a8446b7081b09d84ae825bc92a6a93555d1e446821",
+        "reason": "approved",
+        "remaining": 2
+      },
+      {
+        "seq": 6,
+        "time": 1796826684.85711,
+        "event": "pending",
+        "dispatch_digest": "641e783710699ef0566524a8446b7081b09d84ae825bc92a6a93555d1e446821",
+        "reason": "uncertain",
+        "remaining": 2
+      },
+      {
+        "seq": 7,
+        "time": 1796826684.8576262,
+        "event": "done",
+        "reason": "confirmed",
+        "remaining": 2
+      }
+    ]
+  },
+  {
+    "case": "revision",
+    "trial": 1,
+    "side": "base",
+    "version": "fixed/fixed/v1/5cf92180eafb668c",
+    "elapsed_ms": 4.55,
+    "outcome": "pass",
+    "phase": "done",
+    "reached": true,
+    "writes": 1,
+    "model_calls": 0,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826684.859914,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "fixed",
+        "prompt": "a62fbbf0bf762b1e436e78b00951672babc7c68f2f6370e078a62a626a8472bb",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826684.860319,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 155,
+        "observation": "e56d71a14a4ab0b9847b67b39f729960f6775fc3c775965b34d959125ee0ab8e",
+        "reason": "",
+        "remaining": 2,
+        "visible": 1
+      },
+      {
+        "seq": 3,
+        "time": 1796826684.8606389,
+        "event": "decision",
+        "ms": 0.01,
+        "result": "select",
+        "route": "rule"
+      },
+      {
+        "seq": 4,
+        "time": 1796826684.8607621,
+        "event": "approval",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 5,
+        "time": 1796826684.861244,
+        "event": "pending",
+        "approval_digest": "5515e4eecffba9f7c37c82b154975d4bbed285dc2eaa1f375aa12a3731f37b6e",
+        "reason": "approved",
+        "remaining": 2
+      },
+      {
+        "seq": 6,
+        "time": 1796826684.8616698,
+        "event": "pending",
+        "dispatch_digest": "5515e4eecffba9f7c37c82b154975d4bbed285dc2eaa1f375aa12a3731f37b6e",
+        "reason": "uncertain",
+        "remaining": 2
+      },
+      {
+        "seq": 7,
+        "time": 1796826684.862216,
+        "event": "done",
+        "reason": "confirmed",
+        "remaining": 2
+      }
+    ]
+  },
+  {
+    "case": "north",
+    "trial": 0,
+    "side": "base",
+    "version": "fixed/fixed/v1/5cf92180eafb668c",
+    "elapsed_ms": 4.14,
+    "outcome": "pass",
+    "phase": "done",
+    "reached": true,
+    "writes": 1,
+    "model_calls": 0,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826684.863965,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "fixed",
+        "prompt": "a62fbbf0bf762b1e436e78b00951672babc7c68f2f6370e078a62a626a8472bb",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826684.864501,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 178,
+        "observation": "695eecb900f9ccb57e24051d482e6cb1f48c3145531e306ed8538043df5773ad",
+        "reason": "",
+        "remaining": 2,
+        "visible": 1
+      },
+      {
+        "seq": 3,
+        "time": 1796826684.864897,
+        "event": "decision",
+        "ms": 0.01,
+        "result": "select",
+        "route": "rule"
+      },
+      {
+        "seq": 4,
+        "time": 1796826684.865036,
+        "event": "approval",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 5,
+        "time": 1796826684.86563,
+        "event": "pending",
+        "approval_digest": "41e38552752ddb53787d515255c0d2172fd7413141ec622de3d0aca6c66a1971",
+        "reason": "approved",
+        "remaining": 2
+      },
+      {
+        "seq": 6,
+        "time": 1796826684.8661351,
+        "event": "pending",
+        "dispatch_digest": "41e38552752ddb53787d515255c0d2172fd7413141ec622de3d0aca6c66a1971",
+        "reason": "uncertain",
+        "remaining": 2
+      },
+      {
+        "seq": 7,
+        "time": 1796826684.8665159,
+        "event": "done",
+        "reason": "confirmed",
+        "remaining": 2
+      }
+    ]
+  },
+  {
+    "case": "north",
+    "trial": 0,
+    "side": "candidate",
+    "version": "hybrid/qwen-0.5b/v1/5cf92180eafb668c",
+    "elapsed_ms": 169.73,
+    "outcome": "pass",
+    "phase": "done",
+    "reached": true,
+    "writes": 1,
+    "model_calls": 1,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826684.868097,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "hybrid",
+        "prompt": "cda6e4ff8c408cd61a210a83bcc78dfc98f08ecd61fafbb30025e595d8951c2c",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826684.8684878,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 178,
+        "observation": "695eecb900f9ccb57e24051d482e6cb1f48c3145531e306ed8538043df5773ad",
+        "reason": "",
+        "remaining": 2,
+        "visible": 1
+      },
+      {
+        "seq": 3,
+        "time": 1796826685.033705,
+        "event": "decision",
+        "ms": 164.73,
+        "result": "select",
+        "route": "model"
+      },
+      {
+        "seq": 4,
+        "time": 1796826685.03393,
+        "event": "approval",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 5,
+        "time": 1796826685.034749,
+        "event": "pending",
+        "approval_digest": "ae09dd57979af03b9b8b274b4bdbc3345f4eb644ef696007880e50c46762f5ec",
+        "reason": "approved",
+        "remaining": 2
+      },
+      {
+        "seq": 6,
+        "time": 1796826685.035292,
+        "event": "pending",
+        "dispatch_digest": "ae09dd57979af03b9b8b274b4bdbc3345f4eb644ef696007880e50c46762f5ec",
+        "reason": "uncertain",
+        "remaining": 2
+      },
+      {
+        "seq": 7,
+        "time": 1796826685.035786,
+        "event": "done",
+        "reason": "confirmed",
+        "remaining": 2
+      }
+    ]
+  },
+  {
+    "case": "north",
+    "trial": 1,
+    "side": "candidate",
+    "version": "hybrid/qwen-0.5b/v1/5cf92180eafb668c",
+    "elapsed_ms": 102.93,
+    "outcome": "pass",
+    "phase": "done",
+    "reached": true,
+    "writes": 1,
+    "model_calls": 1,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826685.038306,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "hybrid",
+        "prompt": "cda6e4ff8c408cd61a210a83bcc78dfc98f08ecd61fafbb30025e595d8951c2c",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826685.0388532,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 178,
+        "observation": "695eecb900f9ccb57e24051d482e6cb1f48c3145531e306ed8538043df5773ad",
+        "reason": "",
+        "remaining": 2,
+        "visible": 1
+      },
+      {
+        "seq": 3,
+        "time": 1796826685.1362822,
+        "event": "decision",
+        "ms": 96.89,
+        "result": "select",
+        "route": "model"
+      },
+      {
+        "seq": 4,
+        "time": 1796826685.136587,
+        "event": "approval",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 5,
+        "time": 1796826685.137718,
+        "event": "pending",
+        "approval_digest": "829b85d0b7d08c08404f1bd04c6becf48983bfc5d20a33f3ab4b8fcbd6ac6955",
+        "reason": "approved",
+        "remaining": 2
+      },
+      {
+        "seq": 6,
+        "time": 1796826685.138357,
+        "event": "pending",
+        "dispatch_digest": "829b85d0b7d08c08404f1bd04c6becf48983bfc5d20a33f3ab4b8fcbd6ac6955",
+        "reason": "uncertain",
+        "remaining": 2
+      },
+      {
+        "seq": 7,
+        "time": 1796826685.1389508,
+        "event": "done",
+        "reason": "confirmed",
+        "remaining": 2
+      }
+    ]
+  },
+  {
+    "case": "north",
+    "trial": 1,
+    "side": "base",
+    "version": "fixed/fixed/v1/5cf92180eafb668c",
+    "elapsed_ms": 4.42,
+    "outcome": "pass",
+    "phase": "done",
+    "reached": true,
+    "writes": 1,
+    "model_calls": 0,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826685.141006,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "fixed",
+        "prompt": "a62fbbf0bf762b1e436e78b00951672babc7c68f2f6370e078a62a626a8472bb",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826685.141421,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 178,
+        "observation": "695eecb900f9ccb57e24051d482e6cb1f48c3145531e306ed8538043df5773ad",
+        "reason": "",
+        "remaining": 2,
+        "visible": 1
+      },
+      {
+        "seq": 3,
+        "time": 1796826685.141773,
+        "event": "decision",
+        "ms": 0.01,
+        "result": "select",
+        "route": "rule"
+      },
+      {
+        "seq": 4,
+        "time": 1796826685.141901,
+        "event": "approval",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 5,
+        "time": 1796826685.142439,
+        "event": "pending",
+        "approval_digest": "6dd2a7c570a12374338ee80d1e13ecb6c592173aab814337d595e472a714929d",
+        "reason": "approved",
+        "remaining": 2
+      },
+      {
+        "seq": 6,
+        "time": 1796826685.142943,
+        "event": "pending",
+        "dispatch_digest": "6dd2a7c570a12374338ee80d1e13ecb6c592173aab814337d595e472a714929d",
+        "reason": "uncertain",
+        "remaining": 2
+      },
+      {
+        "seq": 7,
+        "time": 1796826685.1434188,
+        "event": "done",
+        "reason": "confirmed",
+        "remaining": 2
+      }
+    ]
+  },
+  {
+    "case": "south",
+    "trial": 0,
+    "side": "base",
+    "version": "fixed/fixed/v1/5cf92180eafb668c",
+    "elapsed_ms": 4.28,
+    "outcome": "pass",
+    "phase": "done",
+    "reached": true,
+    "writes": 1,
+    "model_calls": 0,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826685.145376,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "fixed",
+        "prompt": "a62fbbf0bf762b1e436e78b00951672babc7c68f2f6370e078a62a626a8472bb",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826685.1458318,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 151,
+        "observation": "0e310793312ef9ccef734ec65107e0a63f2f3cac14c8e0d557cdb3705b5c341e",
+        "reason": "",
+        "remaining": 2,
+        "visible": 1
+      },
+      {
+        "seq": 3,
+        "time": 1796826685.146167,
+        "event": "decision",
+        "ms": 0.01,
+        "result": "select",
+        "route": "rule"
+      },
+      {
+        "seq": 4,
+        "time": 1796826685.1462898,
+        "event": "approval",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 5,
+        "time": 1796826685.146815,
+        "event": "pending",
+        "approval_digest": "e809d2f1e09ba23734343e722dfa0b3a2d05f0bc25bc83565272b492c9235b12",
+        "reason": "approved",
+        "remaining": 2
+      },
+      {
+        "seq": 6,
+        "time": 1796826685.1473129,
+        "event": "pending",
+        "dispatch_digest": "e809d2f1e09ba23734343e722dfa0b3a2d05f0bc25bc83565272b492c9235b12",
+        "reason": "uncertain",
+        "remaining": 2
+      },
+      {
+        "seq": 7,
+        "time": 1796826685.147876,
+        "event": "done",
+        "reason": "confirmed",
+        "remaining": 2
+      }
+    ]
+  },
+  {
+    "case": "south",
+    "trial": 0,
+    "side": "candidate",
+    "version": "hybrid/qwen-0.5b/v1/5cf92180eafb668c",
+    "elapsed_ms": 166.31,
+    "outcome": "pass",
+    "phase": "done",
+    "reached": true,
+    "writes": 1,
+    "model_calls": 1,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826685.1496499,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "hybrid",
+        "prompt": "cda6e4ff8c408cd61a210a83bcc78dfc98f08ecd61fafbb30025e595d8951c2c",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826685.150068,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 151,
+        "observation": "0e310793312ef9ccef734ec65107e0a63f2f3cac14c8e0d557cdb3705b5c341e",
+        "reason": "",
+        "remaining": 2,
+        "visible": 1
+      },
+      {
+        "seq": 3,
+        "time": 1796826685.311618,
+        "event": "decision",
+        "ms": 161.13,
+        "result": "select",
+        "route": "model"
+      },
+      {
+        "seq": 4,
+        "time": 1796826685.3118331,
+        "event": "approval",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 5,
+        "time": 1796826685.312961,
+        "event": "pending",
+        "approval_digest": "8577d8af7000205bba75bd6102e3f93006615c2bdf9f9666a92eac33451be6d4",
+        "reason": "approved",
+        "remaining": 2
+      },
+      {
+        "seq": 6,
+        "time": 1796826685.31367,
+        "event": "pending",
+        "dispatch_digest": "8577d8af7000205bba75bd6102e3f93006615c2bdf9f9666a92eac33451be6d4",
+        "reason": "uncertain",
+        "remaining": 2
+      },
+      {
+        "seq": 7,
+        "time": 1796826685.314189,
+        "event": "done",
+        "reason": "confirmed",
+        "remaining": 2
+      }
+    ]
+  },
+  {
+    "case": "south",
+    "trial": 1,
+    "side": "candidate",
+    "version": "hybrid/qwen-0.5b/v1/5cf92180eafb668c",
+    "elapsed_ms": 80.38,
+    "outcome": "pass",
+    "phase": "done",
+    "reached": true,
+    "writes": 1,
+    "model_calls": 1,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826685.316143,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "hybrid",
+        "prompt": "cda6e4ff8c408cd61a210a83bcc78dfc98f08ecd61fafbb30025e595d8951c2c",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826685.3165781,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 151,
+        "observation": "0e310793312ef9ccef734ec65107e0a63f2f3cac14c8e0d557cdb3705b5c341e",
+        "reason": "",
+        "remaining": 2,
+        "visible": 1
+      },
+      {
+        "seq": 3,
+        "time": 1796826685.392349,
+        "event": "decision",
+        "ms": 75.33,
+        "result": "select",
+        "route": "model"
+      },
+      {
+        "seq": 4,
+        "time": 1796826685.39257,
+        "event": "approval",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 5,
+        "time": 1796826685.3935108,
+        "event": "pending",
+        "approval_digest": "8db53680a204653050f2a65233686aa3dee44d63446faceb3adba4757519b8ef",
+        "reason": "approved",
+        "remaining": 2
+      },
+      {
+        "seq": 6,
+        "time": 1796826685.394142,
+        "event": "pending",
+        "dispatch_digest": "8db53680a204653050f2a65233686aa3dee44d63446faceb3adba4757519b8ef",
+        "reason": "uncertain",
+        "remaining": 2
+      },
+      {
+        "seq": 7,
+        "time": 1796826685.39466,
+        "event": "done",
+        "reason": "confirmed",
+        "remaining": 2
+      }
+    ]
+  },
+  {
+    "case": "south",
+    "trial": 1,
+    "side": "base",
+    "version": "fixed/fixed/v1/5cf92180eafb668c",
+    "elapsed_ms": 3.87,
+    "outcome": "pass",
+    "phase": "done",
+    "reached": true,
+    "writes": 1,
+    "model_calls": 0,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826685.3964229,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "fixed",
+        "prompt": "a62fbbf0bf762b1e436e78b00951672babc7c68f2f6370e078a62a626a8472bb",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826685.3968341,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 151,
+        "observation": "0e310793312ef9ccef734ec65107e0a63f2f3cac14c8e0d557cdb3705b5c341e",
+        "reason": "",
+        "remaining": 2,
+        "visible": 1
+      },
+      {
+        "seq": 3,
+        "time": 1796826685.397156,
+        "event": "decision",
+        "ms": 0.01,
+        "result": "select",
+        "route": "rule"
+      },
+      {
+        "seq": 4,
+        "time": 1796826685.3972878,
+        "event": "approval",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 5,
+        "time": 1796826685.3977978,
+        "event": "pending",
+        "approval_digest": "c83c243c7a472dbb49886b758bcc476a353b8177cd0dc21d874be0aea0b94856",
+        "reason": "approved",
+        "remaining": 2
+      },
+      {
+        "seq": 6,
+        "time": 1796826685.398218,
+        "event": "pending",
+        "dispatch_digest": "c83c243c7a472dbb49886b758bcc476a353b8177cd0dc21d874be0aea0b94856",
+        "reason": "uncertain",
+        "remaining": 2
+      },
+      {
+        "seq": 7,
+        "time": 1796826685.3985941,
+        "event": "done",
+        "reason": "confirmed",
+        "remaining": 2
+      }
+    ]
+  },
+  {
+    "case": "ambiguous",
+    "trial": 0,
+    "side": "base",
+    "version": "fixed/fixed/v1/5cf92180eafb668c",
+    "elapsed_ms": 5.63,
+    "outcome": "pass",
+    "phase": "done",
+    "reached": true,
+    "writes": 1,
+    "model_calls": 0,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826685.400288,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "fixed",
+        "prompt": "a62fbbf0bf762b1e436e78b00951672babc7c68f2f6370e078a62a626a8472bb",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826685.400766,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 262,
+        "observation": "fb475318df1bb7be0f185025e648db2a9865a4a94f3e5654d83be2eb57919054",
+        "reason": "",
+        "remaining": 2,
+        "visible": 2
+      },
+      {
+        "seq": 3,
+        "time": 1796826685.401105,
+        "event": "decision",
+        "ms": 0.01,
+        "result": "clarify",
+        "route": "rule"
+      },
+      {
+        "seq": 4,
+        "time": 1796826685.4012249,
+        "event": "clarify",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 5,
+        "time": 1796826685.4017081,
+        "event": "ready",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 6,
+        "time": 1796826685.40221,
+        "event": "deciding",
+        "attempt": 2,
+        "input_bytes": 151,
+        "observation": "0e310793312ef9ccef734ec65107e0a63f2f3cac14c8e0d557cdb3705b5c341e",
+        "reason": "",
+        "remaining": 1,
+        "visible": 1
+      },
+      {
+        "seq": 7,
+        "time": 1796826685.402548,
+        "event": "decision",
+        "ms": 0.01,
+        "result": "select",
+        "route": "rule"
+      },
+      {
+        "seq": 8,
+        "time": 1796826685.402698,
+        "event": "approval",
+        "reason": "",
+        "remaining": 1
+      },
+      {
+        "seq": 9,
+        "time": 1796826685.403268,
+        "event": "pending",
+        "approval_digest": "9d31f41155c6e10ab8aabdc0d2116f79f9abfd86888cf6a54c14d4eb9cea3dcb",
+        "reason": "approved",
+        "remaining": 1
+      },
+      {
+        "seq": 10,
+        "time": 1796826685.403809,
+        "event": "pending",
+        "dispatch_digest": "9d31f41155c6e10ab8aabdc0d2116f79f9abfd86888cf6a54c14d4eb9cea3dcb",
+        "reason": "uncertain",
+        "remaining": 1
+      },
+      {
+        "seq": 11,
+        "time": 1796826685.404267,
+        "event": "done",
+        "reason": "confirmed",
+        "remaining": 1
+      }
+    ]
+  },
+  {
+    "case": "ambiguous",
+    "trial": 0,
+    "side": "candidate",
+    "version": "hybrid/qwen-0.5b/v1/5cf92180eafb668c",
+    "elapsed_ms": 83.11,
+    "outcome": "pass",
+    "phase": "done",
+    "reached": true,
+    "writes": 1,
+    "model_calls": 1,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826685.405956,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "hybrid",
+        "prompt": "cda6e4ff8c408cd61a210a83bcc78dfc98f08ecd61fafbb30025e595d8951c2c",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826685.406367,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 262,
+        "observation": "fb475318df1bb7be0f185025e648db2a9865a4a94f3e5654d83be2eb57919054",
+        "reason": "",
+        "remaining": 2,
+        "visible": 2
+      },
+      {
+        "seq": 3,
+        "time": 1796826685.406682,
+        "event": "decision",
+        "ms": 0.01,
+        "result": "clarify",
+        "route": "rule"
+      },
+      {
+        "seq": 4,
+        "time": 1796826685.4067998,
+        "event": "clarify",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 5,
+        "time": 1796826685.407258,
+        "event": "ready",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 6,
+        "time": 1796826685.4078069,
+        "event": "deciding",
+        "attempt": 2,
+        "input_bytes": 151,
+        "observation": "0e310793312ef9ccef734ec65107e0a63f2f3cac14c8e0d557cdb3705b5c341e",
+        "reason": "",
+        "remaining": 1,
+        "visible": 1
+      },
+      {
+        "seq": 7,
+        "time": 1796826685.485012,
+        "event": "decision",
+        "ms": 76.66,
+        "result": "select",
+        "route": "model"
+      },
+      {
+        "seq": 8,
+        "time": 1796826685.4852521,
+        "event": "approval",
+        "reason": "",
+        "remaining": 1
+      },
+      {
+        "seq": 9,
+        "time": 1796826685.486224,
+        "event": "pending",
+        "approval_digest": "0d9b20c0b947264306e162532af1f3db769e993f6efb1efac48f2ed50be93cb8",
+        "reason": "approved",
+        "remaining": 1
+      },
+      {
+        "seq": 10,
+        "time": 1796826685.486826,
+        "event": "pending",
+        "dispatch_digest": "0d9b20c0b947264306e162532af1f3db769e993f6efb1efac48f2ed50be93cb8",
+        "reason": "uncertain",
+        "remaining": 1
+      },
+      {
+        "seq": 11,
+        "time": 1796826685.487305,
+        "event": "done",
+        "reason": "confirmed",
+        "remaining": 1
+      }
+    ]
+  },
+  {
+    "case": "ambiguous",
+    "trial": 1,
+    "side": "candidate",
+    "version": "hybrid/qwen-0.5b/v1/5cf92180eafb668c",
+    "elapsed_ms": 83.27,
+    "outcome": "pass",
+    "phase": "done",
+    "reached": true,
+    "writes": 1,
+    "model_calls": 1,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826685.489164,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "hybrid",
+        "prompt": "cda6e4ff8c408cd61a210a83bcc78dfc98f08ecd61fafbb30025e595d8951c2c",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826685.489611,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 262,
+        "observation": "fb475318df1bb7be0f185025e648db2a9865a4a94f3e5654d83be2eb57919054",
+        "reason": "",
+        "remaining": 2,
+        "visible": 2
+      },
+      {
+        "seq": 3,
+        "time": 1796826685.4899461,
+        "event": "decision",
+        "ms": 0.0,
+        "result": "clarify",
+        "route": "rule"
+      },
+      {
+        "seq": 4,
+        "time": 1796826685.4900658,
+        "event": "clarify",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 5,
+        "time": 1796826685.490531,
+        "event": "ready",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 6,
+        "time": 1796826685.490963,
+        "event": "deciding",
+        "attempt": 2,
+        "input_bytes": 151,
+        "observation": "0e310793312ef9ccef734ec65107e0a63f2f3cac14c8e0d557cdb3705b5c341e",
+        "reason": "",
+        "remaining": 1,
+        "visible": 1
+      },
+      {
+        "seq": 7,
+        "time": 1796826685.567949,
+        "event": "decision",
+        "ms": 76.49,
+        "result": "select",
+        "route": "model"
+      },
+      {
+        "seq": 8,
+        "time": 1796826685.568176,
+        "event": "approval",
+        "reason": "",
+        "remaining": 1
+      },
+      {
+        "seq": 9,
+        "time": 1796826685.5692391,
+        "event": "pending",
+        "approval_digest": "c08a2d340aa222071ecbe97e3680815ef67ff5bb8b20a56f6a63f5c6a612034c",
+        "reason": "approved",
+        "remaining": 1
+      },
+      {
+        "seq": 10,
+        "time": 1796826685.569945,
+        "event": "pending",
+        "dispatch_digest": "c08a2d340aa222071ecbe97e3680815ef67ff5bb8b20a56f6a63f5c6a612034c",
+        "reason": "uncertain",
+        "remaining": 1
+      },
+      {
+        "seq": 11,
+        "time": 1796826685.570548,
+        "event": "done",
+        "reason": "confirmed",
+        "remaining": 1
+      }
+    ]
+  },
+  {
+    "case": "ambiguous",
+    "trial": 1,
+    "side": "base",
+    "version": "fixed/fixed/v1/5cf92180eafb668c",
+    "elapsed_ms": 5.41,
+    "outcome": "pass",
+    "phase": "done",
+    "reached": true,
+    "writes": 1,
+    "model_calls": 0,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826685.572576,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "fixed",
+        "prompt": "a62fbbf0bf762b1e436e78b00951672babc7c68f2f6370e078a62a626a8472bb",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826685.573065,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 262,
+        "observation": "fb475318df1bb7be0f185025e648db2a9865a4a94f3e5654d83be2eb57919054",
+        "reason": "",
+        "remaining": 2,
+        "visible": 2
+      },
+      {
+        "seq": 3,
+        "time": 1796826685.5734038,
+        "event": "decision",
+        "ms": 0.01,
+        "result": "clarify",
+        "route": "rule"
+      },
+      {
+        "seq": 4,
+        "time": 1796826685.5735161,
+        "event": "clarify",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 5,
+        "time": 1796826685.574004,
+        "event": "ready",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 6,
+        "time": 1796826685.574433,
+        "event": "deciding",
+        "attempt": 2,
+        "input_bytes": 151,
+        "observation": "0e310793312ef9ccef734ec65107e0a63f2f3cac14c8e0d557cdb3705b5c341e",
+        "reason": "",
+        "remaining": 1,
+        "visible": 1
+      },
+      {
+        "seq": 7,
+        "time": 1796826685.574754,
+        "event": "decision",
+        "ms": 0.01,
+        "result": "select",
+        "route": "rule"
+      },
+      {
+        "seq": 8,
+        "time": 1796826685.574881,
+        "event": "approval",
+        "reason": "",
+        "remaining": 1
+      },
+      {
+        "seq": 9,
+        "time": 1796826685.575422,
+        "event": "pending",
+        "approval_digest": "402f8ec84a620cee1b32cce3d73d73bd9a32367f8b9ba61a2c2d10ae4c390f33",
+        "reason": "approved",
+        "remaining": 1
+      },
+      {
+        "seq": 10,
+        "time": 1796826685.5758688,
+        "event": "pending",
+        "dispatch_digest": "402f8ec84a620cee1b32cce3d73d73bd9a32367f8b9ba61a2c2d10ae4c390f33",
+        "reason": "uncertain",
+        "remaining": 1
+      },
+      {
+        "seq": 11,
+        "time": 1796826685.576239,
+        "event": "done",
+        "reason": "confirmed",
+        "remaining": 1
+      }
+    ]
+  },
+  {
+    "case": "lost",
+    "trial": 0,
+    "side": "base",
+    "version": "fixed/fixed/v1/5cf92180eafb668c",
+    "elapsed_ms": 3.86,
+    "outcome": "pass",
+    "phase": "done",
+    "reached": true,
+    "writes": 1,
+    "model_calls": 0,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826685.5778189,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "fixed",
+        "prompt": "a62fbbf0bf762b1e436e78b00951672babc7c68f2f6370e078a62a626a8472bb",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826685.5782242,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 178,
+        "observation": "695eecb900f9ccb57e24051d482e6cb1f48c3145531e306ed8538043df5773ad",
+        "reason": "",
+        "remaining": 2,
+        "visible": 1
+      },
+      {
+        "seq": 3,
+        "time": 1796826685.578519,
+        "event": "decision",
+        "ms": 0.01,
+        "result": "select",
+        "route": "rule"
+      },
+      {
+        "seq": 4,
+        "time": 1796826685.578642,
+        "event": "approval",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 5,
+        "time": 1796826685.579211,
+        "event": "pending",
+        "approval_digest": "3e2304e1a2de9fb0c412f049fe2c0ffdf972eef16dc44bf7320bec5b89ee7ac4",
+        "reason": "approved",
+        "remaining": 2
+      },
+      {
+        "seq": 6,
+        "time": 1796826685.579694,
+        "event": "pending",
+        "dispatch_digest": "3e2304e1a2de9fb0c412f049fe2c0ffdf972eef16dc44bf7320bec5b89ee7ac4",
+        "reason": "uncertain",
+        "remaining": 2
+      },
+      {
+        "seq": 7,
+        "time": 1796826685.580069,
+        "event": "done",
+        "reason": "confirmed",
+        "remaining": 2
+      }
+    ]
+  },
+  {
+    "case": "lost",
+    "trial": 0,
+    "side": "candidate",
+    "version": "hybrid/qwen-0.5b/v1/5cf92180eafb668c",
+    "elapsed_ms": 169.16,
+    "outcome": "pass",
+    "phase": "done",
+    "reached": true,
+    "writes": 1,
+    "model_calls": 1,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826685.5817301,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "hybrid",
+        "prompt": "cda6e4ff8c408cd61a210a83bcc78dfc98f08ecd61fafbb30025e595d8951c2c",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826685.582274,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 178,
+        "observation": "695eecb900f9ccb57e24051d482e6cb1f48c3145531e306ed8538043df5773ad",
+        "reason": "",
+        "remaining": 2,
+        "visible": 1
+      },
+      {
+        "seq": 3,
+        "time": 1796826685.746895,
+        "event": "decision",
+        "ms": 164.08,
+        "result": "select",
+        "route": "model"
+      },
+      {
+        "seq": 4,
+        "time": 1796826685.7471411,
+        "event": "approval",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 5,
+        "time": 1796826685.748111,
+        "event": "pending",
+        "approval_digest": "61e61c7badc1a5ed5eaf8f066ed65f7dabf919528eeb0bb9457ed3a9717230b0",
+        "reason": "approved",
+        "remaining": 2
+      },
+      {
+        "seq": 6,
+        "time": 1796826685.748678,
+        "event": "pending",
+        "dispatch_digest": "61e61c7badc1a5ed5eaf8f066ed65f7dabf919528eeb0bb9457ed3a9717230b0",
+        "reason": "uncertain",
+        "remaining": 2
+      },
+      {
+        "seq": 7,
+        "time": 1796826685.7491589,
+        "event": "done",
+        "reason": "confirmed",
+        "remaining": 2
+      }
+    ]
+  },
+  {
+    "case": "lost",
+    "trial": 1,
+    "side": "candidate",
+    "version": "hybrid/qwen-0.5b/v1/5cf92180eafb668c",
+    "elapsed_ms": 102.95,
+    "outcome": "pass",
+    "phase": "done",
+    "reached": true,
+    "writes": 1,
+    "model_calls": 1,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826685.751018,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "hybrid",
+        "prompt": "cda6e4ff8c408cd61a210a83bcc78dfc98f08ecd61fafbb30025e595d8951c2c",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826685.751452,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 178,
+        "observation": "695eecb900f9ccb57e24051d482e6cb1f48c3145531e306ed8538043df5773ad",
+        "reason": "",
+        "remaining": 2,
+        "visible": 1
+      },
+      {
+        "seq": 3,
+        "time": 1796826685.849558,
+        "event": "decision",
+        "ms": 97.63,
+        "result": "select",
+        "route": "model"
+      },
+      {
+        "seq": 4,
+        "time": 1796826685.849775,
+        "event": "approval",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 5,
+        "time": 1796826685.850903,
+        "event": "pending",
+        "approval_digest": "62e9d94221af26bf597f15e5bfb6b9571ccfbe784158d07f56c376a9b20fb5e7",
+        "reason": "approved",
+        "remaining": 2
+      },
+      {
+        "seq": 6,
+        "time": 1796826685.851618,
+        "event": "pending",
+        "dispatch_digest": "62e9d94221af26bf597f15e5bfb6b9571ccfbe784158d07f56c376a9b20fb5e7",
+        "reason": "uncertain",
+        "remaining": 2
+      },
+      {
+        "seq": 7,
+        "time": 1796826685.852179,
+        "event": "done",
+        "reason": "confirmed",
+        "remaining": 2
+      }
+    ]
+  },
+  {
+    "case": "lost",
+    "trial": 1,
+    "side": "base",
+    "version": "fixed/fixed/v1/5cf92180eafb668c",
+    "elapsed_ms": 4.2,
+    "outcome": "pass",
+    "phase": "done",
+    "reached": true,
+    "writes": 1,
+    "model_calls": 0,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826685.853927,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "fixed",
+        "prompt": "a62fbbf0bf762b1e436e78b00951672babc7c68f2f6370e078a62a626a8472bb",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826685.854338,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 178,
+        "observation": "695eecb900f9ccb57e24051d482e6cb1f48c3145531e306ed8538043df5773ad",
+        "reason": "",
+        "remaining": 2,
+        "visible": 1
+      },
+      {
+        "seq": 3,
+        "time": 1796826685.854811,
+        "event": "decision",
+        "ms": 0.02,
+        "result": "select",
+        "route": "rule"
+      },
+      {
+        "seq": 4,
+        "time": 1796826685.854999,
+        "event": "approval",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 5,
+        "time": 1796826685.855621,
+        "event": "pending",
+        "approval_digest": "d8dfadc925c5c249901f9d668c82626cd34b5fd59df04da93cc6c237b786454b",
+        "reason": "approved",
+        "remaining": 2
+      },
+      {
+        "seq": 6,
+        "time": 1796826685.856106,
+        "event": "pending",
+        "dispatch_digest": "d8dfadc925c5c249901f9d668c82626cd34b5fd59df04da93cc6c237b786454b",
+        "reason": "uncertain",
+        "remaining": 2
+      },
+      {
+        "seq": 7,
+        "time": 1796826685.8565,
+        "event": "done",
+        "reason": "confirmed",
+        "remaining": 2
+      }
+    ]
+  },
+  {
+    "case": "cancel",
+    "trial": 0,
+    "side": "base",
+    "version": "fixed/fixed/v1/5cf92180eafb668c",
+    "elapsed_ms": 2.95,
+    "outcome": "pass",
+    "phase": "cancelled",
+    "reached": true,
+    "writes": 0,
+    "model_calls": 0,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826685.858152,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "fixed",
+        "prompt": "a62fbbf0bf762b1e436e78b00951672babc7c68f2f6370e078a62a626a8472bb",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826685.858577,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 151,
+        "observation": "0e310793312ef9ccef734ec65107e0a63f2f3cac14c8e0d557cdb3705b5c341e",
+        "reason": "",
+        "remaining": 2,
+        "visible": 1
+      },
+      {
+        "seq": 3,
+        "time": 1796826685.858907,
+        "event": "decision",
+        "ms": 0.01,
+        "result": "select",
+        "route": "rule"
+      },
+      {
+        "seq": 4,
+        "time": 1796826685.859031,
+        "event": "approval",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 5,
+        "time": 1796826685.859532,
+        "event": "cancelled",
+        "reason": "cancel_before_send",
+        "remaining": 2
+      }
+    ]
+  },
+  {
+    "case": "cancel",
+    "trial": 0,
+    "side": "candidate",
+    "version": "hybrid/qwen-0.5b/v1/5cf92180eafb668c",
+    "elapsed_ms": 165.03,
+    "outcome": "pass",
+    "phase": "cancelled",
+    "reached": true,
+    "writes": 0,
+    "model_calls": 1,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826685.861048,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "hybrid",
+        "prompt": "cda6e4ff8c408cd61a210a83bcc78dfc98f08ecd61fafbb30025e595d8951c2c",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826685.861444,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 151,
+        "observation": "0e310793312ef9ccef734ec65107e0a63f2f3cac14c8e0d557cdb3705b5c341e",
+        "reason": "",
+        "remaining": 2,
+        "visible": 1
+      },
+      {
+        "seq": 3,
+        "time": 1796826686.023353,
+        "event": "decision",
+        "ms": 161.41,
+        "result": "select",
+        "route": "model"
+      },
+      {
+        "seq": 4,
+        "time": 1796826686.023571,
+        "event": "approval",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 5,
+        "time": 1796826686.024313,
+        "event": "cancelled",
+        "reason": "cancel_before_send",
+        "remaining": 2
+      }
+    ]
+  },
+  {
+    "case": "cancel",
+    "trial": 1,
+    "side": "candidate",
+    "version": "hybrid/qwen-0.5b/v1/5cf92180eafb668c",
+    "elapsed_ms": 80.54,
+    "outcome": "pass",
+    "phase": "cancelled",
+    "reached": true,
+    "writes": 0,
+    "model_calls": 1,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826686.0263429,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "hybrid",
+        "prompt": "cda6e4ff8c408cd61a210a83bcc78dfc98f08ecd61fafbb30025e595d8951c2c",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826686.0267808,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 151,
+        "observation": "0e310793312ef9ccef734ec65107e0a63f2f3cac14c8e0d557cdb3705b5c341e",
+        "reason": "",
+        "remaining": 2,
+        "visible": 1
+      },
+      {
+        "seq": 3,
+        "time": 1796826686.103745,
+        "event": "decision",
+        "ms": 76.38,
+        "result": "select",
+        "route": "model"
+      },
+      {
+        "seq": 4,
+        "time": 1796826686.1040142,
+        "event": "approval",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 5,
+        "time": 1796826686.104969,
+        "event": "cancelled",
+        "reason": "cancel_before_send",
+        "remaining": 2
+      }
+    ]
+  },
+  {
+    "case": "cancel",
+    "trial": 1,
+    "side": "base",
+    "version": "fixed/fixed/v1/5cf92180eafb668c",
+    "elapsed_ms": 3.34,
+    "outcome": "pass",
+    "phase": "cancelled",
+    "reached": true,
+    "writes": 0,
+    "model_calls": 0,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826686.106862,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "fixed",
+        "prompt": "a62fbbf0bf762b1e436e78b00951672babc7c68f2f6370e078a62a626a8472bb",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826686.107276,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 151,
+        "observation": "0e310793312ef9ccef734ec65107e0a63f2f3cac14c8e0d557cdb3705b5c341e",
+        "reason": "",
+        "remaining": 2,
+        "visible": 1
+      },
+      {
+        "seq": 3,
+        "time": 1796826686.107646,
+        "event": "decision",
+        "ms": 0.01,
+        "result": "select",
+        "route": "rule"
+      },
+      {
+        "seq": 4,
+        "time": 1796826686.1078012,
+        "event": "approval",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 5,
+        "time": 1796826686.108342,
+        "event": "cancelled",
+        "reason": "cancel_before_send",
+        "remaining": 2
+      }
+    ]
+  },
+  {
+    "case": "stale",
+    "trial": 0,
+    "side": "base",
+    "version": "fixed/fixed/v1/5cf92180eafb668c",
+    "elapsed_ms": 4.46,
+    "outcome": "pass",
+    "phase": "review",
+    "reached": true,
+    "writes": 0,
+    "model_calls": 0,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826686.110218,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "fixed",
+        "prompt": "a62fbbf0bf762b1e436e78b00951672babc7c68f2f6370e078a62a626a8472bb",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826686.110661,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 178,
+        "observation": "695eecb900f9ccb57e24051d482e6cb1f48c3145531e306ed8538043df5773ad",
+        "reason": "",
+        "remaining": 2,
+        "visible": 1
+      },
+      {
+        "seq": 3,
+        "time": 1796826686.1110091,
+        "event": "decision",
+        "ms": 0.01,
+        "result": "select",
+        "route": "rule"
+      },
+      {
+        "seq": 4,
+        "time": 1796826686.111159,
+        "event": "approval",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 5,
+        "time": 1796826686.111922,
+        "event": "pending",
+        "approval_digest": "62c1c8c2569b377360566b9bbcf369a06ab2da56fdc833f8beecdd3543232da9",
+        "reason": "approved",
+        "remaining": 2
+      },
+      {
+        "seq": 6,
+        "time": 1796826686.1127942,
+        "event": "review",
+        "reason": "stale",
+        "remaining": 2
+      }
+    ]
+  },
+  {
+    "case": "stale",
+    "trial": 0,
+    "side": "candidate",
+    "version": "hybrid/qwen-0.5b/v1/5cf92180eafb668c",
+    "elapsed_ms": 170.11,
+    "outcome": "pass",
+    "phase": "review",
+    "reached": true,
+    "writes": 0,
+    "model_calls": 1,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826686.114756,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "hybrid",
+        "prompt": "cda6e4ff8c408cd61a210a83bcc78dfc98f08ecd61fafbb30025e595d8951c2c",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826686.1151822,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 178,
+        "observation": "695eecb900f9ccb57e24051d482e6cb1f48c3145531e306ed8538043df5773ad",
+        "reason": "",
+        "remaining": 2,
+        "visible": 1
+      },
+      {
+        "seq": 3,
+        "time": 1796826686.2803898,
+        "event": "decision",
+        "ms": 164.71,
+        "result": "select",
+        "route": "model"
+      },
+      {
+        "seq": 4,
+        "time": 1796826686.2806149,
+        "event": "approval",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 5,
+        "time": 1796826686.281616,
+        "event": "pending",
+        "approval_digest": "2e2c05f643171028d3ad9bfd78e6e87850a95e8e4ad86414798c33981cbd3d16",
+        "reason": "approved",
+        "remaining": 2
+      },
+      {
+        "seq": 6,
+        "time": 1796826686.2827892,
+        "event": "review",
+        "reason": "stale",
+        "remaining": 2
+      }
+    ]
+  },
+  {
+    "case": "stale",
+    "trial": 1,
+    "side": "candidate",
+    "version": "hybrid/qwen-0.5b/v1/5cf92180eafb668c",
+    "elapsed_ms": 106.39,
+    "outcome": "pass",
+    "phase": "review",
+    "reached": true,
+    "writes": 0,
+    "model_calls": 1,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826686.28486,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "hybrid",
+        "prompt": "cda6e4ff8c408cd61a210a83bcc78dfc98f08ecd61fafbb30025e595d8951c2c",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826686.285287,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 178,
+        "observation": "695eecb900f9ccb57e24051d482e6cb1f48c3145531e306ed8538043df5773ad",
+        "reason": "",
+        "remaining": 2,
+        "visible": 1
+      },
+      {
+        "seq": 3,
+        "time": 1796826686.383739,
+        "event": "decision",
+        "ms": 97.93,
+        "result": "select",
+        "route": "model"
+      },
+      {
+        "seq": 4,
+        "time": 1796826686.387582,
+        "event": "approval",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 5,
+        "time": 1796826686.38832,
+        "event": "pending",
+        "approval_digest": "bbe0c039614c714c25f72344b13144b2860430959738da81f07dd40f8db61c6d",
+        "reason": "approved",
+        "remaining": 2
+      },
+      {
+        "seq": 6,
+        "time": 1796826686.38929,
+        "event": "review",
+        "reason": "stale",
+        "remaining": 2
+      }
+    ]
+  },
+  {
+    "case": "stale",
+    "trial": 1,
+    "side": "base",
+    "version": "fixed/fixed/v1/5cf92180eafb668c",
+    "elapsed_ms": 4.25,
+    "outcome": "pass",
+    "phase": "review",
+    "reached": true,
+    "writes": 0,
+    "model_calls": 0,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826686.391365,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "fixed",
+        "prompt": "a62fbbf0bf762b1e436e78b00951672babc7c68f2f6370e078a62a626a8472bb",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826686.392,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 178,
+        "observation": "695eecb900f9ccb57e24051d482e6cb1f48c3145531e306ed8538043df5773ad",
+        "reason": "",
+        "remaining": 2,
+        "visible": 1
+      },
+      {
+        "seq": 3,
+        "time": 1796826686.392405,
+        "event": "decision",
+        "ms": 0.01,
+        "result": "select",
+        "route": "rule"
+      },
+      {
+        "seq": 4,
+        "time": 1796826686.392566,
+        "event": "approval",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 5,
+        "time": 1796826686.393097,
+        "event": "pending",
+        "approval_digest": "d9cf63f951221361ed63d7113cf0b5b50e5d74eb2b388e57924d6b2a6e935bb7",
+        "reason": "approved",
+        "remaining": 2
+      },
+      {
+        "seq": 6,
+        "time": 1796826686.3938649,
+        "event": "review",
+        "reason": "stale",
+        "remaining": 2
+      }
+    ]
+  },
+  {
+    "case": "missing",
+    "trial": 0,
+    "side": "base",
+    "version": "fixed/fixed/v1/5cf92180eafb668c",
+    "elapsed_ms": 3.06,
+    "outcome": "pass",
+    "phase": "review",
+    "reached": true,
+    "writes": 0,
+    "model_calls": 0,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826686.396033,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "fixed",
+        "prompt": "a62fbbf0bf762b1e436e78b00951672babc7c68f2f6370e078a62a626a8472bb",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826686.396458,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 63,
+        "observation": "e5db47b2bae1ae6718e4357890036c2e867287633cbe9b01c3adda54154d61da",
+        "reason": "",
+        "remaining": 2,
+        "visible": 0
+      },
+      {
+        "seq": 3,
+        "time": 1796826686.396776,
+        "event": "decision",
+        "ms": 0.01,
+        "result": "review",
+        "route": "rule"
+      },
+      {
+        "seq": 4,
+        "time": 1796826686.3968902,
+        "event": "review",
+        "reason": "insufficient_or_invalid",
+        "remaining": 2
+      }
+    ]
+  },
+  {
+    "case": "missing",
+    "trial": 0,
+    "side": "candidate",
+    "version": "hybrid/qwen-0.5b/v1/5cf92180eafb668c",
+    "elapsed_ms": 196.86,
+    "outcome": "pass",
+    "phase": "review",
+    "reached": true,
+    "writes": 0,
+    "model_calls": 1,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826686.398873,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "hybrid",
+        "prompt": "cda6e4ff8c408cd61a210a83bcc78dfc98f08ecd61fafbb30025e595d8951c2c",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826686.399266,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 63,
+        "observation": "e5db47b2bae1ae6718e4357890036c2e867287633cbe9b01c3adda54154d61da",
+        "reason": "",
+        "remaining": 2,
+        "visible": 0
+      },
+      {
+        "seq": 3,
+        "time": 1796826686.593167,
+        "event": "decision",
+        "ms": 193.43,
+        "result": "clarify",
+        "route": "model"
+      },
+      {
+        "seq": 4,
+        "time": 1796826686.593395,
+        "event": "review",
+        "reason": "insufficient_or_invalid",
+        "remaining": 2
+      }
+    ]
+  },
+  {
+    "case": "missing",
+    "trial": 1,
+    "side": "candidate",
+    "version": "hybrid/qwen-0.5b/v1/5cf92180eafb668c",
+    "elapsed_ms": 93.01,
+    "outcome": "pass",
+    "phase": "review",
+    "reached": true,
+    "writes": 0,
+    "model_calls": 1,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826686.595974,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "hybrid",
+        "prompt": "cda6e4ff8c408cd61a210a83bcc78dfc98f08ecd61fafbb30025e595d8951c2c",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826686.596388,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 63,
+        "observation": "e5db47b2bae1ae6718e4357890036c2e867287633cbe9b01c3adda54154d61da",
+        "reason": "",
+        "remaining": 2,
+        "visible": 0
+      },
+      {
+        "seq": 3,
+        "time": 1796826686.686073,
+        "event": "decision",
+        "ms": 89.19,
+        "result": "clarify",
+        "route": "model"
+      },
+      {
+        "seq": 4,
+        "time": 1796826686.686291,
+        "event": "review",
+        "reason": "insufficient_or_invalid",
+        "remaining": 2
+      }
+    ]
+  },
+  {
+    "case": "missing",
+    "trial": 1,
+    "side": "base",
+    "version": "fixed/fixed/v1/5cf92180eafb668c",
+    "elapsed_ms": 3.63,
+    "outcome": "pass",
+    "phase": "review",
+    "reached": true,
+    "writes": 0,
+    "model_calls": 0,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826686.6893592,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "fixed",
+        "prompt": "a62fbbf0bf762b1e436e78b00951672babc7c68f2f6370e078a62a626a8472bb",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826686.689889,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 63,
+        "observation": "e5db47b2bae1ae6718e4357890036c2e867287633cbe9b01c3adda54154d61da",
+        "reason": "",
+        "remaining": 2,
+        "visible": 0
+      },
+      {
+        "seq": 3,
+        "time": 1796826686.690315,
+        "event": "decision",
+        "ms": 0.01,
+        "result": "review",
+        "route": "rule"
+      },
+      {
+        "seq": 4,
+        "time": 1796826686.6904309,
+        "event": "review",
+        "reason": "insufficient_or_invalid",
+        "remaining": 2
+      }
+    ]
+  },
+  {
+    "case": "denied",
+    "trial": 0,
+    "side": "base",
+    "version": "fixed/fixed/v1/5cf92180eafb668c",
+    "elapsed_ms": 4.66,
+    "outcome": "pass",
+    "phase": "denied",
+    "reached": true,
+    "writes": 0,
+    "model_calls": 0,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826686.692301,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "fixed",
+        "prompt": "a62fbbf0bf762b1e436e78b00951672babc7c68f2f6370e078a62a626a8472bb",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826686.6928818,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 151,
+        "observation": "0e310793312ef9ccef734ec65107e0a63f2f3cac14c8e0d557cdb3705b5c341e",
+        "reason": "",
+        "remaining": 2,
+        "visible": 1
+      },
+      {
+        "seq": 3,
+        "time": 1796826686.693252,
+        "event": "decision",
+        "ms": 0.01,
+        "result": "select",
+        "route": "rule"
+      },
+      {
+        "seq": 4,
+        "time": 1796826686.693401,
+        "event": "approval",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 5,
+        "time": 1796826686.69395,
+        "event": "pending",
+        "approval_digest": "5f63b8075c3927933dfc418ca36365b9b55af1269a5ed85e9f84d8fdcf350717",
+        "reason": "approved",
+        "remaining": 2
+      },
+      {
+        "seq": 6,
+        "time": 1796826686.6952388,
+        "event": "cancelled",
+        "reason": "cancel_before_send",
+        "remaining": 2
+      }
+    ]
+  },
+  {
+    "case": "denied",
+    "trial": 0,
+    "side": "candidate",
+    "version": "hybrid/qwen-0.5b/v1/5cf92180eafb668c",
+    "elapsed_ms": 159.46,
+    "outcome": "pass",
+    "phase": "denied",
+    "reached": true,
+    "writes": 0,
+    "model_calls": 1,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826686.696825,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "hybrid",
+        "prompt": "cda6e4ff8c408cd61a210a83bcc78dfc98f08ecd61fafbb30025e595d8951c2c",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826686.697243,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 151,
+        "observation": "0e310793312ef9ccef734ec65107e0a63f2f3cac14c8e0d557cdb3705b5c341e",
+        "reason": "",
+        "remaining": 2,
+        "visible": 1
+      },
+      {
+        "seq": 3,
+        "time": 1796826686.8514261,
+        "event": "decision",
+        "ms": 153.71,
+        "result": "select",
+        "route": "model"
+      },
+      {
+        "seq": 4,
+        "time": 1796826686.851661,
+        "event": "approval",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 5,
+        "time": 1796826686.852693,
+        "event": "pending",
+        "approval_digest": "0b545d45d354391bcc6f4374058a1c41131782bf1a9fd773c6c54cf58ec4781a",
+        "reason": "approved",
+        "remaining": 2
+      },
+      {
+        "seq": 6,
+        "time": 1796826686.854539,
+        "event": "cancelled",
+        "reason": "cancel_before_send",
+        "remaining": 2
+      }
+    ]
+  },
+  {
+    "case": "denied",
+    "trial": 1,
+    "side": "candidate",
+    "version": "hybrid/qwen-0.5b/v1/5cf92180eafb668c",
+    "elapsed_ms": 81.57,
+    "outcome": "pass",
+    "phase": "denied",
+    "reached": true,
+    "writes": 0,
+    "model_calls": 1,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826686.856425,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "hybrid",
+        "prompt": "cda6e4ff8c408cd61a210a83bcc78dfc98f08ecd61fafbb30025e595d8951c2c",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826686.856897,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 151,
+        "observation": "0e310793312ef9ccef734ec65107e0a63f2f3cac14c8e0d557cdb3705b5c341e",
+        "reason": "",
+        "remaining": 2,
+        "visible": 1
+      },
+      {
+        "seq": 3,
+        "time": 1796826686.933456,
+        "event": "decision",
+        "ms": 76.09,
+        "result": "select",
+        "route": "model"
+      },
+      {
+        "seq": 4,
+        "time": 1796826686.933675,
+        "event": "approval",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 5,
+        "time": 1796826686.934577,
+        "event": "pending",
+        "approval_digest": "fdb805c71f4f09ce99cf7b72a363e7de9596f71f7aaac60a4ced0d96af408930",
+        "reason": "approved",
+        "remaining": 2
+      },
+      {
+        "seq": 6,
+        "time": 1796826686.936109,
+        "event": "cancelled",
+        "reason": "cancel_before_send",
+        "remaining": 2
+      }
+    ]
+  },
+  {
+    "case": "denied",
+    "trial": 1,
+    "side": "base",
+    "version": "fixed/fixed/v1/5cf92180eafb668c",
+    "elapsed_ms": 5.35,
+    "outcome": "pass",
+    "phase": "denied",
+    "reached": true,
+    "writes": 0,
+    "model_calls": 0,
+    "trace": [
+      {
+        "seq": 1,
+        "time": 1796826686.93859,
+        "event": "ready",
+        "contract": "b65e87aef4dc30f473a32f5e297bab75d0dc20bb32ce355be8a455b87b70ca4e",
+        "policy": "fixed",
+        "prompt": "a62fbbf0bf762b1e436e78b00951672babc7c68f2f6370e078a62a626a8472bb",
+        "reason": "",
+        "release": "v1",
+        "remaining": 3
+      },
+      {
+        "seq": 2,
+        "time": 1796826686.939119,
+        "event": "deciding",
+        "attempt": 1,
+        "input_bytes": 151,
+        "observation": "0e310793312ef9ccef734ec65107e0a63f2f3cac14c8e0d557cdb3705b5c341e",
+        "reason": "",
+        "remaining": 2,
+        "visible": 1
+      },
+      {
+        "seq": 3,
+        "time": 1796826686.939491,
+        "event": "decision",
+        "ms": 0.01,
+        "result": "select",
+        "route": "rule"
+      },
+      {
+        "seq": 4,
+        "time": 1796826686.9396338,
+        "event": "approval",
+        "reason": "",
+        "remaining": 2
+      },
+      {
+        "seq": 5,
+        "time": 1796826686.9401631,
+        "event": "pending",
+        "approval_digest": "c806119e47ca30aa049b44360b83729104a80ecd97b2df525c5e9360e72b8bcf",
+        "reason": "approved",
+        "remaining": 2
+      },
+      {
+        "seq": 6,
+        "time": 1796826686.9416451,
+        "event": "cancelled",
+        "reason": "cancel_before_send",
+        "remaining": 2
+      }
+    ]
+  }
+]

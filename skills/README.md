@@ -11,6 +11,12 @@ Escolha pelo resultado que você precisa entregar. Instale apenas a que se aplic
 
 Se o problema já aconteceu, comece pela evidência. Passe para arquitetura quando o diagnóstico apontar uma mudança de desenho. Leve o caso que falhou e a restrição que precisa ser preservada. Evite rodar as duas por rotina.
 
+Para projetar e testar o agente que será entregue ao usuário, comece pelo [contrato de execução](agent-architecture/runtime.md). Para trocar de cliente, consulte o [guia de retomada](agent-architecture/resume.md). Para medir descoberta e utilidade, consulte o [ensaio com três condições](agent-evals/skill-trial.md) e execute `python3 skills/agent-evals/trial.py skills/agent-evals/trial.csv` na raiz.
+
+## Passagem entre desenho e avaliação
+
+O [caso compartilhado](agent-architecture/handoff.md) mantém a mesma identidade nos dois pacotes. Parta do [registro de decisão](agent-architecture/design.md), adapte o [executor independente](agent-evals/runner.py) e confira a [regra de comparação](agent-evals/release.md). Para um caso completo, use a [aplicação de referência](../reference/README.md). Os dois ZIPs funcionam separadamente.
+
 ## Arquitetura de agentes
 
 [agent-architecture](agent-architecture/SKILL.md) · [Exemplo](agent-architecture/example.md) · [Modelo](agent-architecture/template.md)
@@ -72,3 +78,7 @@ Guarde personalizações antes de mover as pastas antigas para fora dos locais d
 |`evaluate-coding-harness`|[agent-evals](agent-evals/SKILL.md)|
 |`curate-agent-data`|[agent-evals](agent-evals/SKILL.md)|
 |`optimize-agent-policy`|[agent-evals](agent-evals/SKILL.md)|
+
+## Passagem executável
+
+Na raiz, execute os comandos da [biblioteca](../book/pratica.qmd) a partir da pasta skills. O mesmo `contract.py` viaja nos dois pacotes. Ele produz dois casos, exercita dois destinos e verifica novamente o resultado a partir do efeito observado. O [conversor](agent-evals/from_contract.py) adapta a transferência ao protocolo 2. O [ensaio de campo](../book/campo.qmd) separa a verificação das ferramentas do benefício ao usar cada skill em código real.

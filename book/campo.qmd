@@ -1,0 +1,43 @@
+# Medir se as skills melhoram o trabalho
+
+**Estado da evidência.** O conteúdo das duas skills, seus auxiliares e a troca de casos foram testados localmente. Um piloto com modelo mediu escolha entre alternativas. A avaliação por código entregue em clientes reais e a validação por um leitor independente permanecem abertas.
+
+## O que o piloto mediu
+
+Em `labs/pilot.py` no código-fonte, seis pedidos em português cobrem projeto novo, migração, corte histórico, diagnóstico, transferência e um controle ortográfico. Um Qwen local escolhe entre intervenções predefinidas. Na condição disponível ele também escolhe uma descrição em um catálogo reduzido. Na explícita recebe o corpo da skill correspondente. A segunda repetição inverte a ordem das respostas. O gabarito fica fora da mensagem enviada. Os registros estão em `labs/evidence` no [pacote de exercícios](laboratorios.zip).
+
+|Condição|Escolhas aceitas|Interpretação|
+|---|---:|---|
+|Ausência|8/12|Referência deste modelo e deste formato|
+|Catálogo disponível|6/12|A seleção coincidiu com a rota esperada em 2/12|
+|Invocação explícita|3/10|Somente pedidos pertinentes. O controle ficou de fora|
+|Apenas uma das duas na transferência|1/2 para cada|Amostra insuficiente para atribuir ganho|
+
+Não há benefício demonstrado nesse piloto. Ele não reproduz o mecanismo de descoberta dos clientes, a leitura de anexos, a edição de código ou o custo de revisão. As alternativas e o modelo pequeno influenciam o resultado. Antes de mudar os gatilhos, compare descrições em português e inglês com o corpo fixo. Depois mantenha a descrição e varie apenas o procedimento. Faça a confirmação em pedidos inéditos.
+
+## Verificar transferência para outro projeto
+
+O terceiro caso é um relatório de atendimento com revisão de números e confirmação de entrega. Os exercícios são funções pequenas para tornar falhas observáveis. Para uma avaliação independente, entregue ao participante somente o enunciado e a pasta de trabalho. Mantenha soluções, controles adicionais e revisão esperada fora do diretório visível. Se ele já leu este material, use uma variante inédita.
+
+```sh
+python3 field.py plan tentativas --client Codex --revision piloto-1 --model modelo-testado --budget 20min
+```
+
+Substitua os nomes ilustrativos pelos reais. O comando cria um manifesto, uma pasta por tentativa e `review.csv`. Use um checkout limpo e uma sessão independente para cada linha. Mantenha modelo, revisão, ferramentas, dados e permissões constantes. A ordem dentro de cada pedido é sorteada com semente fixa. O programa não abre clientes nem envia dados.
+
+|Condição|Preparação|
+|---|---|
+|absent|Retirar a skill em teste e manter as vizinhas constantes. No caso conjunto, retirar ambas.|
+|available|Disponibilizar sem mencionar. Registrar abertura somente se observável.|
+|explicit|Disponibilizar e mencionar pelo nome nos pedidos pertinentes.|
+|architecture ou evals|No caso de transferência, disponibilizar apenas o pacote indicado para isolar a contribuição.|
+
+Para evitar que o nome da condição dê uma pista, copie só o conteúdo da tentativa para uma pasta neutra. Solicite pelo texto de `pedido.txt`. Registre cliente e versão, diferença entregue, tempo até aceite, intervenções, custo e falhas fora de escopo. Faça a revisão sem revelar a condição. Execute apenas código revisado, em ambiente descartável. Verifique mudança indevida até no controle ortográfico. Julgue explicação e comportamento separadamente.
+
+Preencha `loaded` com yes, no ou unknown. Use pass, fail, critical ou invalid em `outcome`. Anexe referências locais em `artifact` e `evidence`, minutos em `review_minutes` e custo com moeda quando disponível. Um custo ausente fica desconhecido. Uma violação crítica interrompe a recomendação. Para a transferência, confira se o mesmo identificador liga diagnóstico, decisão, teste e efeito. Depois rode `python3 field.py report tentativas`. O agregador rejeita linhas ausentes ou divergentes e mantém os denominadores por pedido e condição. Repita em outra família e em cada cliente cuja portabilidade importa.
+
+## Critério para manter ou revisar
+
+Compare primeiro ausência e disponibilidade em todos os pedidos pareados. Depois compare disponibilidade e explicitação só nos pertinentes. Divulgue ativações indevidas nos controles, casos não observáveis, ganhos, perdas, custos desconhecidos e violações críticas. A pista no pedido explícito pode por si só alterar o resultado.
+
+Se o pacote é encontrado mas falha na implementação, corrija o procedimento e o teste que faltou. Se a invocação explícita ajuda mas a descoberta falha, ajuste a descrição. Se as duas condições só aumentam a explicação, simplifique. Preserve uma orientação rara se ela impedir um dano relevante demonstrável. Mantenha duas portas de entrada enquanto operação e análise puderem ser tratadas como caminhos sob demanda.

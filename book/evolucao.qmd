@@ -1,0 +1,56 @@
+# Evoluir uma fronteira sem perder operações
+
+**Decisão arquitetural 002 · implementada no segundo projeto.** Uma equipe quer retirar a gravação das mãos do processo de análise. O solicitante deve poder sair da sessão. Outro trabalhador precisa terminar a operação. Revogar o acesso deve impedir escrita futura. O plantão precisa verificar uma operação passada. Esses requisitos justificam um destino independente.
+
+## Derivar o desenho das garantias
+
+|Requisito de qualidade|Escolha|Preço e condição de revisão|
+|---|---|---|
+|Perder a resposta sem duplicar o efeito|Identidade estável, unicidade no destino e consulta por chave|O destino precisa reter recibos além da janela de repetição. Sem consulta, manter investigação humana.|
+|Impedir que uma proposta conceda poder|Identidade no servidor, ferramenta limitada e reconstrução canônica|Repetir o cálculo custa tempo. Em grandes volumes, vincular um resultado materializado assinado por serviço confiável.|
+|Sobreviver à troca de versão|Fixar formato por operação e aceitar os dois recibos na transição|Há dois leitores a manter até drenar os registros e backups compatíveis.|
+|Atribuir a pendência|Fila persistida antes do HTTP, tentativa separada do efeito|Uma queda antes da chamada pode deixar incerteza conservadora. A resolução exige inspeção do destino.|
+|Conter o impacto de uma mudança|Pausa de escrita, grupo estável por chave e caminho de migração|Dois processos locais ainda compartilham a mesma máquina. Isolamento administrativo é uma próxima fronteira.|
+
+Compare com a [decisão 001](sistema.qmd). Em editais, uma transação local serializa gravações. Em Investiga, o banco do trabalhador e o do destino podem divergir legitimamente. Uma mensagem de sucesso se perde, mas o efeito sobrevive. O desenho exige uma forma autorizada de resolver essa divergência.
+
+## Sequência que deve sobreviver à queda
+
+```{mermaid}
+sequenceDiagram
+ participant U as Pessoa
+ participant S as Serviço de destino
+ participant W as Trabalhador
+ participant Q as Fila local
+ U->>S: Conferir e aprovar conteúdo
+ W->>Q: Persistir intenção e marcar envio incerto
+ W->>S: Enviar operação e resumo
+ S->>S: Validar acesso, fonte, prazo e gravar
+ S--xW: Resposta perdida
+ W->>Q: Registrar investigação
+ W->>S: Consultar chave após reinício
+ S-->>W: Recibo e resumo vinculados
+ W->>Q: Confirmar ou manter investigação
+```
+
+Na [aplicação](investiga.zip), percorra `client.work`, `service.handle` e `client.confirm`. Em colisões, o serviço compara o resumo vinculado à chave. Uma repetição de confirmação pode observar um efeito anterior. Isso é diferente de autorizar uma gravação nova. Uma tarefa cancelada após o efeito exige reconciliação e, quando aplicável, compensação autorizada.
+
+## Migrar o recibo
+
+|Versão|Formato simplificado|Leitor antigo|Leitor compatível|
+|---|---|---|---|
+|1|`{"receipt":"r","hash":"h"}`|Confere r e h|Confere r e h|
+|2|`{"schema":2,"confirmation":{"id":"r","digest":"h"}}`|Encaminha incompatibilidade|Confere o objeto interno|
+
+1. Implemente leitura dupla e teste recibos válidos, divergentes e ausentes. Passe a versão esperada junto com a operação nos serviços reais. Valide o esquema estritamente e recuse versões desconhecidas.
+2. Libere a escrita nova em uma fração das **novas** operações. Para reverter, zere novas admissões e preserve o leitor duplo.
+3. Migre uma prévia ainda sem efeito. A versão integra o conteúdo aprovado. Novo resumo implica nova aprovação. Se já houver efeito, consulte o recibo original.
+4. Retire o leitor antigo somente depois de contar tarefas e recibos ainda consultáveis, revisar retenção e testar restauração. Arquivar o leitor pode ser necessário mesmo após drenar a fila ativa.
+
+**Exercício de manutenção.** Implemente o terceiro desafio dos [laboratórios](trilhas.qmd). Depois altere uma cópia do leitor real para receber uma versão desconhecida que também contenha campos antigos. A versão atual já rejeita esse formato. Retire a guarda na cópia, observe a falha e restaure-a. Essa é uma defesa contra interpretação silenciosa de formatos futuros.
+
+## Quando passar de chamadas diretas a eventos
+
+O exemplo usa HTTP e um registro durável. Se a disponibilidade do destino precisar ser independente do aceite do pedido, grave intenção e mensagem de saída na mesma transação. Um publicador reenvia mensagens sem confirmação. O consumidor registra mensagem recebida, compara intenção e persiste o efeito atomicamente. Particione por operação quando a ordem importar. Contrate versão do evento, escopo, chave, correlação, prazo, sequência e política de reentrega. Nunca inclua a credencial da pessoa no evento.
+
+Uma mensagem inválida repetida vai para quarentena com responsável, motivo, revisão e ferramenta de reprodução isolada. Meça idade da mais antiga, taxa de reentrega e atraso do consumidor. Defina limites de fila e concorrência antes de admitir mais tráfego. Reprocessar um evento antigo revalida escopo, validade e efeito prévio. Um broker distribuído fica como extensão. O [ensaio de incidente](homologacao.qmd) exercita o contrato essencial em dois processos.

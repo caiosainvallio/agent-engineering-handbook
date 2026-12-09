@@ -1,5 +1,7 @@
 # Frameworks, estado e execução durável
 
+**No projeto de referência.** Antes de portar o controlador, preserve os testes de retomada e concorrência de test_product.py. [Abrir o roteiro](sistema.qmd) · [Código e testes](editais.zip)
+
 [Padrões de workflow]{.kicker}
 
 Uma revisão pode ficar dois dias aguardando uma pessoa. O que precisa sobreviver se o processo reiniciar nesse intervalo?
@@ -109,6 +111,14 @@ Simule uma queda após aprovação e antes do checkpoint final. Escreva a regra 
 
 Leia o último estado durável, confira se a aprovação corresponde à revisão e consulte a operação pendente. Se houver recibo, reconcilie. Se o efeito for incerto e não houver deduplicação, interrompa para revisão.
 :::
+
+## O que restaurar depois de uma queda?
+
+Considere três estados independentes. A conversa guarda o pedido e compromissos. O processo mantém arquivos e trabalho transitório. O serviço externo registra efeitos. [Allam](palestras.qmd#p6) discute quando reproduzir eventos e quando restaurar o processo. [Mathur](palestras.qmd#p22) acrescenta um teste útil para investigações concorrentes. Duas cópias precisam começar com os mesmos artefatos e separar suas novas escritas.
+
+Para decidir, mate o trabalhador em dois pontos, antes do envio e depois do efeito sem confirmação local. Nos dois casos o último registro local pode ser idêntico. Revalide acesso e consulte o estado externo. Se o resultado continuar incerto, encaminhe para reconciliação. Uma cópia do processo também pode restaurar uma credencial vencida ou uma permissão antiga.
+
+Compare tempo de retomada, custo de preservar o ambiente e número de efeitos duplicados. O [controlador de exemplo](ai-engineer.qmd#contrato) permite reproduzir a resposta perdida sem infraestrutura remota.
 
 ## Para aprofundar
 

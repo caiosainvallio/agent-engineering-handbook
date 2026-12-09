@@ -1,5 +1,7 @@
 # Raciocínio, ação e planejamento
 
+**No projeto de referência.** Force orçamento de uma decisão no modo loop e explique a interrupção. [Abrir o roteiro](politicas.qmd) · [Código e testes](editais.zip)
+
 [Padrões de agentes]{.kicker}
 
 ## Como reagir a uma descoberta {#react}

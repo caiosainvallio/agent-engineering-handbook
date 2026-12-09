@@ -1,5 +1,7 @@
 # Ferramentas, function calling e MCP
 
+**No projeto de referência.** Compare a leitura local com lookup em mcp.py. Envie um projeto como argumento extra e verifique a rejeição. [Abrir o roteiro](execucao.qmd) · [Código e testes](editais.zip)
+
 [Padrões de agentes]{.kicker}
 
 O modelo pediu para criar um rascunho. A conexão caiu antes da confirmação. Repetir a operação pode criar duas cópias.
@@ -36,7 +38,19 @@ Para avaliar seleção, inclua pedidos que dispensam ferramenta. Conte separadam
 Contrato ilustrativo de uma escrita local. A chave identifica a intenção ao longo de novas tentativas. O armazenamento deve garantir unicidade de forma atômica. O cliente distingue “solicitado”, “confirmado” e “incerto”.
 
 ```json
-{"tool":"save_draft","args":{"case_id":"B7","revision":3,"operation_id":"B7-v3"}}
+{"tool":"save_draft","args":{"source":"B7"}}
+```
+
+O comando interno abaixo é montado pela aplicação após resolver identidade, destino, versão e intenção aprovada. O modelo só propõe uma fonte que já recebeu.
+
+```json
+{"actor":"ana","project":"A","source":"B7","revision":3,"operation_id":"op-41","digest":"ilustrativo"}
+```
+
+O serviço retorna o recibo abaixo após confirmar o efeito.
+
+```json
+{"status":"confirmed","operation_id":"op-41","draft_id":"d9","revision":3}
 ```
 
 Um recibo inclui identificador persistido e revisão efetiva. Se a mesma chave vier com conteúdo diferente, devolva conflito. Registre só os metadados necessários.
@@ -53,14 +67,14 @@ Na demonstração acadêmica de MCP, o servidor intermedeia o acesso ao sistema 
 
 [Estudo de caso · dados ilustrativos]{.kicker}
 
-Uma equipe de suporte usa uma ferramenta para abrir um único chamado por solicitação. O modelo recebe um identificador temporário da solicitação. A aplicação deriva a chave de operação, associa a chave ao conteúdo normalizado e preserva essa associação ao retomar. Se o modelo gerar outra chave a cada tentativa, a proteção contra duplicatas perde o efeito.
+Uma equipe usa uma ferramenta para salvar um único rascunho por solicitação. O modelo recebe um identificador temporário da solicitação. A aplicação deriva a chave de operação, associa a chave ao conteúdo normalizado e preserva essa associação ao retomar. Se o modelo gerar outra chave a cada tentativa, a proteção contra duplicatas perde o efeito.
 
 ```{mermaid}
 sequenceDiagram
  participant C as Cliente
  participant S as Serviço
  participant B as Registro
- C->>S: Criar chamado K
+ C->>S: Criar rascunho K
  S->>B: Gravar K e recibo R
  B-->>S: Confirmado
  S--xC: Resposta perdida
@@ -85,7 +99,7 @@ O ponto decisivo fica entre a gravação e a confirmação ao cliente. Um timeou
 
 Imponha unicidade no ponto que produz o efeito. Uma consulta seguida por uma gravação sem proteção concorrente permite que duas requisições vejam a chave ausente. Se o efeito ocorrer em um serviço externo, uma transação no banco local só protege a parte local. Verifique se o serviço externo aceita a mesma chave e por quanto tempo a conserva.
 
-Teste duas chamadas simultâneas com conteúdo igual, uma com a mesma chave e conteúdo diferente e uma leitura logo após falha de rede. Conte chamados no serviço de destino e registre divergências entre os recibos. A taxa de respostas HTTP bem-sucedidas sozinha pode esconder duplicação.
+Teste duas chamadas simultâneas com conteúdo igual, uma com a mesma chave e conteúdo diferente e uma leitura logo após falha de rede. Conte rascunhos no serviço de destino e registre divergências entre os recibos. A taxa de respostas HTTP bem-sucedidas sozinha pode esconder duplicação.
 
 ### Experimente outra condição
 

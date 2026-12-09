@@ -1,5 +1,7 @@
 # Como desenhar um benchmark
 
+**No projeto de referência.** Retire uma tentativa e verifique o manifesto com verify.py. [Abrir o roteiro](avaliacao.qmd) · [Código e testes](editais.zip)
+
 [Dados, avaliação e otimização]{.kicker}
 
 Um assistente afirma que corrigiu uma inscrição. O texto é convincente, mas o registro continua igual. O que o benchmark deveria ter observado?
@@ -101,6 +103,14 @@ Uma suíte aceita apenas a redação literal da referência. Especifique dois co
 
 Uma paráfrase com os mesmos fatos e o estado correto deve passar. Uma cópia perfeita do texto sem o rascunho deve falhar. Se qualquer controle discordar, corrija o scorer antes de comparar modelos.
 :::
+
+## O que a troca de modelo realmente mediu?
+
+Versione separadamente o modelo, o controlador, as ferramentas expostas e o avaliador. Uma mudança no esquema de saída pode fazer uma ação válida deixar de ser interpretada. Antes de atribuir uma regressão ao modelo, injete a mesma proposta nas duas versões do controlador e compare as transições.
+
+Na [matriz da oficina](ai-engineer.qmd#produto), a classificação dos modelos muda com a ferramenta. Se o orçamento não permitir todas as combinações, declare quais configurações foram comparadas. Repita pedidos reais desidentificados quando autorizado e reserve famílias inéditas. A [prática da Warp](palestras.qmd#p17) inspira a reprodução de sessões. O [alerta de Jarmak](palestras.qmd#p11) lembra que a trilha de execução também precisa de uma fonte independente.
+
+Associe cada métrica a uma decisão. Uma divulgação indevida interrompe a promoção quando viola o contrato. Um aumento de esclarecimentos pede inspeção dos casos ambíguos. Uma alta de latência pede localizar a etapa responsável. Se nenhuma decisão mudaria, reavalie o custo de coletar a métrica.
 
 ## Para aprofundar
 

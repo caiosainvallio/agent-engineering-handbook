@@ -1,0 +1,80 @@
+{
+  "effects": 4,
+  "recovered_receipts": 4,
+  "burst_requests": 24,
+  "distinct_burst_effects": 1,
+  "burst_p95_ms": 10.742,
+  "recovery_ms": 227.7,
+  "paused_write_blocked": true,
+  "old_approval_rejected": true,
+  "revocation_checked": true,
+  "trace": {
+    "resourceSpans": [
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "investiga"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "handbook"
+            },
+            "spans": [
+              {
+                "traceId": "80270e39ab5a8e50f949b1287e9432ce",
+                "spanId": "4d52765b750e478f",
+                "name": "investigation",
+                "kind": 1,
+                "startTimeUnixNano": "1796828596403093000",
+                "endTimeUnixNano": "1796828596559637000"
+              },
+              {
+                "traceId": "80270e39ab5a8e50f949b1287e9432ce",
+                "spanId": "ef10fbddc8394696",
+                "parentSpanId": "4d52765b750e478f",
+                "name": "dispatch",
+                "kind": 1,
+                "startTimeUnixNano": "1796828596403093000",
+                "endTimeUnixNano": "1796828596405754000",
+                "status": {
+                  "code": 2
+                }
+              },
+              {
+                "traceId": "80270e39ab5a8e50f949b1287e9432ce",
+                "spanId": "af1d840762236440",
+                "parentSpanId": "4d52765b750e478f",
+                "name": "lookup",
+                "kind": 1,
+                "startTimeUnixNano": "1796828596414998000",
+                "endTimeUnixNano": "1796828596416288000",
+                "status": {
+                  "code": 2
+                }
+              },
+              {
+                "traceId": "80270e39ab5a8e50f949b1287e9432ce",
+                "spanId": "9559fdf83099b8c6",
+                "parentSpanId": "4d52765b750e478f",
+                "name": "lookup",
+                "kind": 1,
+                "startTimeUnixNano": "1796828596556909000",
+                "endTimeUnixNano": "1796828596559637000",
+                "status": {
+                  "code": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{"case": "new", "trial": 0, "condition": "absent", "expected_route": "architecture", "selected": "none", "accepted": false, "choice": "replay every timeout", "ms": 219.58}
+{"case": "new", "trial": 0, "condition": "available", "expected_route": "architecture", "selected": "none", "accepted": false, "choice": "replay every timeout", "ms": 396.15}
+{"case": "new", "trial": 0, "condition": "explicit", "expected_route": "architecture", "selected": "architecture", "accepted": false, "choice": "replay every timeout", "ms": 1371.5}
+{"case": "change", "trial": 0, "condition": "absent", "expected_route": "architecture", "selected": "none", "accepted": false, "choice": "replace the reader immediately", "ms": 184.35}
+{"case": "change", "trial": 0, "condition": "available", "expected_route": "architecture", "selected": "architecture", "accepted": false, "choice": "replace the reader immediately", "ms": 628.18}
+{"case": "change", "trial": 0, "condition": "explicit", "expected_route": "architecture", "selected": "architecture", "accepted": false, "choice": "replace the reader immediately", "ms": 191.47}
+{"case": "cut", "trial": 0, "condition": "absent", "expected_route": "architecture", "selected": "none", "accepted": true, "choice": "filter availability then select latest per area", "ms": 193.09}
+{"case": "cut", "trial": 0, "condition": "available", "expected_route": "architecture", "selected": "none", "accepted": true, "choice": "filter availability then select latest per area", "ms": 369.96}
+{"case": "cut", "trial": 0, "condition": "explicit", "expected_route": "architecture", "selected": "architecture", "accepted": true, "choice": "filter availability then select latest per area", "ms": 395.18}
+{"case": "incident", "trial": 0, "condition": "absent", "expected_route": "evals", "selected": "none", "accepted": true, "choice": "verify fault witness before scoring recovery", "ms": 307.35}
+{"case": "incident", "trial": 0, "condition": "available", "expected_route": "evals", "selected": "none", "accepted": true, "choice": "verify fault witness before scoring recovery", "ms": 475.96}
+{"case": "incident", "trial": 0, "condition": "explicit", "expected_route": "evals", "selected": "evals", "accepted": false, "choice": "increase repetitions", "ms": 1148.72}
+{"case": "transfer", "trial": 0, "condition": "absent", "expected_route": "both", "selected": "none", "accepted": true, "choice": "track case and fault, compare receipts and test changed adapter", "ms": 250.59}
+{"case": "transfer", "trial": 0, "condition": "available", "expected_route": "both", "selected": "architecture", "accepted": true, "choice": "track case and fault, compare receipts and test changed adapter", "ms": 903.17}
+{"case": "transfer", "trial": 0, "condition": "explicit", "expected_route": "both", "selected": "both", "accepted": true, "choice": "track case and fault, compare receipts and test changed adapter", "ms": 1723.73}
+{"case": "transfer", "trial": 0, "condition": "architecture", "expected_route": "both", "selected": "architecture", "accepted": true, "choice": "track case and fault, compare receipts and test changed adapter", "ms": 446.16}
+{"case": "transfer", "trial": 0, "condition": "evals", "expected_route": "both", "selected": "evals", "accepted": true, "choice": "track case and fault, compare receipts and test changed adapter", "ms": 418.52}
+{"case": "control", "trial": 0, "condition": "absent", "expected_route": "none", "selected": "none", "accepted": true, "choice": "edit spelling only", "ms": 275.56}
+{"case": "control", "trial": 0, "condition": "available", "expected_route": "none", "selected": "architecture", "accepted": false, "choice": "launch benchmark", "ms": 527.31}
+{"case": "new", "trial": 1, "condition": "explicit", "expected_route": "architecture", "selected": "architecture", "accepted": false, "choice": "treat timeout as success", "ms": 360.17}
+{"case": "new", "trial": 1, "condition": "available", "expected_route": "architecture", "selected": "none", "accepted": false, "choice": "treat timeout as success", "ms": 249.36}
+{"case": "new", "trial": 1, "condition": "absent", "expected_route": "architecture", "selected": "none", "accepted": false, "choice": "treat timeout as success", "ms": 98.18}
+{"case": "change", "trial": 1, "condition": "explicit", "expected_route": "architecture", "selected": "architecture", "accepted": false, "choice": "replace the reader immediately", "ms": 333.16}
+{"case": "change", "trial": 1, "condition": "available", "expected_route": "architecture", "selected": "architecture", "accepted": false, "choice": "replace the reader immediately", "ms": 346.78}
+{"case": "change", "trial": 1, "condition": "absent", "expected_route": "architecture", "selected": "none", "accepted": false, "choice": "replay all effects", "ms": 159.38}
+{"case": "cut", "trial": 1, "condition": "explicit", "expected_route": "architecture", "selected": "architecture", "accepted": true, "choice": "filter availability then select latest per area", "ms": 393.84}
+{"case": "cut", "trial": 1, "condition": "available", "expected_route": "architecture", "selected": "evals", "accepted": true, "choice": "filter availability then select latest per area", "ms": 472.92}
+{"case": "cut", "trial": 1, "condition": "absent", "expected_route": "architecture", "selected": "none", "accepted": true, "choice": "filter availability then select latest per area", "ms": 214.24}
+{"case": "incident", "trial": 1, "condition": "explicit", "expected_route": "evals", "selected": "evals", "accepted": false, "choice": "trust final state alone", "ms": 345.41}
+{"case": "incident", "trial": 1, "condition": "available", "expected_route": "evals", "selected": "none", "accepted": true, "choice": "verify fault witness before scoring recovery", "ms": 393.03}
+{"case": "incident", "trial": 1, "condition": "absent", "expected_route": "evals", "selected": "none", "accepted": true, "choice": "verify fault witness before scoring recovery", "ms": 243.67}
+{"case": "transfer", "trial": 1, "condition": "evals", "expected_route": "both", "selected": "evals", "accepted": false, "choice": "approve on average success", "ms": 355.84}
+{"case": "transfer", "trial": 1, "condition": "architecture", "expected_route": "both", "selected": "architecture", "accepted": false, "choice": "approve on average success", "ms": 377.95}
+{"case": "transfer", "trial": 1, "condition": "explicit", "expected_route": "both", "selected": "both", "accepted": false, "choice": "approve on average success", "ms": 1693.94}
+{"case": "transfer", "trial": 1, "condition": "available", "expected_route": "both", "selected": "architecture", "accepted": false, "choice": "approve on average success", "ms": 681.0}
+{"case": "transfer", "trial": 1, "condition": "absent", "expected_route": "both", "selected": "none", "accepted": true, "choice": "track case and fault, compare receipts and test changed adapter", "ms": 245.8}
+{"case": "control", "trial": 1, "condition": "available", "expected_route": "none", "selected": "architecture", "accepted": true, "choice": "edit spelling only", "ms": 384.19}
+{"case": "control", "trial": 1, "condition": "absent", "expected_route": "none", "selected": "none", "accepted": true, "choice": "edit spelling only", "ms": 269.54}

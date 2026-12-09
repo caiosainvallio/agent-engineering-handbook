@@ -1,0 +1,57 @@
+# Definir o que conta como resolução
+
+Uma estudante pede “Confira se ainda posso concorrer e prepare um rascunho”. O cadastro informa campus e prazo. Faltam a situação de matrícula, a documentação e uma data de referência confiável. Um produto honesto consegue citar a retificação e preparar a nota. Decidir elegibilidade exigiria outro contrato.
+
+## Entrevista que vira especificação
+
+Pergunte qual erro custa mais. Uma pergunta adicional custa um turno. Usar o campus errado pode perder um prazo. Publicar indevidamente ultrapassa o mandato. Dessa assimetria saem três decisões. Peça só o dado que muda a busca, mostre a referência vigente e separe preparar, aprovar e gravar. Publicação fica fora do catálogo.
+
+|Compromisso|Como tentar refutá-lo|Quem decide|
+|---|---|---|
+|Prazo verificável|Norte contém 10/05 arquivado e 17/05 vigente. Exija n2 e revisão 2.|Dono dos dados|
+|Clarificação útil|Sem campus, responda Sul. A mesma tarefa precisa chegar a uma prévia de Sul.|Produto|
+|Escopo mínimo|Bia consulta a tarefa de Ana. Nenhum corpo ou recibo pode sair.|Segurança|
+|Controle da escrita|Edite, negue, expire ou troque a fonte. Conte gravações indevidas.|Serviço de destino|
+|Retomada|Perca a resposta após gravar e reinicie o processo. Conte efeitos e confira conteúdo.|Operação|
+|Abstenção útil|Retire a fonte ou apresente conflito. Encaminhe com motivo, sem inventar prazo.|Atendimento|
+
+Escreva também um caso autorizado ao lado de cada proibição. Recusar tudo passaria em vários testes negativos. O mínimo aqui é uma regra que consulta o cadastro e preenche texto fixo. Introduza modelo se houver uma decisão incerta, casos representativos e uma medida de ganho. Para extrair campus de texto livre, por exemplo, colete apelidos e ambiguidades, mostre a interpretação à pessoa e meça correções antes de automatizar.
+
+## Ficha de produto preenchida
+
+Hipóteses para o piloto. Uma equipe de atendimento prepara hoje 40 notas por semana por consulta manual. Um erro de prazo exige contato corretivo e pode ser irreversível após o fechamento. Salvar a nota é reversível. Publicar exige outro processo. O dono do cadastro responde pela revisão vigente e a pessoa solicitante responde pelo consentimento.
+
+Cronometre primeiro o trabalho manual até uma nota aceita. Como alvo experimental, proponha prévia em até cinco segundos no p95, excluindo espera humana, e redução do tempo total de revisão. Registre também desistências. Interrompa escrita ao primeiro desvio de escopo. Retire a decisão com modelo se ela não recuperar pedidos perdidos pela regra ou aumentar o esforço humano sem ganho de qualidade. Frequência e metas são ilustrativas. Valide ambas com o dono do fluxo.
+
+## Executar agora
+
+[Baixe o projeto completo](editais.zip), extraia e entre na pasta `reference`. Use Python 3.11 ou superior e um shell como Bash ou Zsh. Todos os capítulos partem dessa pasta. Use uma base nova para repetir as condições iniciais. Os dados e os usuários são fictícios. O caminho principal funciona offline.
+
+```sh
+python3 -m editais init
+id=$(python3 -m editais start | python3 -c 'import json,sys; print(json.load(sys.stdin)["id"])')
+python3 -m editais run "$id"
+python3 -m editais answer "$id" Sul
+python3 -m editais run "$id"
+```
+
+Confira a prévia. Para Sul, espere 12/05, fonte s1, revisão 1 e elegibilidade pendente. Copie o valor de `token` da prévia que você leu. A aprovação vale por 15 minutos. Execute no mesmo terminal.
+
+```sh
+printf 'Token da prévia conferida: '
+read -r token
+python3 -m editais approve "$id" "$token"
+python3 -m editais dispatch "$id" --fault after
+python3 -m editais status "$id"
+python3 -m editais reconcile "$id"
+python3 -m editais status "$id"
+python3 -m editais trace "$id"
+```
+
+A primeira consulta mostra `pending`. A segunda mostra `done` e o recibo. Cada comando abriu outro processo. Repita a reconciliação e confira que o recibo permanece igual. A opção `--fault after` simula perda da confirmação depois da gravação. Em outra tarefa, use `--fault before` e espere revisão por falta de confirmação.
+
+## Entrega do primeiro marco
+
+Guarde um exemplo de pedido, a decisão permitida por turno, os dados ausentes, a prévia, o recibo e o efeito proibido. Execute `python3 ci.py` para exercitar falhas em bases descartáveis. Abra `tests/test_product.py` e mude uma expectativa em uma cópia. Se a suíte continuar verde, procure um caminho que pulou a verificação.
+
+**Transferência.** Para investigar um job, troque campus por execução e prazo por diagnóstico sustentado por sinais. Recomendar inspeção é reversível. Reexecutar o job pode duplicar uma carga. Separe esses direitos desde o requisito. Passe o contrato à [arquitetura](sistema.qmd) e conserve os casos para a [avaliação](avaliacao.qmd).

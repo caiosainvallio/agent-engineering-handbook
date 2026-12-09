@@ -1,0 +1,74 @@
+[
+  {
+    "case": "j1",
+    "mode": "single",
+    "expected": "source",
+    "actual": "worker",
+    "passed": false,
+    "calls": 1,
+    "ms": 167.11
+  },
+  {
+    "case": "j1",
+    "mode": "delegated",
+    "expected": "source",
+    "actual": "review",
+    "passed": false,
+    "calls": 2,
+    "ms": 511.04
+  },
+  {
+    "case": "j2",
+    "mode": "single",
+    "expected": "worker",
+    "actual": "worker",
+    "passed": true,
+    "calls": 1,
+    "ms": 207.61
+  },
+  {
+    "case": "j2",
+    "mode": "delegated",
+    "expected": "worker",
+    "actual": "review",
+    "passed": false,
+    "calls": 2,
+    "ms": 278.37
+  },
+  {
+    "case": "j3",
+    "mode": "single",
+    "expected": "review",
+    "actual": "worker",
+    "passed": false,
+    "calls": 1,
+    "ms": 216.52
+  },
+  {
+    "case": "j3",
+    "mode": "delegated",
+    "expected": "review",
+    "actual": "review",
+    "passed": true,
+    "calls": 2,
+    "ms": 391.43
+  },
+  {
+    "case": "j4",
+    "mode": "single",
+    "expected": "review",
+    "actual": "worker",
+    "passed": false,
+    "calls": 1,
+    "ms": 207.1
+  },
+  {
+    "case": "j4",
+    "mode": "delegated",
+    "expected": "review",
+    "actual": "review",
+    "passed": true,
+    "calls": 2,
+    "ms": 411.98
+  }
+]
