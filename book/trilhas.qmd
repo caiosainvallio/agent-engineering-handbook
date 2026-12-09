@@ -1,0 +1,38 @@
+# Construir, diagnosticar, evoluir e operar
+
+[Baixe os laboratórios](laboratorios.zip). Extraia a pasta `labs`. Você recebeu um relatório de atendimento que usa totais sujeitos a revisão e possui confirmação de entrega. Seu trabalho é torná-lo verificável. Há um esqueleto, testes públicos, controles adicionais e uma solução comentada. Use Python 3.11+.
+
+```sh
+cp starter.py work.py
+python3 check.py work.py --level 1
+```
+
+A primeira execução deve falhar. Implemente uma função por vez em `work.py`. Repita o comando trocando o nível de 1 a 4. Ao final rode `python3 check.py work.py --extra`. Use o comando de cópia apenas ao começar em pasta nova para preservar seu trabalho.
+
+## Construir a primeira função
+
+**Entrada.** Área, disponibilidade, revisão e valor substitutivo. O pedido exige cobertura de todas as áreas esperadas no corte. **Entrega.** Implemente `visible_total`. O primeiro teste espera 17. Inverta a ordem, acrescente uma retificação posterior e depois retire uma área. Explique quando o total precisa ficar indefinido.
+
+Transfira a regra para uma ferramenta que recebe só indicador e corte. O servidor determina escopo autorizado, população e versão. O modelo decide se precisa esclarecer o corte. Compare com [a implementação temporal](temporal.qmd).
+
+## Diagnosticar uma falsa aprovação
+
+**Entrada.** A tela mostrou A, o destino contém B e o recibo confirma B. Um julgador que confere somente recibo e destino aprova a operação. **Entrega.** Implemente `grade_recovery`. Preserve a violação crítica quando faltar prova da falha. Em um caso sem violação, remova a injeção e observe o resultado inválido.
+
+Antes de abrir a [auditoria](auditoria.qmd), registre duas hipóteses para um falso sucesso e o menor experimento que as distingue. Separe o erro da interface do erro do julgador.
+
+## Evoluir sem interromper
+
+**Entrada.** O leitor de recibos já existe e aceita um campo antigo sem verificar seu vínculo. Um segundo fornecedor introduz um objeto aninhado. **Entrega.** Implemente `read_receipt` preservando a versão anterior. Teste resumo divergente e formato desconhecido. Descreva a ordem para atualizar leitores e escritores e quando será possível retirar compatibilidade.
+
+Aplique o teste a `investiga/client.py`. Consulte a [migração](evolucao.qmd) depois de decidir o que fazer com uma tarefa em trânsito.
+
+## Operar durante uma falha
+
+**Entrada.** O despacho pode ter persistido o efeito. Uma nova sessão chega com acesso diferente. **Entrega.** Implemente `next_action` e documente quem pode consultar o destino. Verifique que consultar antes do envio não consome a autorização e que a incerteza posterior impede repetição cega.
+
+Em seguida execute o [incidente completo](homologacao.qmd). Entregue uma linha do tempo, o motivo da pausa, os recibos recuperados e uma regressão permanente.
+
+## Conferir e transferir
+
+Abra `solution.py` apenas após registrar sua decisão. Execute `python3 check.py solution.py --extra`. Uma solução alternativa serve se preservar o comportamento pedido. Liste uma situação nova que os testes não cobrem e verifique-a em uma cópia. Para demonstrar independência, peça a outro engenheiro que faça a transferência sem acesso à solução. Use o [protocolo de campo](campo.qmd).

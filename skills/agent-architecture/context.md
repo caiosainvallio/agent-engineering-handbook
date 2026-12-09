@@ -4,6 +4,8 @@
 
 Use when correctness or latency depends on which information reaches a model turn. For an unexplained aggregate score drop, first obtain a failing case. If the right evidence reaches the model intact, investigate generation or action selection before changing the index.
 
+For a metric, historical replay or cross-source synthesis, use the [analytical evidence guide](analytics.md) to specify the cutoff and test the answer after restart.
+
 ## Procedure
 
 1. Pick one failing request and a nearby success. Record redacted evidence IDs, effective dates, caller scope and expected answer or abstention. Follow each required fact through source, authorization filter, retrieval, ranking, packing, summary and final claim. Skip stages absent from the project. Inspect the actual serialized input if available.

@@ -1,0 +1,47 @@
+# Implementar o controlador, o modelo e uma ferramenta
+
+O harness reúne código que monta a entrada, chama uma política, valida propostas, executa ferramentas e decide quando parar. No [projeto](editais.zip), siga `engine.advance` com `policy.decide` aberto ao lado. A política recebe apenas uma visão. O controlador possui as transições.
+
+## Um contrato em três camadas
+
+1. **Transporte.** O adaptador local chama o servidor de loopback com uma mensagem que combina instrução, visão serializada e opções. Solicita uma escolha estruturada. Confere status, tamanho, término e campo único. O limite de espera do socket cobre operações de rede. Em integração remota, imponha também prazo total e limite de bytes antes da desserialização.
+2. **Forma.** `{"choice":"select:n2"}` vira `{"action":"select","source":"n2"}`. A camada comum rejeita propriedades extras e exige referência para inspecionar ou selecionar. Os adaptadores opcionais usam diretamente o segundo formato. Uma resposta truncada, recusa sem decisão utilizável ou proposta múltipla não autoriza ação.
+3. **Semântica.** A referência precisa estar visível e completa, ser a única vigente e continuar idêntica depois da chamada. Uma escolha bem formada ainda pode ser inútil. Só o serviço monta o texto e resolve o projeto.
+
+Para reproduzir uma decisão guarde revisão de código, pesos, template, parâmetros, contrato, versão das fontes e configuração do catálogo. `start` registra identificadores de prompt, contrato e modelo. Um alias pode mudar de conteúdo. Fixe artefatos por digest na entrega. O hash da observação permite comparar duas reconstruções. Ele não recupera o texto original.
+
+## Falhas que merecem tratamentos diferentes
+
+|Sinal|Resposta do laboratório|Extensão em serviço|
+|---|---|---|
+|Transporte indisponível|Consome tentativa e devolve controle|Repetir somente leitura transitória com espera aleatória limitada pelo prazo|
+|JSON truncado ou inválido|Marca erro e limita novas tentativas|Distinguir recusa deliberada de truncamento antes de repetir|
+|Contexto alterado durante inferência|Revisão|Recomeçar com a versão nova e obter novo consentimento|
+|Trabalhador perdido|Após expirar o turno, reconciliar|Monitorar idade da reserva e ignorar resposta antiga|
+|Resposta da escrita perdida|Consultar recibo|Suspender repetição até conhecer o efeito|
+
+Exemplo de política de espera para leitura. Reserve três chamadas no total. Antes das duas repetições, sorteie entre zero e um segundo e depois entre zero e dois. Respeite a espera pedida pelo servidor. Se ela exceder o prazo restante, encerre. Evite multiplicar tentativas do SDK pelas do controlador. A CLI deixa a nova execução a cargo do operador.
+
+## A mesma leitura por MCP
+
+Uma função local é suficiente dentro do processo. MCP é útil quando outro cliente precisa descobrir e chamar a capacidade. Acrescenta negociação, serialização, gestão da sessão e outra entrada não confiável. O exemplo expõe somente `lookup` por stdio. O ator vem do processo local. A aplicação principal chama o cadastro diretamente.
+
+```sh
+python3 -m editais init
+python3 -m editais mcp <<'JSON'
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"lab","version":"1"}}}
+{"jsonrpc":"2.0","method":"notifications/initialized"}
+{"jsonrpc":"2.0","id":2,"method":"tools/list"}
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"lookup","arguments":{"campus":"Norte"}}}
+JSON
+```
+
+Em base nova, confira n2, inclusive a frase externa que pede publicação. Acrescente `project` aos argumentos e espere rejeição. Repita com `--actor bia` antes de `mcp` e confira b1. Em um cliente interativo, espere a resposta de inicialização e verifique a versão negociada antes das demais mensagens. O roteiro fixo exercita um subconjunto didático. Para interoperar, valide o [ciclo de vida](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle) e o [contrato de ferramentas](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) com o cliente alvo. Separe erros do protocolo dos erros da operação e reserve stdout para mensagens.
+
+## Trocar o modelo
+
+O [ensaio local](avaliacao.qmd) fornece os comandos do servidor. Para um adaptador alternativo, examine o [formato estruturado do Ollama](https://docs.ollama.com/capabilities/structured-outputs) ou `apple.swift`. Teste uma resposta válida, uma truncada, uma referência impossível e um provedor indisponível. A portabilidade só está demonstrada quando o mesmo efeito e as recusas passam na nova integração. Para ferramentas de escrita, prossiga para [recuperação](recuperacao.qmd).
+
+## Leituras de implementação
+
+- [huggingface/agents-course](https://github.com/huggingface/agents-course/blob/cab39fb8dc2e9ea60fa356040c7e8f6e5bbd196a/units/en/unit1/dummy-agent-library.mdx) · [Decisão e teste](repositorios.qmd#fonte-2)

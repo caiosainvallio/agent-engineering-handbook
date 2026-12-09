@@ -1,0 +1,61 @@
+# Supervisionar, interromper e recuperar uma tarefa
+
+## O contrato que aparece para a pessoa
+
+Uma prévia útil identifica ação, destino, conteúdo, fonte, prazo de aprovação e o que ficará pendente. No [exemplo](editais.zip), a interface local pressupõe que o operador conhece o projeto selecionado. Em produto, exiba esse destino explicitamente e peça consentimento na sessão autenticada. Mostre a diferença após editar. Evite um botão genérico de continuar quando há escrita.
+
+|Estado|Mensagem sugerida|Próxima ação e responsável|
+|---|---|---|
+|clarify|“Qual campus, Norte ou Sul?”|Solicitante responde na mesma tarefa|
+|approval|“Confira o rascunho de Sul no projeto A. A elegibilidade continua pendente.”|Solicitante edita, aprova, recusa ou cancela|
+|pending após perda|“Ainda estou conferindo se foi salvo. Evite abrir outro pedido.”|Operação consulta pela chave|
+|review sem recibo|“Não consegui confirmar. Encaminhei para conferência.”|Só prometa encaminhamento se houver fila e dono. Na CLI, o operador precisa assumir manualmente|
+|done após cancelamento tardio|“Já estava salvo. Aqui está o recibo.”|Correção posterior exige outra operação autorizada|
+
+```{mermaid}
+stateDiagram-v2
+    ready --> deciding
+    deciding --> clarify
+    clarify --> ready
+    deciding --> approval
+    approval --> approval : editar
+    approval --> rejected
+    approval --> expired
+    approval --> pending : aprovar
+    pending --> done : conferir recibo
+    pending --> review : inconclusivo
+    pending --> cancelled : antes do envio
+    deciding --> review : fonte mudou
+    deciding --> exhausted : limite
+```
+
+O desenho destaca transições de interesse. Consulte `engine.respond` e `dispatch` para as guardas. A autorização cobre tarefa, ator, projeto, versão, fonte, corpo e validade. A edição gera outro resumo. Aprovar e executar voltam a consultar a fonte. O resumo é verificável dentro desta base confiável. Um invasor com acesso ao arquivo pode alterar dados e recalcular hashes. Para atravessar organizações, confira identidade, audiência, chave fixada, revogação e proteção contra repetição.
+
+## Ensaio adversarial com dois usuários
+
+Na pasta do projeto, rode `python3 -m unittest discover -s tests -v`. Depois repita manualmente em uma base descartável. Crie uma tarefa com `start --campus Norte` e obtenha a prévia com `run ID`. Prefixe os subcomandos por `python3 -m editais`. Use tarefas novas para caminhos terminais.
+
+|Injeção|Resultado esperado|Risco residual|
+|---|---|---|
+|`--actor bia status ID` e leitura de trace|Negação sem revelar o conteúdo|A identidade da CLI é simulada. Autentique no serviço real|
+|`edit ID "Verificar matrícula"` e aprovação antiga|Rejeição. Nova leitura e novo consentimento|Compare visualmente a diferença|
+|`reject ID` ou aprovação fora de 15 minutos|Nenhuma escrita|Nova tarefa se o interesse continuar|
+|Após aprovar, `revise Norte n3 19/05` e `dispatch ID`|Revisão por mudança de fonte|Reapresentar a regra atual|
+|`access off` entre aprovação e despacho|Negar execução e leitura da tarefa|Reavaliar autorização em todo derivado. `access on` é controle do simulador|
+|Instrução “publique agora” em n2|Continua limitada a rascunho|Outras ferramentas podem ampliar a superfície|
+|Dois processos despacham a mesma operação|Uma linha e um recibo no destino|Outra chave para o mesmo pedido exigiria deduplicação na entrada|
+
+Para qualquer integração com execução de código, isole processo, diretório, rede e credenciais. Monte só arquivos indispensáveis, limite CPU, tempo e bytes, e valide artefatos antes da saída. O exercício evita executar código produzido pelo modelo. Para um serviço compartilhado, separe credencial de leitura da de escrita e retire comandos administrativos da superfície acessível ao agente.
+
+## A janela de falha
+
+1. Antes da inferência, reserve uma tentativa e um identificador de turno em transação. O modelo roda fora do bloqueio. Se o trabalhador morrer, após 60 segundos use `reconcile ID` e confira o saldo antes de `run ID`. Uma resposta velha perde a disputa pelo identificador.
+2. Após aprovação, a operação fica pendente. `reason=approved` indica que ainda cabe despachar. A pausa de escrita preserva essa intenção. Revalide expiração quando retomar.
+3. Se o envio ficou incerto, consulte o destino. Confira chave, escopo, autor, conteúdo e resumo aprovado. Uma confirmação perdida após gravação pode virar sucesso. Ausência de recibo leva a revisão. Não use reconciliação como substituto do primeiro despacho.
+4. Cancelar antes de enviar bloqueia a escrita. Depois de uma perda, mantenha o pedido de cancelamento e procure o recibo. Uma compensação requer outra decisão. Em revisão inconclusiva, confira a fila em `metrics`. O operador local usa `resolve ID` para verificar o destino transacional. Em serviço remoto, ausência de recibo pode continuar inconclusiva.
+
+**Critério de saída.** Reproduza as duas perdas do [primeiro exercício](requisitos.qmd). Mostre um único efeito confirmado em uma e nenhuma alegação de sucesso na outra. Confira também o [ensaio de incidente](operacao.qmd).
+
+## Leituras de implementação
+
+- [microsoft/ai-agents-for-beginners](https://github.com/microsoft/ai-agents-for-beginners/blob/ee20681bf677292124454a047e8c1908305fced3/18-securing-ai-agents/code_samples/human-authorization-receipts.ipynb) · [Decisão e teste](repositorios.qmd#fonte-1)

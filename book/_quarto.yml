@@ -4,6 +4,9 @@ project:
   resources:
     - kits/agent-architecture.zip
     - kits/agent-evals.zip
+    - editais.zip
+    - investiga.zip
+    - laboratorios.zip
     - lab.py
     - experimentos.js
     - orcamento.js
@@ -19,44 +22,71 @@ book:
   chapters:
     - index.qmd
     - temas.qmd
-    - part: "Padrões de workflow"
+    - part: "Fundamentos e engenharia de requisitos"
       chapters:
+        - requisitos.qmd
+        - investigacao.qmd
         - fundamentos.qmd
-        - workflows.qmd
-        - frameworks.qmd
-    - part: "Padrões de agentes"
+    - part: "Arquitetura de software agêntico"
       chapters:
+        - sistema.qmd
+        - evolucao.qmd
         - arquiteturas.qmd
-        - padroes.qmd
-        - tools.qmd
-        - equipes.qmd
-        - codigo.qmd
-    - part: "Gestão de contexto e memória"
+        - frameworks.qmd
+    - part: "Padrões de agentes e orquestração"
       chapters:
+        - politicas.qmd
+        - decisoes.qmd
+        - workflows.qmd
+        - padroes.qmd
+        - equipes.qmd
+    - part: "Harness engineering, ferramentas e execução"
+      chapters:
+        - execucao.qmd
+        - provedor.qmd
+        - tools.qmd
+        - codigo.qmd
+    - part: "Contexto, conhecimento e memória"
+      chapters:
+        - evidencia.qmd
+        - temporal.qmd
         - contexto.qmd
         - inferencia.qmd
         - rag.qmd
         - memoria.qmd
-    - part: "Riscos e segurança"
+    - part: "Segurança, confiabilidade e supervisão humana"
       chapters:
+        - recuperacao.qmd
+        - autoridade.qmd
         - riscos.qmd
         - seguranca.qmd
-    - part: "Dados, avaliação e otimização"
+    - part: "Avaliação, experimentação e otimização"
       chapters:
+        - avaliacao.qmd
+        - auditoria.qmd
         - andrew-ng.qmd
-        - dados.qmd
-        - curadoria.qmd
         - benchmarks.qmd
         - juizes.qmd
         - terminal-bench.qmd
+        - dados.qmd
+        - curadoria.qmd
         - otimizacao.qmd
-    - part: "Oficina e consulta"
-      chapters:
         - laboratorio.qmd
-        - pratica.qmd
-        - glossario.qmd
-        - mapa.qmd
-        - referencias.qmd
+    - part: "Implantação, observabilidade e operação"
+      chapters:
+        - operacao.qmd
+        - homologacao.qmd
+        - telemetria.qmd
+  appendices:
+    - trilhas.qmd
+    - pratica.qmd
+    - campo.qmd
+    - ai-engineer.qmd
+    - palestras.qmd
+    - repositorios.qmd
+    - glossario.qmd
+    - mapa.qmd
+    - referencias.qmd
 format:
   html:
     theme: [default, tema.scss]

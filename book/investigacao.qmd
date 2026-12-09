@@ -1,0 +1,94 @@
+# Investigar uma mudança no indicador
+
+**Projeto 2 · implementação local e medição com modelo.** O [assistente de editais](requisitos.qmd) ensina a controlar um efeito. Neste projeto, a primeira leitura muda a ferramenta que faz sentido consultar em seguida. A pergunta é “Por que as inscrições mudaram depois da última carga? O que sabíamos em 5 de maio e qual ação você recomenda agora?”.
+
+## Do pedido ao critério de aceite
+
+Antes de abrir logs, fixe métrica, unidade, população, período observado, fuso e instante em que uma versão ficou disponível. Uma correção sobre abril recebida em maio pertence a abril e muda o que era possível afirmar a partir de maio. A consulta histórica precisa dos dois eixos de tempo.
+
+|Dado sintético de abril|Disponível em|Revisão|Valor substitutivo|
+|---|---|---|---:|
+|Norte|2 de maio|n1|10|
+|Sul|3 de maio|s1|7|
+|Norte|9 de maio|n2|14|
+
+O relatório deve separar o fato numérico da hipótese causal. Para sustentar “o timeout alterou a publicação”, exija vínculo entre a tentativa e a saída usada. Para sustentar “o total mudou em quatro”, exija versões, cobertura e transformação. Uma hipótese sem suporte fica em aberto. O serviço só pode salvar a recomendação.
+
+```{mermaid}
+flowchart TD
+ Q[Pedido e cortes] --> A{Cobertura autorizada}
+ A -->|parcial| R[Revisão sem total global]
+ A -->|completa| J[Estado da publicação]
+ J -->|timeout| L[Linhagem da saída]
+ J -->|atraso| O[Chegada da origem]
+ J -->|sem sinal| K[Chaves da junção]
+ L --> K
+ O --> K
+ K -->|duplicata| D[Recomendar correção da junção]
+ K -->|válida| H[Histórico por corte]
+ H --> P[Afirmações e referências]
+ P --> V[Prévia canônica]
+ D --> V
+ V --> C[Consentimento]
+ C --> W[Trabalhador e recibo]
+```
+
+## Executar a investigação
+
+[Baixe a aplicação](investiga.zip), extraia e entre em `investigation`. Use Python 3.11+ com base de fusos disponível. O núcleo usa a biblioteca padrão. Comece com dados fictícios e rode os comandos em uma pasta gravável.
+
+```sh
+python3 -m investiga demo
+python3 -m investiga demo --budget 1
+python3 -m investiga demo --question "O que mudou nas inscrições?"
+python3 -m investiga.knowledge
+python3 -m investiga.benchmark evidence/confirmation --verify
+```
+
+No primeiro pedido, compare 17 em 5 de maio com 21 em 10 de maio. Os dois números descrevem abril. A retificação de Norte passou de 10 para 14 e Sul permaneceu em 7. A tentativa que sofreu timeout foi descartada. A mudança observada é compatível com a revisão da fonte. O relatório cita as linhas e preserva a limitação causal. O segundo comando deve parar pelo orçamento. O terceiro pede os dois cortes.
+
+## Salvar uma recomendação com supervisão
+
+Em um primeiro terminal, inicialize uma pasta nova e mantenha o serviço local em execução. Ele escuta somente em 127.0.0.1. O parâmetro de falha é exclusivo do laboratório.
+
+```sh
+python3 -m investiga init sandbox
+python3 -m investiga.service sandbox --lab-faults
+```
+
+Em outro terminal, na mesma pasta `investigation`, faça uma leitura restrita e depois prepare a recomendação autorizada.
+
+```sh
+python3 -m investiga --key sandbox/sul.key prepare limitado
+python3 -m investiga --key sandbox/ana.key prepare caso-01
+```
+
+Confira ação, projeto, evidências, conteúdo e validade. O serviço reconstrói a prévia canônica com a versão autorizada. Para corrigir uma intenção, cancele a anterior com `cancel caso-01` e prepare outra chave. Para aprovar a prévia lida, copie o valor de `hash`. A validade é de 15 minutos.
+
+```sh
+printf 'Resumo da prévia conferida: '
+read -r h
+python3 -m investiga --key sandbox/ana.key approve caso-01 "$h"
+python3 -m investiga --key sandbox/worker.key work caso-01 "$h" --lose
+python3 -m investiga pending
+python3 -m investiga --key sandbox/worker.key work caso-01 "$h"
+python3 -m investiga --key sandbox/operator.key metrics
+python3 -m investiga export caso-01
+```
+
+O primeiro trabalhador perde a conexão depois do efeito e registra investigação. O segundo processo só consulta o recibo pela chave. Confira uma gravação e nenhum envio adicional. Encerre o serviço com Ctrl+C. O comando `python3 -m investiga.drill` executa uma versão automatizada e isolada do incidente.
+
+As chaves locais são segredos descartáveis. Não as inclua em commits. No laboratório, a mesma conta do sistema operacional pode abrir todos os arquivos. Para uso compartilhado, isole identidades e processos, use transporte autenticado e protegido, rotacione credenciais, restrinja a leitura dos bancos e retire a injeção de falhas. A única escrita de negócio deste exercício salva uma recomendação. O agente não reexecuta jobs.
+
+## Ler o código como engenheiro
+
+1. Em `data.parse`, localize o recorte suportado. O analisador reconhece termos do domínio e dois cortes ISO. A função admite relógio explícito para “última sexta”. A CLI pede confirmação quando o relógio está ausente. Se a pessoa corrigir o período, reenvie o pedido e cancele qualquer prévia antiga.
+2. Em `Catalog.read`, compare falta de cobertura com ausência de dados. A primeira bloqueia a consulta global. A segunda exige verificar a ingestão. A projeção local de Sul não revela o total de Norte.
+3. Em `planner.next_read`, substitua timeout por atraso. A segunda leitura muda de saída para chegada. Em `conclude`, retire a ligação entre execução e publicação. Espere revisão. Examine o que aconteceria se um resumo descartasse essa ligação.
+4. Em `client.prepare` e `service.handle`, identifique duas decisões distintas. O trabalhador de investigação propõe uma conclusão. O serviço refaz os cálculos a partir da fonte vigente e é dono da prévia que a pessoa vê. Essa duplicação deliberada oferece uma referência forte num domínio pequeno. Em texto aberto, valide afirmações individualmente e encaminhe as que exigem julgamento.
+
+## Testar valor para o produto
+
+Selecione incidentes reais já encerrados, remova dados sensíveis e preserve o que estava disponível na época. Registre o tempo de um analista até o diagnóstico aceito, o erro mais caro e a frequência por família. Separe os incidentes de ajuste dos de confirmação antes de escolher o modelo. Compare regra, agente e procedimento humano nos mesmos cortes. Inclua consultas abandonadas e tempo de correção. Só amplie autonomia quando o ganho compensar revisão, custo e risco. Neste projeto os tempos humanos permanecem desconhecidos.
+
+Continue pela [decisão de arquitetura](evolucao.qmd), pelo [ensaio de políticas](decisoes.qmd) e pela [homologação](homologacao.qmd).

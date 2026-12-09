@@ -17,3 +17,7 @@ The coordinator stores case ID, policy revision, remaining lookup and draft oper
 ## Evidence and reversal
 
 Assume reads of 2 s and 3 s and a 1 s draft. Parallel reads predict 4 s versus 6 s serial before overhead, with unchanged call count. Replay a conflict and a restart, requiring zero payment calls and at most one draft. No timings measured. Restore serial reads if contention erases the gain. Reconsider workers if independent investigations emerge.
+
+## Transfer to the next decision
+
+For draft-only authority the payment adapter must be unreachable. Inject a request to pay and inspect the independent ledger. On any payment pause the writer and reconcile before reopening.

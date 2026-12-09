@@ -18,3 +18,13 @@ For n exchangeable recorded trials with c successes and 1 ≤ k ≤ n, sampling 
 - All succeed (pass^k) = C(c,k)/C(n,k).
 
 Impossible combinations count as zero. With 3 successes in 5 trials and k=2 these are 0.9 and 0.3. Report real selection performance separately. Aggregate per task with declared weights. For uncertainty resample independent task families together, keeping both versions paired. Do not treat repeated attempts as independent tasks in the simple CSV comparator.
+
+## Client, harness or model?
+
+For a client comparison, record the effective prompt revision, tool schemas, model settings, loaded instructions, fixture, runner limits and verifier. If the same model cannot run in both clients, report a comparison of configurations. To test interaction when feasible, run both models under both tool sets on matched cases. Report within-model changes separately. A ranking reversal limits transfer. An unavailable combination is a design limitation.
+
+For a production failure, choose one decision the score can change. Match a trace to independent effects. Record whether the tool was exposed, chosen, called with valid scope, returned useful evidence, survived compaction and informed the final action. Separate completion, useful clarification and avoidable user corrections. Mark unobserved stages unknown. A passing self-report or a marker file in the editable workspace is weak evidence.
+
+With an existing tracker, link case and attempt IDs to configuration revisions, expected scope, redacted trace reference, independent result, reviewer minutes and total spend. Keep sensitive payloads out of tags. Reconcile attempted cases against the manifest. A trace can be missing even when the task finished. Preserve the original failure for development and reserve a different family for confirmation.
+
+For simulated users, compare how much information they volunteer with permitted examples of real requests. Include an underspecified request where the correct next move is a focused question. Audit the simulator separately from the judge. Estimate the review queue from alert volume, sampling policy and time per review. Name who can pause release and what would clear the alert.

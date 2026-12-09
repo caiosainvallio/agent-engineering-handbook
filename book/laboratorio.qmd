@@ -1,5 +1,7 @@
 # Laboratório de confiabilidade
 
+**No projeto de referência.** Leve o critério do exercício para o verificador externo do projeto. [Abrir o roteiro](avaliacao.qmd) · [Código e testes](editais.zip)
+
 ## Um verificador em cinco casos
 
 [Baixe o laboratório em Python](lab.py) e execute `python3 lab.py` com Python 3.11 ou posterior. O exemplo usa apenas a biblioteca padrão e dados sintéticos. O pedido é devolver, uma vez por campus, a maior revisão inteira disponível. A ordem é livre.

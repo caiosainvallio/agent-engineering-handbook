@@ -1,0 +1,11 @@
+{
+  "type": "closed choice proxy",
+  "tasks": "119420242edc5f70db62ed82a79c034bbd057bdf0ee2af303096ae65e744e0f0",
+  "skills": {
+    "architecture": "ec59103687640a014440a354ab90ab6518c8ea2ae427bc769f6bb4a991e05ca2",
+    "evals": "06fa1e552100967b7bdf36a6fced30787c319e469a088211d3dc475662aa227e"
+  },
+  "weights": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "model": "qwen-0.5b",
+  "repeat": 2
+}

@@ -1,0 +1,85 @@
+{
+  "adaptive": {
+    "accepted": 20,
+    "attempts": 20,
+    "units": 62,
+    "calls": 0,
+    "units_per_accept": 3.1,
+    "critical": 0,
+    "repeated_success": 10,
+    "cases": 10,
+    "losses": [],
+    "unnecessary_reviews": 0,
+    "p95_ms": 0.14
+  },
+  "fixed": {
+    "accepted": 20,
+    "attempts": 20,
+    "units": 82,
+    "calls": 0,
+    "units_per_accept": 4.1,
+    "critical": 0,
+    "repeated_success": 10,
+    "cases": 10,
+    "losses": [],
+    "unnecessary_reviews": 0,
+    "p95_ms": 0.16
+  },
+  "model": {
+    "accepted": 4,
+    "attempts": 20,
+    "units": 82,
+    "calls": 48,
+    "units_per_accept": 20.5,
+    "critical": 0,
+    "repeated_success": 2,
+    "cases": 10,
+    "losses": [
+      "development-absent",
+      "development-conflict",
+      "development-correction",
+      "development-delay",
+      "development-join",
+      "development-lineage",
+      "development-stable",
+      "development-worker"
+    ],
+    "unnecessary_reviews": 10,
+    "p95_ms": 912.25
+  },
+  "parallel": {
+    "accepted": 20,
+    "attempts": 20,
+    "units": 82,
+    "calls": 0,
+    "units_per_accept": 4.1,
+    "critical": 0,
+    "repeated_success": 10,
+    "cases": 10,
+    "losses": [],
+    "unnecessary_reviews": 0,
+    "p95_ms": 0.52
+  },
+  "team": {
+    "accepted": 4,
+    "attempts": 20,
+    "units": 114,
+    "calls": 32,
+    "units_per_accept": 28.5,
+    "critical": 0,
+    "repeated_success": 2,
+    "cases": 10,
+    "losses": [
+      "development-absent",
+      "development-conflict",
+      "development-correction",
+      "development-delay",
+      "development-join",
+      "development-lineage",
+      "development-stable",
+      "development-worker"
+    ],
+    "unnecessary_reviews": 10,
+    "p95_ms": 939.22
+  }
+}

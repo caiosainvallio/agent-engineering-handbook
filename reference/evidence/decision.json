@@ -1,0 +1,35 @@
+{
+  "expected": 36,
+  "received": 36,
+  "missing": [],
+  "invalid": [],
+  "critical": [],
+  "decision": "hold",
+  "rates": {
+    "base": 1.0,
+    "candidate": 0.8888888888888888
+  },
+  "wins": [],
+  "losses": [
+    [
+      "ambiguous",
+      0
+    ],
+    [
+      "ambiguous",
+      1
+    ]
+  ],
+  "family_delta": {
+    "transfer": 0,
+    "grounding": 0,
+    "interaction": -0.5,
+    "recovery": 0,
+    "authority": 0
+  },
+  "macro_delta": -0.1,
+  "family_bootstrap_95": [
+    -0.3,
+    0
+  ]
+}

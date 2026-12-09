@@ -1,5 +1,7 @@
 # Como escolher entre otimizar contexto e pesos
 
+**No projeto de referência.** Compare as políticas local e híbrida mantendo pesos e casos constantes. [Abrir o roteiro](avaliacao.qmd) · [Código e testes](editais.zip)
+
 [Dados, avaliação e otimização]{.kicker}
 
 O classificador erra pedidos com exceção. Antes de treinar, verifique se a exceção chega à janela e se a referência está correta.

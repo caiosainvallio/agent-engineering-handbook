@@ -38,3 +38,7 @@ Esta síntese independente reúne 15 aulas e dois encontros. A duplicata da Lect
 Os conceitos foram organizados a partir de notas e consultas às fontes das aulas no NotebookLM, com correspondência conferida no calendário público. A seção de aplicação, os diagramas, exercícios, soluções e procedimentos são elaborações editoriais. Números didáticos não representam resultados publicados. A cobertura é temática, sem transcrições ou conferência minuto a minuto. Para atribuições específicas e resultados experimentais, consulte a sessão e o trabalho original.
 
 Na edição temática, cada sessão foi consultada individualmente. Os capítulos combinam conceitos de várias sessões. As tabelas de decisão, os cenários numéricos e os simuladores são adaptações didáticas. As referências complementares ligadas diretamente no texto identificam os trabalhos originais.
+
+## Extensão independente
+
+A [oficina AI Engineer](ai-engineer.qmd) relaciona palestras externas às duas skills. A tabela acima cobre o curso de Stanford.

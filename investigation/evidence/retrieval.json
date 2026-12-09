@@ -1,0 +1,25 @@
+{
+  "top_two": {
+    "exact": [
+      "glossary"
+    ],
+    "aliases": [
+      "glossary",
+      "metric"
+    ],
+    "lsa": [
+      "glossary",
+      "metric"
+    ]
+  },
+  "before": [
+    17,
+    21
+  ],
+  "after": [
+    17,
+    23
+  ],
+  "withdrawn": true,
+  "revoked": true
+}

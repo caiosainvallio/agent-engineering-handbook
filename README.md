@@ -4,7 +4,19 @@ Livro em português brasileiro e duas skills portáveis para projetar, avaliar e
 
 [Livro publicado](https://caiosainvallio.github.io/agent-engineering-handbook/) · [Mapa temático desta revisão](book/temas.qmd) · [Correspondência com as aulas](book/mapa.qmd) · [Skills](skills/README.md)
 
-A edição temática organiza o conteúdo por decisões de engenharia. O site acompanha a última publicação manual e pode estar em uma revisão anterior.
+[Segunda revisão, entregas e critérios pendentes](IMPLEMENTACAO.md)
+
+## Projetos desta edição
+
+|Comece aqui|Resultado verificável|
+|---|---|
+|[Editais](reference/README.md)|Aprovação, efeito único, reconciliação e comparação por turno|
+|[Investigação de dados](investigation/README.md)|Cortes históricos, cinco estratégias, serviço local com autorização, trabalhador reiniciável e restauração|
+|[Laboratórios](labs/README.md)|Construir, diagnosticar, migrar e operar com exercícios incompletos e solução|
+|[Avaliar as skills](book/campo.qmd)|Piloto limitado, protocolo em sessões limpas e revisão dos artefatos|
+|[Registro de verificação](VERIFICACAO.md)|Medições, contraprovas e limites desta edição|
+
+A edição local acompanha oito etapas de [construção](book/requisitos.qmd) a [operação](book/operacao.qmd). O [assistente de editais](reference/README.md) roda com Python 3.11+ sem credenciais. Execute `python3 reference/ci.py` para testar. Consulte o [ensaio com modelo real](book/avaliacao.qmd), as [24 fichas de palestras](book/palestras.qmd) e a [análise dos sete repositórios](book/repositorios.qmd). A tabela abaixo é um índice temático complementar. O site acompanha a última publicação manual e pode estar em uma revisão anterior.
 
 |Assunto|Por onde começar|
 |---|---|
@@ -16,16 +28,20 @@ A edição temática organiza o conteúdo por decisões de engenharia. O site ac
 
 O HTML oferece um mapa com ramos expansíveis, diagramas, exercícios comentados e sete experimentos interativos. As simulações usam hipóteses explícitas. Consulte as [referências](book/referencias.qmd) para localizar os estudos e distinguir exemplos didáticos de resultados empíricos.
 
+## Oficina AI Engineer
+
+A [oficina de engenharia de agentes](book/ai-engineer.qmd) aplica 24 palestras ao desenvolvimento de um assistente de editais. O capítulo separa decisões do modelo, garantias do controlador e avaliação do produto. Execute o [controlador simulado](skills/agent-architecture/runtime.md) e o [ensaio de skills](skills/agent-evals/skill-trial.md) com Python local. Exemplos e critérios são adaptações editoriais.
+
 ## Ler e reproduzir
 
-Com Make, Python 3.11+ e Quarto CLI, execute na raiz do repositório. O ambiente de referência usa Python 3.14.3 e Quarto 1.6.40. O build básico usa a biblioteca padrão de Python e os recursos distribuídos com o Quarto.
+Com Make, Python 3.11+ e Quarto CLI, execute na raiz do repositório. O ambiente de referência usa Python 3.14.3 e Quarto 1.6.40. O build básico usa Python, Bash, base de fusos e os recursos do Quarto. Os testes abrem portas efêmeras restritas a loopback. Os modelos, o MLflow e a análise semântica opcional são dispensáveis para o build.
 
 ```sh
 make build
 python3 -m http.server 8000 --bind 127.0.0.1 --directory book/_book
 ```
 
-Abra [o livro local](http://127.0.0.1:8000/). Para editar com atualização automática, use `make preview`. Sem Make, execute em ordem `python3 scripts/check.py`, `python3 -m unittest discover -s tests -v`, `python3 book/lab.py`, `quarto render book` e `python3 scripts/check.py --html`. Para reproduzir a partir do zero, use um checkout limpo. O procedimento reproduz o conteúdo e as verificações. Metadados do HTML podem variar por ambiente.
+Abra [o livro local](http://127.0.0.1:8000/). Para editar com atualização automática, use `make preview`. Sem Make, execute em ordem `python3 scripts/check.py`, `python3 -m unittest discover -s tests -v`, `python3 book/lab.py`, `python3 reference/ci.py`, os testes em `investigation` conforme o Makefile, `python3 labs/check.py labs/solution.py --extra`, `python3 scripts/verify_practice.py`, `quarto render book` e `python3 scripts/check.py --html`. Para reproduzir a partir do zero, use um checkout limpo. O procedimento reproduz o conteúdo e as verificações. Metadados do HTML podem variar por ambiente.
 
 ## Aplicar em um projeto
 
@@ -46,3 +62,7 @@ Copie uma pasta de [skills](skills/README.md) ou baixe seu ZIP na biblioteca do 
 O [workflow](.github/workflows/book.yml) verifica pull requests e mudanças na main e disponibiliza o artefato `handbook-html` quando o build passa. O HTML gerado fica fora do Git. Para ler o artefato, extraia o ZIP e sirva a pasta que contém index.html.
 
 O Pages está configurado para GitHub Actions. Depois da revisão e do merge, uma pessoa autorizada pode executar **Livro e skills** na main com a opção de publicação marcada. A execução informa a URL efetiva. Push e merge sozinhos não publicam.
+
+## Política de referências
+
+Sempre registre em [referências](book/referencias.qmd) cada repositório usado no handbook. Na [análise](book/repositorios.qmd), vincule o arquivo à revisão exata, indique a decisão que ele informa, a adaptação local, o teste correspondente e o que ficou sem validação. Atualize as leituras das skills quando pertinentes. Verifique licença e atribuição antes de reutilizar código.

@@ -1,5 +1,7 @@
 # Análise de erros e julgamento na operação
 
+**No projeto de referência.** Isole a primeira decisão divergente do caso ambiguous em evidence/results.json. [Abrir o roteiro](avaliacao.qmd) · [Código e testes](editais.zip)
+
 [Dados, avaliação e otimização]{.kicker}
 
 Quando vale investir em uma suíte formal? Quando a equipe começa a corrigir uma falha e a reintroduzir outra sem perceber, já há casos concretos para automatizar.

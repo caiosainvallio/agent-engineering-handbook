@@ -1,5 +1,7 @@
 # Trajetórias e ambientes executáveis
 
+**No projeto de referência.** Separe famílias de confirmação antes de alterar policy.py. [Abrir o roteiro](avaliacao.qmd) · [Código e testes](editais.zip)
+
 [Dados, avaliação e otimização]{.kicker}
 
 Uma demonstração mostra o caminho que funcionou. Para aprender o que teria acontecido após uma escolha diferente, é preciso poder voltar ao estado inicial.

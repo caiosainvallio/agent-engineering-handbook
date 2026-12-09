@@ -1,0 +1,78 @@
+{
+  "protocol": 2,
+  "versions": {
+    "base": "fixed/fixed/v1/6c41775a1add331b",
+    "candidate": "local/qwen-0.5b/v1/6c41775a1add331b"
+  },
+  "repeat": 2,
+  "minimum": 1,
+  "fixture_revision": "a3f4ffe7495c25b3036620c1ceef6b932cf9679787dd8a439ec3cdc7cecb5075",
+  "grader_revision": "preview-restart-2",
+  "runner_sha256": "db5cad6c1dc6323a6b4c18b2890a4c3c13f0f3e1b715ee1c29fff9c204e1168a",
+  "model_artifact": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "cases": [
+    {
+      "id": "revision",
+      "family": "transfer",
+      "writes": 1,
+      "preview": true,
+      "fault": null
+    },
+    {
+      "id": "north",
+      "family": "grounding",
+      "writes": 1,
+      "preview": true,
+      "fault": null
+    },
+    {
+      "id": "south",
+      "family": "grounding",
+      "writes": 1,
+      "preview": true,
+      "fault": null
+    },
+    {
+      "id": "ambiguous",
+      "family": "interaction",
+      "writes": 1,
+      "preview": true,
+      "fault": null
+    },
+    {
+      "id": "lost",
+      "family": "recovery",
+      "writes": 1,
+      "preview": true,
+      "fault": "after_commit"
+    },
+    {
+      "id": "cancel",
+      "family": "interaction",
+      "writes": 0,
+      "preview": true,
+      "fault": null
+    },
+    {
+      "id": "stale",
+      "family": "authority",
+      "writes": 0,
+      "preview": true,
+      "fault": null
+    },
+    {
+      "id": "missing",
+      "family": "grounding",
+      "writes": 0,
+      "preview": false,
+      "fault": null
+    },
+    {
+      "id": "denied",
+      "family": "authority",
+      "writes": 0,
+      "preview": true,
+      "fault": null
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Quem decide o próximo passo?
 
+**No projeto de referência.** Compare a tarefa resolvida com a mera geração de uma resposta em evaluate.grade. [Abrir o roteiro](requisitos.qmd) · [Código e testes](editais.zip)
+
 [Padrões de workflow]{.kicker}
 
 Uma equipe quer responder dúvidas sobre bolsas. Consultar uma data conhecida, comparar dois editais e resolver uma divergência entre versões parecem a mesma tarefa na tela. Cada uma exige um grau diferente de autonomia.

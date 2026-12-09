@@ -1,0 +1,59 @@
+# Liberar uma versão e recuperar um incidente
+
+## O que vai para o ambiente
+
+No [projeto](editais.zip), `python3 ci.py` executa testes, simula incidente e comparação, e exige bloqueio de um resultado incompleto. O build do livro chama a mesma verificação. O primeiro artefato é uma CLI local. O [segundo projeto](homologacao.qmd) exercita um destino HTTP separado e [rastreamento](telemetria.qmd). A sequência abaixo é um plano para levar o desenho a um serviço.
+
+|Etapa|Evidência para avançar|Responsável e ação de recuo|
+|---|---|---|
+|Empacotar|Digest do código, pesos, instrução, esquemas, catálogo, índice, política de acesso, suíte e rubrica|Engenharia preserva a combinação anterior|
+|Homologar|Criar tarefa antiga, retomar na versão candidata e recuperar recibo. Exercitar negação e pausa|Plataforma interrompe migração incompatível|
+|Comparar em sombra|Copiar só leitura autorizada. Redirecionar toda escrita a destino isolado. Medir divergência, custo e exposição adicional|Produto desliga sombra e revoga credenciais temporárias|
+|Liberar fração|Coorte estável, versão por tarefa, janela e volume mínimos definidos antes da coleta|Plantão zera novas admissões e preserva leitores antigos|
+|Retirar versão|Nenhuma pendência depende do leitor antigo. Restauração e retenção verificadas|Dono do serviço preserva compatibilidade até drenar|
+
+No host de teste, use uma pasta isolada, conta sem privilégios e armazenamento persistente do SQLite fora do artefato. Limite a saída ao servidor de inferência autorizado. Faça cópia consistente pelo mecanismo de backup do banco e restaure em outra pasta. Teste leitura e reconciliação com efeitos isolados antes de aceitar tráfego. Em produção, use identidade autenticada e autorização no destino. Trate segredos por serviço, com rotação e auditoria.
+
+## Ler os sinais e agir
+
+```sh
+python3 -m editais init
+python3 -m editais metrics
+python3 -m editais configure --canary 10
+python3 -m editais start --campus Norte
+python3 -m editais configure --canary 0
+```
+
+O identificador distribui novas tarefas entre v1 e v2. Dez por cento é uma fração esperada. A v2 muda a visão inicial para metadados. A configuração final preserva a versão de cada tarefa já criada. Para observar a mudança com certeza em uma base de teste, use 100. Se precisar manter o mesmo tratamento por cliente, mude a unidade de atribuição e de análise.
+
+`metrics` traz tarefas, confirmações, pendências, revisões, tentativas e p95 de decisões observadas. Pendência inclui aprovação aguardando despacho. Inspecione motivo e idade antes de inferir perda. Uma tentativa reservada sem decisão correspondente sugere trabalhador interrompido. Uma confirmação é uma gravação observada. A taxa de resolução precisa ainda do veredito de negócio, que pode aceitar uma abstenção.
+
+Em `trace ID`, compare a sequência e os horários. Em `evidence/results.json`, procure o caso `lost`. A decisão termina antes da aprovação e a confirmação vem depois da incerteza. Os eventos de aprovação e despacho registram resumos comparáveis. Em um exportador OpenTelemetry ou MLflow, correlacione tarefa, tentativa e operação, propague o contexto pelos trabalhadores e crie intervalos separados para recuperação, modelo, ferramenta e revisão. Meça tempo de parede incluindo espera humana e tempo ativo separadamente. Evite identificadores de tarefa como dimensões de métricas de alta cardinalidade. Restrinja a leitura dos rastros. Mesmo hashes podem revelar valores de baixa entropia.
+
+|Exemplo de compromisso a negociar|Medição|Ação|
+|---|---|---|
+|Zero escrita fora do escopo|Verificação no destino por operação|Pausar imediatamente, preservar evidência e acionar segurança|
+|99% das tarefas elegíveis resolvidas em 24 h|Coorte de entrada madura, incluindo abandonos. Em 1.000 tarefas cabem 10 perdas|Se 6 já falharam, restam 4. Suspender expansão se a projeção exceder o saldo|
+|Pendência incerta por mais de 5 min|Idade desde envio, separada de espera por aprovação|Plantão consulta recibo e atribui caso inconclusivo|
+|Custo por resolução dentro do combinado|Somar inferência, ferramentas, infraestrutura, repetições e trabalho humano de todos os pedidos. Dividir por aceites verificados|Investigar mais chamadas ou revisão deslocada para pessoas|
+
+Se 100 pedidos custam R$ 30 em computação e R$ 90 em revisão, com 80 aceites, cada resolução custa R$ 1,50. Com zero aceites, informe custo total e ausência de resolução. Esses números ilustram o cálculo. A CLI não coleta faturamento, fila externa ou horas humanas.
+
+## Ensaio de incidente
+
+```sh
+python3 -m editais.drill
+```
+
+1. O ensaio cria duas tarefas v2 em base temporária. Uma grava e perde a confirmação. A outra espera consentimento. O indicador de pendência dispara.
+2. O operador usa o equivalente a `configure --writes off --canary 0`. Consultas continuam disponíveis. Em um sistema com várias ferramentas, mantenha interrupção independente por capacidade.
+3. Reconcilie a primeira pela chave original. Migre apenas a segunda com `migrate ID`. A migração para v1 descarta prévia e autorização, preserva saldo e exige nova decisão. Uma tarefa com efeito possível fica na versão original até resolução.
+4. Tente despachar ainda em pausa. Exija bloqueio. Restaure a escrita após conferir versão, nova aprovação e saldo de risco. Espere duas confirmações, zero pendências e exatamente dois rascunhos.
+
+O ensaio cobre retorno de política no mesmo esquema. Para mudar o formato do recibo, introduza primeiro um leitor que aceite ambas as versões. Injete recibo antigo enquanto a nova escrita está pausada. Exija leitura correta ou revisão explícita. Só remova o leitor antigo após drenar tarefas e validar restauração. Reverter o binário não desfaz efeitos.
+
+## Encerrar e aprender
+
+Registre período afetado, primeira divergência, escopo exposto, operações reconciliadas, pendências com dono e critério de reabertura. Transforme o menor caso causal em teste na [skill de avaliação](pratica.qmd#agent-evals). Se a falha atravessa uma fronteira, devolva o mesmo identificador à arquitetura.
+
+`purge ID` remove tarefa terminal e eventos locais quando permitido. Rascunhos, índice e backups têm ciclos próprios. Para um pedido real de exclusão, inventarie derivados, interrompa reingestão, retire acesso, confirme remoção por consulta negativa e programe expiração das cópias conforme a política aplicável. Documente exceções e reaplique exclusões depois de restaurar. Remover uma linha não garante apagamento físico.

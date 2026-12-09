@@ -14,6 +14,10 @@ def resolver(linhas):
 def avaliar(saida):
     # Oráculo independente para a fixture fixa. Exige uma linha por campus.
     esperado = {"Norte": 3, "Sul": 2}
+    if (not isinstance(saida, (list, tuple))
+            or any(not isinstance(row, (list, tuple)) or len(row) != 2
+                   or type(row[0]) is not str for row in saida)):
+        return False
     return (len(saida) == len(esperado)
             and all(type(v) is int and esperado.get(c) == v for c, v in saida)
             and len(dict(saida)) == len(esperado))

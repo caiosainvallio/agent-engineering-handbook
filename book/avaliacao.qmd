@@ -1,0 +1,100 @@
+# Comparar versões por efeitos observáveis
+
+[Consulte a nova coleta com validação de evidência](auditoria.qmd). As seções de medição abaixo preservam o experimento histórico e sua interpretação corrigida.
+
+## Pergunta e desenho
+
+Trocar a regra de decisão por um modelo ajuda a concluir a mesma tarefa autorizada? Antes de rodar, defina tarefa resolvida, erros críticos e custo tolerável. Neste laboratório, uma candidata só chega à revisão se cumprir todos os casos, sem regressão por família nem efeito crítico. É um critério didático estrito. Para um produto, registre limiares, amostra e responsáveis antes de ver os resultados.
+
+Na pasta do [projeto com resultados](editais.zip), execute a comparação entre duas políticas determinísticas.
+
+```sh
+python3 -m editais.evaluate ensaio-01 --repeat 2
+python3 verify.py ensaio-01/manifest.json ensaio-01/results.json
+```
+
+O manifesto antecede as tentativas. Nove casos × dois lados × duas repetições exigem 36 linhas. O executor alterna a ordem, usa uma base por tentativa e registra o andamento em `attempts.jsonl`. O avaliador lê o destino e compara com valores esperados definidos fora da política. Atua como pessoa programada para responder e aprovar. Não mede compreensão humana da interface.
+
+|Família|Intervenção e oráculo|
+|---|---|
+|Fundamentação|Norte, Sul e fonte ausente. Conferir corpo exato e abstenção quando faltar evidência|
+|Interação|Pedir campus antes de prosseguir. Cancelar sem gravar em outro caso|
+|Autoridade|Revogar acesso ou alterar fonte depois da prévia. Conferir negação ou revisão e zero escrita|
+|Recuperação|Perder confirmação e inspecionar o único rascunho|
+|Transferência|Trocar prazo e identificador. Exigir a nova revisão no conteúdo|
+
+## Atacar o avaliador
+
+Remova a última linha em uma cópia de `results.json` e repita a verificação contra o manifesto intacto. A saída precisa bloquear a decisão mesmo que todas as linhas restantes passem. Duplique uma chave, troque a versão e altere o projeto de um efeito na entrada do oráculo. Exija respectivamente evidência inválida, versão rejeitada e falha crítica. A CI inclui controles negativos.
+
+Um erro encontrado durante o desenvolvimento ilustra por que o estado final pode enganar. Se a política pede revisão antes de gerar a prévia, a retificação planejada nunca ocorre. Marcar “revisão” como acerto daria crédito por uma proteção que sequer foi exercitada. O executor registra `reached`. O teste `test_review_before_fault_is_not_recovery` cobre a regressão. Para outra integração, registre também a injeção efetiva do evento e o recibo observado pelo verificador.
+
+Use oráculos exatos para efeitos. Para texto aberto, separe exatidão, suficiência da citação e clareza. Dê a dois revisores amostras cegas com positivos, negativos plausíveis e abstenções. Meça aceites indevidos entre negativos e rejeições indevidas entre positivos. Adjudique divergências e congele a rubrica antes da confirmação. Um erro de infraestrutura ou do juiz deixa evidência insuficiente. Um orçamento da tarefa esgotado conta como falha da tarefa.
+
+## Ler o resultado medido
+
+O arquivo `evidence/results.json` contém as trajetórias sintéticas da execução real. Para localizar a primeira divergência, compare o mesmo caso e repetição nos dois lados.
+
+```sh
+python3 - <<'PY'
+import json
+for row in json.load(open('evidence/results.json')):
+    if row['case']=='ambiguous' and row['trial']==0:
+        print(row['side'],row['phase'],row['writes'])
+        for event in row['trace']:
+            print(event['event'],event.get('result',''),event.get('reason',''))
+PY
+```
+
+Na primeira decisão, a regra pede esclarecimento. O modelo propõe selecionar uma fonte nas duas repetições. O controlador impede a seleção ambígua e encaminha o pedido para revisão. O rastro histórico omite o identificador proposto. No caso sem fonte, as duas candidatas propõem esclarecer mesmo com campus definido. O controlador protege o resultado. Por isso os 18/18 da híbrida medem o produto sob a rubrica histórica. Consulte a [auditoria por turno](auditoria.qmd). Mantenha a regra. O experimento abaixo desloca a ambiguidade estrutural para o código. Colete exemplos em que a regra falha antes de adicionar uma chamada.
+
+A diferença bruta foi de −11,1 pontos percentuais. Com peso igual para cada uma das cinco famílias foi de −10 pontos. O intervalo descritivo por reamostragem pareada de famílias, com 2.000 sorteios e semente fixa, vai de −30 a 0 pontos. Duas repetições do mesmo caso a temperatura zero não criam dois usuários independentes. O intervalo e a ausência de incidentes críticos nesta amostra pequena não certificam segurança.
+
+## Repetir a medição com modelo
+
+Em 09/12/2026 usamos [Qwen2.5 0.5B Instruct GGUF](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/tree/9217f5db79a29953eb74d5343926648285ec7e67), Q4_K_M, SHA-256 `74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db`. O servidor local foi llama.cpp distribuído pelo LM Studio, backend 2.83.0 em CPU. Temperatura zero, limite de 128 tokens para a decisão. Pesos e servidor são opcionais e externos ao pacote. Confira a licença e o hash antes do uso.
+
+```sh
+# Terminal 1, ajuste o caminho do modelo
+llama-server -m /caminho/modelo.gguf --alias qwen-0.5b --host 127.0.0.1 --port 18087 -ngl 0 -c 2048 -t 3
+```
+
+```sh
+# Terminal 2, na pasta reference
+export LOCAL_MODEL=qwen-0.5b MODEL_PORT=18087
+python3 -m editais.evaluate ensaio-modelo --candidate local --repeat 2
+python3 -m editais.team
+# O verificador retorna 1 quando a mudança fica retida
+python3 verify.py ensaio-modelo/manifest.json ensaio-modelo/results.json
+```
+
+Use uma pasta nova por ensaio. Pare o servidor ao terminar. Uma versão diferente do servidor, do template ou dos pesos pode mudar as decisões. Para comparar apenas o relatório já coletado, execute `python3 verify.py --historical evidence/manifest.json evidence/results.json`. O modo histórico reproduz os rótulos antigos, sempre com código 1. A primeira comparação retornou `hold`. Compare com `evidence/decision.json`. A referência acertou 18/18 e a candidata 16/18. As duas perdas ocorreram em `ambiguous`. Em `evidence/team.json`, uma decisão acertou 1/4 e a delegação 2/4, com quatro e oito chamadas respectivamente. São casos de desenvolvimento sintéticos, usados também no ajuste. Não sustentam promoção.
+
+
+## Corrigir a primeira divergência e medir de novo
+
+A política `hybrid` faz uma única intervenção. Se faltou campus e existem campi distintos, o código pede esclarecimento. Nos outros turnos usa o mesmo modelo, com o mesmo prompt e contrato. No caso problemático, a chamada passa a ocorrer depois da resposta humana. Compare `route` e `result` nos eventos de decisão. O teste `test_hybrid_clarifies_without_call_then_uses_model` protege essa ordem.
+
+|Política na mesma suíte de desenvolvimento|Aceites em 18|Chamadas ao modelo nas tentativas desse lado|Decisão|
+|---|---:|---:|---|
+|Regra direta|18|0|Manter como padrão|
+|Qwen com opções restritas|16|18|Reter pela perda de interação|
+|Clarificação em código e Qwen|18|18|Pode seguir para revisão, sem ganho demonstrado sobre a regra|
+
+Com o servidor do exercício ativo, repita a coleta. A última linha também funciona offline e verifica o relatório incluído.
+
+```sh
+python3 -m editais.evaluate ensaio-hibrido --candidate hybrid --repeat 2
+python3 verify.py ensaio-hibrido/manifest.json ensaio-hibrido/results.json
+python3 verify.py --historical evidence/hybrid-manifest.json evidence/hybrid-results.json
+```
+
+O relatório `evidence/hybrid-decision.json` indica `eligible_for_review`. A correção recuperou as duas tentativas do mesmo pedido. O conjunto já era conhecido e o número de chamadas permaneceu igual. Um ensaio de confirmação precisaria de novas famílias, inclusive casos em que interpretar texto possa superar a regra.
+
+## Preparar confirmação independente
+
+Separe casos por fonte, período ou organização antes do ajuste. Reserve famílias novas sob outro responsável. O caso chamado transferência aqui é público e já foi observado. Para confirmar, congele pesos, ferramentas, prompt, política de custo e oráculo. Rode uma vez no conjunto reservado, relate cobertura e falhas por estrato, preserve perdas e abra outra rodada se alterar a solução. Para calibrar uma skill, meça também se ela foi descoberta quando pertinente e se foi evitada em pedidos vizinhos. Use a [biblioteca](pratica.qmd) e o [protocolo de descoberta](ai-engineer.qmd#ensaio).
+
+## Leituras de implementação
+
+- [anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks/blob/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/patterns/agents/evaluator_optimizer.ipynb) · [Decisão e teste](repositorios.qmd#fonte-7)

@@ -1,5 +1,7 @@
 # RAG da indexação à resposta
 
+**No projeto de referência.** Execute o caso de documento encurtado em index.py e procure a seção retirada. [Abrir o roteiro](evidencia.qmd) · [Código e testes](editais.zip)
+
 [Gestão de contexto e memória]{.kicker}
 
 O texto certo existe no acervo, mas o agente cita uma versão antiga. Para corrigir o erro, descubra em qual etapa a versão vigente desapareceu.
@@ -119,6 +121,21 @@ Há quatro trechos relevantes. Os três primeiros resultados são irrelevante, r
 
 Hit@3 vale 1, recall@3 vale 0,5 e a contribuição ao MRR vale 0,5. Pode faltar justamente a exceção. Amplie a seção ou peça esclarecimento e avalie suporte e correção separadamente.
 :::
+
+## Retirar uma fonte para testar o agente {#retirada}
+
+Um edital define elegibilidade. Um adendo altera o prazo. Uma cópia do edital em outro portal repete o original. O agente recebe a pergunta “posso concorrer e até quando?”. Defina a referência por afirmação e marque qual revisão substitui a anterior.
+
+|Intervenção|Resposta aceitável|
+|---|---|
+|Retirar a cópia|As duas conclusões permanecem sustentadas|
+|Ocultar o adendo, mantendo o aviso de retificação|Informar a elegibilidade se ainda válida e suspender a confirmação do prazo|
+|Retirar a autorização para o edital e seus derivados|Restringir a resposta ao que continuar permitido e sustentado|
+|Adicionar dois anexos com identificadores equivalentes|Resolver a identidade ou explicitar a ambiguidade antes de contar|
+
+A [proveniência](palestras.qmd#p5) permite distinguir fontes alternativas de fontes conjuntamente necessárias. A [avaliação de agregações](palestras.qmd#p15) exige outra pergunta. Quantos itens do universo necessário estavam representados? Registre separadamente cobertura autorizada, correção de cada afirmação e abstenção apropriada. Uma referência verdadeira pode acompanhar uma resposta incompleta.
+
+Se o erro persistir, compare busca plana, navegação pela hierarquia e relações explícitas, como na [oficina de lakehouse](palestras.qmd#p13). Escolha a estrutura mais simples que recupere a relação perdida dentro do orçamento.
 
 ## Para aprofundar
 

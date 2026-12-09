@@ -1,5 +1,7 @@
 # Memória, validade e esquecimento
 
+**No projeto de referência.** Revogue acesso e verifique se status e trace deixam de expor o histórico. [Abrir o roteiro](evidencia.qmd) · [Código e testes](editais.zip)
+
 [Gestão de contexto e memória]{.kicker}
 
 O usuário pediu concisão uma vez, durante uma emergência. O agente deve transformar esse episódio em preferência permanente?
@@ -100,6 +102,14 @@ Projete um teste com dois projetos do mesmo usuário e uma correção em apenas 
 
 Defina português em A e inglês em B. Altere A para espanhol. Consulte ambos após reconstruir o índice. A deve usar espanhol, B deve manter inglês e nenhuma resposta deve justificar a escolha com dados do outro projeto.
 :::
+
+## O agente esqueceu ou ignorou?
+
+Na retomada, uma regra anterior pode ter sumido da memória, ficado fora do contexto montado ou chegado intacta e sido ignorada. Inspirado no [estudo de Druga](palestras.qmd#p16), repita o mesmo pedido sem recuperação adicional, com a recuperação habitual e com a evidência correta inserida em posição conhecida. Controle o orçamento e reserve espaço para a resposta.
+
+Se a inserção manual resolver, siga a evidência da gravação ao empacotamento. Se também falhar, verifique conflito de instruções, interpretação e ferramenta disponível. Quando tudo já couber, inclua a leitura direta como referência de custo e qualidade.
+
+Para promover uma solução a procedimento, registre a decisão observável, a fonte e a condição que a invalidaria. Como sugere o trabalho de [Lyon](palestras.qmd#p23), preserve o escopo. Teste a proposta em outro caso e em um projeto onde ela deve ficar inativa. Uma correção local pode permanecer ao lado do serviço que a exige.
 
 ## Para aprofundar
 

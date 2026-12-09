@@ -1,5 +1,7 @@
 # Coding agents e a interface de trabalho
 
+**No projeto de referência.** Liste quais permissões seriam acrescentadas se policy.decide pudesse executar código livre. [Abrir o roteiro](execucao.qmd) · [Código e testes](editais.zip)
+
 [Padrões de agentes]{.kicker}
 
 Dois patches têm textos muito diferentes e passam nos mesmos testes públicos. Qual evidência permite escolher um deles?
@@ -98,6 +100,14 @@ Desenhe uma ablação para descobrir se uma ferramenta de edição especializada
 
 Fixe modelo, tarefas, contexto inicial e orçamento. Varie apenas a interface de edição. Compare sucesso pareado, erros de formato, tempo, custo e regressões. Relate quantos casos não puderam ser executados.
 :::
+
+## Migrar o adaptador sem esconder regressões {#migracao}
+
+Uma equipe troca a interface de ferramentas do agente. O compilador aceita os dois formatos. Parte dos chamadores continua no adaptador antigo e a suíte passa porque usa um substituto que aceita ambos. Acompanhe o caminho usado em execução, da declaração da ferramenta ao efeito no serviço.
+
+Combine a [pesquisa no código](palestras.qmd#p2) com a [regra de migração](palestras.qmd#p18). Registre as ocorrências herdadas por símbolo e local. A cada mudança compare os conjuntos. Sair de dez para oito ocorrências pode esconder a remoção de quatro e a introdução de duas. Faça a verificação sinalizar cada entrada nova, inclusive uma supressão ampla.
+
+Migre uma chamada completa. Injete sucesso, argumento inválido e resposta perdida. Compare argumentos efetivos, efeitos e motivo de parada. Se o adaptador antigo engolia o erro, documente a correção intencional em um caso próprio. Quando a última exceção sair, retire o roteiro temporário. Mantenha a verificação independente e o teste de comportamento.
 
 ## Para aprofundar
 

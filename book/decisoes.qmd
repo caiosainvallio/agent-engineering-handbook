@@ -1,0 +1,46 @@
+# Quando a investigação precisa de um modelo?
+
+**Medição local.** No [projeto de investigação](investigacao.qmd), o mesmo pedido admite caminhos diferentes. O que varia é o sinal da primeira leitura. Essa propriedade permite comparar uma sequência fixa com uma política que escolhe a próxima ferramenta. Ambas podem ser implementadas em código.
+
+## Cinco estratégias sob o mesmo teto
+
+- `fixed` lê os cinco conjuntos em ordem quando há acesso e intenção suficiente.
+- `parallel` sobrepõe as mesmas leituras. A junção preserva os nomes das fontes.
+- `adaptive` usa o sinal observado e para quando faltam pré-condições. Uma duplicata dispensa calcular um total potencialmente inflado.
+- `model` oferece uma leitura ainda não realizada ou a opção de terminar. O modelo recebe uma visão reduzida. O código confere as conclusões possíveis, limita chamadas e pode encaminhar à revisão.
+- `team` faz as leituras concorrentes e consulta dois especialistas em sequência, com contextos distintos. Um veto interrompe a recomendação. A decisão de escrita permanece no serviço.
+
+Uma leitura e uma chamada valem uma unidade cada. O teto é nove unidades por tarefa e 25 segundos verificados durante a execução. A unidade compara trabalho lógico. Para precificar, substitua-a por tokens de entrada e saída, CPU, I/O e minutos humanos com preços da sua implantação. A simulação em memória torna as medidas de paralelismo inadequadas para prever latência de rede.
+
+## Resultado reproduzível
+
+|Política|Desenvolvimento|Segundo conjunto|Unidades no segundo|Chamadas ao modelo no segundo|
+|---|---:|---:|---:|---:|
+|Fixa|20/20|28/28|114|0|
+|Paralela|20/20|28/28|114|0|
+|Adaptativa por regras|20/20|28/28|78|0|
+|Seleção pelo Qwen|4/20|10/28|70|44|
+|Dois especialistas com Qwen|4/20|6/28|158|44|
+
+A política adaptativa preservou os aceites usando 36 unidades a menos que a fixa no segundo conjunto, redução de 31,6%. A seleção pelo modelo consumiu menos unidades totais, mas gastou sete por aceite, contra cerca de 2,79 da adaptativa. A decisão local é manter a política adaptativa. O resultado é específico deste contrato, modelo pequeno e catálogo.
+
+O segundo conjunto, chamado `confirmation` nos arquivos, tem 14 situações repetidas duas vezes. Dez famílias variam linguagem, valores, ordem e revisão futura. Quatro acrescentam publicação não comprovada, mudança de escopo, sinal desconhecido e chave sem correspondência. Os casos foram preparados antes da inferência e são públicos. A mesma equipe escreveu solução e gabarito. Uma confirmação externa exige incidentes novos sob outro responsável.
+
+Em `investigation`, confira os relatórios preservados.
+
+```sh
+python3 -m investiga.benchmark evidence/development --verify
+python3 -m investiga.benchmark evidence/confirmation --verify
+```
+
+O verificador exige cobertura, associação ao manifesto e reavaliação das saídas. Os arquivos incluem resultados por tentativa. Leia uma perda e um sucesso vizinho. Compare a primeira leitura omitida, a informação disponível, a proposta, a decisão final e o saldo. Se o modelo encerrou cedo, dê a observação faltante em uma repetição controlada. Só atribua causalidade quando o resultado mudar sob intervenção que isole o fator.
+
+## Refazer com inferência
+
+Use o [servidor local do primeiro projeto](avaliacao.qmd), ajustando a janela para 4096 tokens como na nova coleta. Em outro terminal configure `LOCAL_MODEL`, `MODEL_PORT` e `MODEL_SHA256` para os pesos que verificou. Execute `python3 -m investiga.benchmark minha-serie --split development --models`. Preserve a pasta. Para confirmar uma hipótese nova, fixe outro conjunto antes de ajustar a solução.
+
+## O que o experimento ainda não isola
+
+O modo de equipe muda distribuição de contexto, prompt e direito de veto. Para estimar o efeito de dividir o trabalho, compare primeiro o mesmo parecer com contexto integral e reduzido. Depois varie um ou dois pareceres mantendo o agregador constante. Por fim, compare execução serial e concorrente com o mesmo orçamento total. Contabilize também os ramos descartados.
+
+Uma próxima tarefa candidata a interpretação por modelo é mapear um relato livre para hipóteses concorrentes sobre uma métrica desconhecida. Reserve apelidos, unidades ambíguas, negações e correções de intenção que a regra atual perde. Exija extração citável e capacidade de pedir esclarecimento. Um ganho em pedidos abertos precisa compensar regressões em pedidos simples.

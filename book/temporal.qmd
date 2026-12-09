@@ -1,0 +1,39 @@
+# Recuperar evidência no tempo certo
+
+**Laboratório executável.** Em `investigation`, leia `investiga/data.py` e `investiga/knowledge.py`. Compare três perguntas. O que aconteceu em abril? O que já se sabia em 5 de maio? O que esta pessoa pode consultar hoje? Uma versão pode ser relevante para a primeira e ainda estar indisponível no corte da segunda. A terceira rege toda leitura, inclusive histórica.
+
+## Do registro à afirmação
+
+Defina a granularidade como uma linha por área, período e revisão substitutiva. Filtre disponibilidade antes de selecionar a maior revisão elegível por área. Em empate divergente, abstenha-se. Confira as áreas esperadas, a cardinalidade da dimensão e só então agregue. Para eventos incrementais, a operação de soma e a chave de deduplicação mudam. Registre no contrato qual dessas semânticas vale.
+
+Em `planner.investigate` cada total inclui corte, linhas, transformação e referências. Em `benchmark.grade` o avaliador procura revisão posterior elegível, área ausente, valor divergente ou suporte faltante. A hipótese causal sobre uma falha do trabalhador precisa também de evidência de linhagem. Para uma afirmação composta, remova uma fonte por vez e reduza o alcance do texto quando a evidência restante for insuficiente.
+
+## Experimento de recuperação
+
+```sh
+python3 -m investiga.knowledge
+```
+
+O pedido usa “cadastros” e a definição usa “inscrições”. A busca literal encontra o glossário. A expansão de sinônimos também recupera a definição autorizada entre as duas primeiras passagens. O comando opcional `python3 -m investiga.knowledge --lsa` ajusta uma representação semântica latente com TF-IDF e decomposição em dois componentes sobre o corpus autorizado. Requer scikit-learn. Consulte `evidence/retrieval.json`.
+
+|Método|Definição entre as duas primeiras|Decisão neste exemplo|
+|---|---|---|
+|Literal|Ausente|Revisão por definição indisponível|
+|Sinônimos|Presente|Calcular o indicador|
+|Semântica latente|Presente|Mesmo resultado com dependência adicional|
+
+Há uma pergunta e quatro passagens. Isso demonstra uma falha possível de vocabulário. Para escolher um índice, avalie famílias com siglas, negação, versões conflitantes e perguntas sem resposta. Compare cobertura no top-k, precisão das citações, fidelidade numérica, custo e vazamento. Se usar embeddings, fixe modelo, segmentação e versão do índice. Autorize antes de ranquear e confira acesso de novo na entrega. O laboratório semântico é separado da busca exata do cadastro de editais.
+
+## Retomar após mudança
+
+O exemplo substitui a fonte, alterando o segundo total de 21 para 23. O checkpoint guarda revisão e geração da permissão. Ao detectar mudança, a biblioteca pede revalidação e reconstrói a evidência. Retirar a definição impede novo cálculo. Revogar a cobertura bloqueia a retomada mesmo com um resumo antigo. O cache é local à instância em memória. Em vários trabalhadores, distribua invalidação, confira versão em toda leitura e meça atraso de retirada.
+
+|Objeto|Autoridade e chave|Correção e retirada|
+|---|---|---|
+|Fonte e índice|Dono do cadastro, projeto, documento e versão|Substituir geração completa, testar trecho removido e retirar cópias|
+|Preferência pessoal|Pessoa, finalidade e escopo consentidos|Permitir inspeção, correção e expiração. Não concede permissão|
+|Resumo da tarefa|Controlador, intenção e referências autorizadas|Reconstruir após mudança. Preservar citações e pendências fora do texto compactado|
+|Operação e recibo|Destino, chave estável e intenção|Conciliar antes de retirar. Preservar apenas o necessário para repetição e auditoria|
+|Telemetria|Operação, tentativa e política de acesso própria|Minimizar atributos, restringir leitores, expirar derivados e reaplicar exclusões após restauração|
+
+**Exercício.** Substitua a memória por nenhum histórico, histórico integral e resumo com referências. Preserve os mesmos cortes e o mesmo teto. Introduza uma revisão e depois uma revogação. Meça presença na busca, presença na janela, uso na afirmação e validade no envio. A [skill de arquitetura](pratica.qmd#agent-architecture) inclui a ficha analítica para transportar o teste ao seu projeto.

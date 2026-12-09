@@ -1,5 +1,7 @@
 # Coordenação entre agentes
 
+**No projeto de referência.** Compare os sinais contraditórios de jobs.py com as decisões reais de team.py. [Abrir o roteiro](politicas.qmd) · [Código e testes](editais.zip)
+
 [Padrões de agentes]{.kicker}
 
 Dois agentes conseguem ler editais em paralelo. Se ambos puderem alterar a mesma comparação, quem resolve uma divergência e quem responde pela versão final?

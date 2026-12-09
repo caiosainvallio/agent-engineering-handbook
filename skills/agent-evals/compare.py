@@ -58,9 +58,12 @@ def compare(stream):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv_file")
+    from coverage_check import coverage
+    parser.add_argument("--cases", help="Independent case list, one ID per line")
     args = parser.parse_args()
     try:
         with open(args.csv_file, encoding="utf-8-sig", newline="") as stream:
-            print(json.dumps(compare(stream), indent=2))
+            checked = coverage(stream, args.cases)
+            print(json.dumps(dict(coverage=checked, **compare(stream)), indent=2))
     except (OSError, ValueError, ArithmeticError, csv.Error) as exc:
         parser.error(str(exc))

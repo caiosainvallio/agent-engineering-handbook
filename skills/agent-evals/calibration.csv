@@ -1,0 +1,5 @@
+id,a,b,reference,judge
+correct,pass,pass,pass,pass
+alternative,fail,pass,pass,fail
+wrong_receipt,fail,fail,fail,pass
+missing_fault,abstain,abstain,abstain,abstain

@@ -1,5 +1,7 @@
 # Referências
 
+A [análise dos sete repositórios](repositorios.qmd) registra arquivos e revisões. As [24 fichas](palestras.qmd) ligam cada interpretação às minutagens. O [ensaio com modelo](avaliacao.qmd) identifica os pesos e o ambiente usados.
+
 O [programa do CS329Z](https://cs329z.stanford.edu/) identifica docentes, convidados e leituras. Os links abaixo seguem esse programa. As leituras são complementares e não implicam reprodução de seus experimentos.
 
 ## Lecture 1 {#fonte-fundamentos}
@@ -129,3 +131,26 @@ Guest Lecture: Terminal-Bench · [Vídeo](https://youtu.be/7GW-9ug2nvw) · [Slid
 - [Terminal-Bench project site (leaderboard, tasks, and harness).](https://www.tbench.ai/)
 - [Merrill et al. "Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces." ICLR (2026).](https://arxiv.org/abs/2601.11868)
 - [Documentação do Harbor](https://harborframework.com/docs)
+
+## AI Engineer
+
+A [seleção comentada](ai-engineer.qmd#trilhas) liga cada aplicação ao vídeo com minutagem e à ficha do [catálogo oficial](https://ai.engineer/data). Os testes locais são propostas editoriais. Os relatos das equipes dependem de modelo, ambiente e amostra.
+
+
+## Repositórios estudados
+
+
+- [microsoft/ai-agents-for-beginners](https://github.com/microsoft/ai-agents-for-beginners) · [Exemplo na revisão consultada](https://github.com/microsoft/ai-agents-for-beginners/blob/ee20681bf677292124454a047e8c1908305fced3/18-securing-ai-agents/code_samples/human-authorization-receipts.ipynb) · [Aplicação e limites](repositorios.qmd#fonte-1)
+- [huggingface/agents-course](https://github.com/huggingface/agents-course) · [Exemplo na revisão consultada](https://github.com/huggingface/agents-course/blob/cab39fb8dc2e9ea60fa356040c7e8f6e5bbd196a/units/en/unit1/dummy-agent-library.mdx) · [Aplicação e limites](repositorios.qmd#fonte-2)
+- [langchain-ai/langchain-academy](https://github.com/langchain-ai/langchain-academy) · [Exemplo na revisão consultada](https://github.com/langchain-ai/langchain-academy/blob/c91e13b761d58623e331d4019ede9d24157b342d/module-6/double-texting.ipynb) · [Aplicação e limites](repositorios.qmd#fonte-3)
+- [langchain-ai/lca-deepagents](https://github.com/langchain-ai/lca-deepagents) · [Exemplo na revisão consultada](https://github.com/langchain-ai/lca-deepagents/blob/a0bc0a9c58b0e0109d3faceb190c45a1520bb0f0/python/m3/m3.1_summarization.py) · [Aplicação e limites](repositorios.qmd#fonte-4)
+- [nirdiamant/genai_agents](https://github.com/nirdiamant/genai_agents) · [Exemplo na revisão consultada](https://github.com/nirdiamant/genai_agents/blob/263bf621682c51dadcf6efe9a5be1435ee6b9ae3/all_agents_tutorials/designing_tools_for_agents.ipynb) · [Aplicação e limites](repositorios.qmd#fonte-5)
+- [NirDiamant/agents-towards-production](https://github.com/NirDiamant/agents-towards-production) · [Exemplo na revisão consultada](https://github.com/NirDiamant/agents-towards-production/blob/aaf3a2c23175339af1b6b612bbed35e7a5ead199/tutorials/durable-rag-ingestion-inngest/test_reingest.py) · [Aplicação e limites](repositorios.qmd#fonte-6)
+- [anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks) · [Exemplo na revisão consultada](https://github.com/anthropics/claude-cookbooks/blob/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/patterns/agents/evaluator_optimizer.ipynb) · [Aplicação e limites](repositorios.qmd#fonte-7)
+
+## Integração, operação e avaliação
+
+- [Identidade de intenção e repetição segura na AWS](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) e [liberação gradual no Google SRE Workbook](https://sre.google/workbook/canarying-releases/). Aplicações locais em [autoridade](autoridade.qmd) e [homologação](homologacao.qmd).
+- [Avaliação de agentes na Anthropic](https://www.anthropic.com/research/demystifying-evals-for-ai-agents). Consulte a [auditoria dos avaliadores](auditoria.qmd).
+- [Segurança no MCP](https://modelcontextprotocol.io/specification/2025-11-25/basic/security_best_practices), [OTLP](https://opentelemetry.io/docs/specs/otlp/), [MLflow](https://mlflow.org/docs/latest/genai/tracing/app-instrumentation/manual-tracing/) e [Databricks Jobs CLI](https://docs.databricks.com/aws/en/dev-tools/cli/reference/jobs-commands). Os limites de cada integração estão na [telemetria](telemetria.qmd).
+- [Pesos do Qwen na revisão usada](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/tree/9217f5db79a29953eb74d5343926648285ec7e67). O hash, a quantização e os comandos constam do [ensaio](avaliacao.qmd).

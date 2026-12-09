@@ -3,3 +3,17 @@ book/.quarto/
 book/kits/
 __pycache__/
 .DS_Store
+
+book/editais.zip
+reference/*.sqlite*
+reference/apple-policy
+reference/run-*/
+
+book/investiga.zip
+book/laboratorios.zip
+investigation/sandbox/
+investigation/*.sqlite*
+*.key
+.ruff_cache/
+labs/work.py
+labs/tentativas/

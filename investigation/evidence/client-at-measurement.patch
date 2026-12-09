@@ -1,0 +1,148 @@
+--- a/investiga/client.py
++++ b/investiga/client.py
+@@ -70,22 +70,12 @@
+ def confirm(reply, expected, reader=2):
+     if reply.get("status") != "confirmed":
+         raise ValueError("sem confirmação")
+-    version = reply.get("schema", 1)
+-    if (
+-        type(version) is not int
+-        or version not in (1, 2)
+-        or version > reader
+-        or not expected
+-    ):
+-        raise ValueError("versão incompatível")
+-    if version == 2:
++    if reply.get("schema") == 2 and reader == 2:
+         item = reply.get("confirmation", {})
+-        if type(item) is not dict:
+-            raise ValueError("recibo inválido")
+         token, value = item.get("id"), item.get("digest")
+     else:
+         token, value = reply.get("receipt"), reply.get("hash")
+-    if type(token) is not str or not token.strip() or value != expected:
++    if not token or value != expected:
+         raise ValueError("recibo incompatível")
+     return token
+ 
+@@ -110,13 +100,8 @@
+             ).fetchone()
+             if bound != expected:
+                 raise ValueError("intenção diferente")
+-            if state == "closed":
+-                return dict(state="closed")
+             if state == "done":
+-                checked = confirm(client.call("lookup", id=key), expected, reader)
+-                if checked != receipt:
+-                    raise ValueError("recibo divergente")
+-                return dict(state=state, receipt=checked)
++                return dict(state=state, receipt=receipt)
+             op = "dispatch" if state == "ready" else "lookup"
+             db.execute("UPDATE queue SET state='uncertain' WHERE id=?", (key,))
+         start = time.time_ns()
+@@ -146,7 +131,7 @@
+                 (key, op, start, time.time_ns(), state),
+             )
+             db.execute(
+-                "UPDATE queue SET state=?,receipt=? WHERE id=? AND state NOT IN ('done','closed')",
++                "UPDATE queue SET state=?,receipt=? WHERE id=? AND state!='done'",
+                 (state, receipt, key),
+             )
+         state, receipt = db.execute(
+@@ -161,35 +146,11 @@
+         db.close()
+ 
+ 
+-def settle(path, operator, key, expected):
+-    """Resolve a pending dispatch at the transactional destination. A closed key cannot send."""
+-    with sqlite3.connect(path) as db:
+-        row = db.execute("SELECT hash,state FROM queue WHERE id=?", (key,)).fetchone()
+-        if not row or row[0] != expected or row[1] not in ("investigate", "uncertain"):
+-            raise ValueError("sem investigação correspondente")
+-        start = time.time_ns()
+-        reply = operator.call("settle", id=key, hash=expected)
+-        if reply.get("status") == "closed" and reply.get("hash") == expected:
+-            state, receipt = "closed", None
+-        else:
+-            state, receipt = "done", confirm(reply, expected)
+-        db.execute(
+-            "UPDATE queue SET state=?,receipt=? WHERE id=?", (state, receipt, key)
+-        )
+-        db.execute(
+-            "INSERT INTO attempts VALUES(?,?,?,?,?)",
+-            (key, "settle", start, time.time_ns(), state),
+-        )
+-    return dict(state=state, receipt=receipt)
+-
+-
+ def pending(path):
+     with sqlite3.connect(path) as db:
+         return [
+             dict(id=k, state=s)
+-            for k, s in db.execute(
+-                "SELECT id,state FROM queue WHERE state NOT IN ('done','closed')"
+-            )
++            for k, s in db.execute("SELECT id,state FROM queue WHERE state!='done'")
+         ]
+ 
+ 
+--- a/investiga/service.py
++++ b/investiga/service.py
+@@ -205,16 +205,6 @@
+         )
+     )
+     effect = db.execute("SELECT * FROM effects WHERE id=?", (key,)).fetchone()
+-    if op == "settle":
+-        require(admin and p.get("hash") == plan["hash"])
+-        if effect:
+-            require(effect["hash"] == plan["hash"])
+-            audit("operator_confirmed")
+-            return dict(status="confirmed", **receipt(effect))
+-        # Fence later writers in the very transaction that established absence.
+-        db.execute("UPDATE plans SET approved=-1 WHERE id=?", (key,))
+-        audit("operator_closed_without_effect")
+-        return dict(status="closed", hash=plan["hash"])
+     if op == "lookup":
+         require(admin or name == "worker" or name == plan["actor"])
+         audit("lookup")
+--- a/investiga/__main__.py
++++ b/investiga/__main__.py
+@@ -1,6 +1,6 @@
+ import argparse, json, uuid, http.client, sqlite3
+ from pathlib import Path
+-from .client import settle, Client, work, pending, otlp, export_queue
++from .client import Client, work, pending, otlp, export_queue
+ from .service import initialize
+ from .data import fixture
+ from .planner import investigate, QUESTION
+@@ -27,19 +27,10 @@
+         else:
+             t.add_argument("--budget", type=int, default=9)
+             t.add_argument("--trace", type=Path)
+-    for cmd in (
+-        "show",
+-        "approve",
+-        "cancel",
+-        "lookup",
+-        "work",
+-        "settle",
+-        "migrate",
+-        "export",
+-    ):
++    for cmd in ("show", "approve", "cancel", "lookup", "work", "migrate", "export"):
+         t = sub.add_parser(cmd)
+         t.add_argument("id")
+-        if cmd in ("approve", "work", "settle"):
++        if cmd in ("approve", "work"):
+             t.add_argument("hash")
+         if cmd == "work":
+             t.add_argument("--lose", action="store_true")
+@@ -72,8 +63,6 @@
+                 result = c.prepare(a.id, a.question, a.mode, a.note)
+             elif a.cmd == "approve":
+                 result = c.approve(a.id, a.hash)
+-            elif a.cmd == "settle":
+-                result = settle(a.queue, c, a.id, a.hash)
+             elif a.cmd == "work":
+                 result = work(a.queue, c, a.id, a.hash, a.lose)
+             elif a.cmd == "configure":

@@ -17,3 +17,7 @@ Run `python3 compare.py sample.csv` in this package. Accepted cases rise from 1/
 ## Decision and follow-up
 
 Hold the candidate. Keep external delivery disabled for the affected path until the tool owner verifies isolation. Add d to regression tests, rerun on fresh scoped cases and review critical failures independently. The cause remains unconfirmed.
+
+## Transfer to the next decision
+
+Return case d with a protected effect reference. The release revisions and trace are absent from the sample. Reproduce under two caller scopes before changing the policy.

@@ -1,5 +1,7 @@
 # Juízes, viés e consistência
 
+**No projeto de referência.** Teste uma prévia correta com recibo falso em test_product.py. [Abrir o roteiro](avaliacao.qmd) · [Código e testes](editais.zip)
+
 [Dados, avaliação e otimização]{.kicker}
 
 Um agente resolve uma tarefa depois de várias tentativas. Outro a resolve sempre. Um ranking que recompensa qualquer sucesso pode esconder a diferença.
@@ -115,6 +117,14 @@ Um juiz concorda em 95 de 100 exemplos, mas aprova todos os cinco casos crítico
 
 Não. Nesse recorte, os cinco negativos críticos foram aceitos. Separe esse critério, exija verificação independente e reavalie em novas amostras. A concordância global não basta.
 :::
+
+## Quando o usuário simulado entrega a resposta
+
+A [experiência da Lyft](palestras.qmd#p10) sugere auditar duas peças separadamente. O simulador determina a dificuldade da interação. O juiz classifica o que ocorreu. Um bom acordo entre juiz e revisores não corrige um simulador que sempre informa o número do edital, a revisão e o resultado esperado no primeiro turno.
+
+Monte pares com a mesma intenção. Em um, a identificação é inequívoca. No outro, dois editais são plausíveis e o simulador só esclarece se o agente perguntar. Uma pergunta útil no segundo caso gera atrito desnecessário no primeiro. Como no [exemplo de Bennett](palestras.qmd#p12), registre progresso por turno e conclusão da sessão em campos distintos.
+
+Faça o juiz avaliar também uma resposta fluente baseada na revisão errada. Se ele a aprovar, corrija a rubrica ou forneça evidência independente antes de usar o escore para liberar o agente.
 
 ## Para aprofundar
 

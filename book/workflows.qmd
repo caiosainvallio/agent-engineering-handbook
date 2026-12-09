@@ -1,5 +1,7 @@
 # Cinco padrões para desenhar workflows
 
+**No projeto de referência.** Compare a referência direta e a inspeção em etapas de policy.rule. [Abrir o roteiro](politicas.qmd) · [Código e testes](editais.zip)
+
 [Padrões de workflow]{.kicker}
 
 Uma equipe precisa comparar editais, localizar retificações e entregar um rascunho com fontes. É possível desenhar cinco fluxos para esse mesmo pedido. A diferença aparece quando perguntamos o que já sabemos sobre a ordem das operações, onde a incerteza surge e quem consegue reconhecer uma boa resposta.

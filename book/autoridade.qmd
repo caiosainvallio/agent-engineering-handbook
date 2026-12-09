@@ -1,0 +1,46 @@
+# Autorizar o que a pessoa realmente viu
+
+**Implementado nos dois projetos.** Aprovação tem três objetos distintos. A prévia apresenta a intenção, o registro de consentimento identifica o conteúdo aceito e o recibo identifica o efeito confirmado. Um digest igual em duas tabelas não prova que a interface mostrou o conteúdo correto. O teste precisa observar também a projeção apresentada.
+
+## Matriz de autoridade
+
+|Sujeito em Investiga|Pode|Deve falhar|
+|---|---|---|
+|Ana, projeto A|Preparar, conferir, aprovar, cancelar e consultar a própria operação|Despachar com a chave da pessoa|
+|Leitor de Sul|Receber indicação de cobertura insuficiente|Inferir o total global ou obter linhas restritas|
+|Bia, projeto B|Consultar sua projeção de origem|Ler prévia ou recibo de A|
+|Trabalhador|Despachar intenção aprovada de A e consultar confirmação|Aprovar, trocar conteúdo ou consultar fonte completa|
+|Plantão|Pausar, conferir recibo, alterar acesso e migrar prévia elegível|Aprovar em nome do solicitante|
+
+O laboratório concentra identidades em arquivos temporários sob uma conta local. Separe custódia em homologação compartilhada. Dê a cada serviço credencial curta com audiência e operações explícitas. Proteja o canal inclusive entre processos em hosts distintos. A CLI de editais confia no operador e simula identidade. O serviço de Investiga confere tokens no destino em cada requisição.
+
+## Ameaças ligadas a testes
+
+|Ameaça|Controle|Sinal para interromper|
+|---|---|---|
+|Instrução maliciosa em documento ou log|Catálogo fechado, proposta estruturada e conteúdo reconstruído|Operação não autorizada ou divulgação por argumento permitido|
+|Confusão de projeto|Derivar escopo da credencial. Conferir acesso em consulta, efeito, recibo e retomada|Qualquer marcador de outro projeto em resposta, cache, ferramenta ou log|
+|Prévia diferente da gravação|Verificar representação exibida, destino, versão, validade, consentimento e efeito|Diferença sem nova autorização|
+|Resposta atrasada|Identificador de turno e geração de acesso. Preservar consumo observado|Alteração de tarefa cancelada ou reutilização de aprovação revogada|
+|Dependência, servidor de ferramentas ou skill alterada|Fixar revisão, revisar mudanças de capacidades, limitar rede e arquivos, repetir casos negativos|Ampliação inesperada de escopo ou execução não prevista|
+
+Para MCP remoto, trate a identidade do cliente e a do serviço de destino separadamente. Verifique audiência, credencial delegada, redirecionamentos e sessão. Não encaminhe indiscriminadamente um token recebido. O [exemplo MCP](execucao.qmd) local não fornece essa proteção remota. Consulte as [práticas de segurança do protocolo](https://modelcontextprotocol.io/specification/2025-11-25/basic/security_best_practices).
+
+## Decisões explícitas da segunda revisão
+
+**Revogar e restaurar.** Em ambos os projetos, a geração de acesso integra a aprovação. Restaurar acesso permite consultar conforme o escopo atual. Uma autorização anterior não volta a habilitar escrita. Uma operação que pode ter ocorrido continua exigindo reconciliação. O plantão lê a confirmação por sua própria autoridade.
+
+**Repetir uma criação.** Na pasta `reference`, rode em uma base nova os comandos abaixo. Compare os IDs. A terceira criação é uma intenção nova.
+
+```sh
+python3 -m editais init
+python3 -m editais start --campus Norte --request pedido-a
+python3 -m editais start --campus Norte --request pedido-a
+python3 -m editais start --campus Norte --request pedido-b
+```
+
+Reutilizar `pedido-a` com Sul deve gerar conflito. O mapeamento retido após expurgo evita recriação acidental. Defina prazo de retenção da chave de acordo com a janela de repetição do cliente. Veja [identidade de intenção em APIs idempotentes](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/).
+
+**Cancelar.** Antes do envio, impedir a execução. Após envio incerto, comunicar que o efeito ainda está sendo conferido. Após confirmação, exibir o recibo e oferecer um fluxo separado de correção se permitido. Nunca esconder uma gravação confirmada por causa do cancelamento.
+
+**Exercício de interface.** Mostre a duas pessoas a prévia original e uma versão com destino trocado. Peça que descrevam o efeito e identifiquem a alteração antes de consentir. Registre tempo, erro e dúvida. Um teste automatizado pode verificar integridade da representação. Compreensão e fadiga precisam de observação humana.

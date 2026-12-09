@@ -1,0 +1,43 @@
+# Escolher onde o agente decide
+
+O pedido de editais permite um experimento controlado. Mantenha fontes, destino e autorização constantes. Troque quem escolhe a próxima ação. Comece com a política mais fácil de refutar. O [projeto](editais.zip) preserva os mesmos controles mesmo quando o modelo responde mal.
+
+|Forma|Quando testar|Custo e condição de abandono|
+|---|---|---|
+|Regra direta, `fixed`|Campos conhecidos e uma fonte vigente|Abandone se novos casos exigirem interpretação que a regra perde de forma mensurável|
+|Leitura em etapas, `loop`|Abrir apenas a fonte escolhida pode evitar texto irrelevante|Cada inspeção consome decisão. Descarte se não poupar entrada nem melhorar precisão|
+|Decisão com modelo, `local`|Interpretação ambígua ou variação de linguagem|Meça abstinências indevidas, custo e perda de utilidade|
+|Regra de esclarecimento e modelo, `hybrid`|A ambiguidade é observável antes da inferência|[Ver o efeito medido](avaliacao.qmd). Retire a chamada se não recuperar tarefas adicionais|
+|Revisor iterativo|Há critério independente que aponta defeito corrigível|Pare por aceite, repetição do mesmo defeito, prazo ou orçamento|
+|Especialistas|Há evidências ou permissões separáveis e um agregador verificável|Descarte se leitura concorrente entrega o mesmo resultado com menor custo|
+
+## Dois turnos que explicam um orçamento
+
+```sh
+python3 -m editais init
+python3 -m editais start --campus Norte --mode loop --budget 1
+```
+
+Copie o identificador e use `python3 -m editais run ID` e `python3 -m editais trace ID`, substituindo ID. A inspeção consome a última decisão. Espere `exhausted` sem prévia. Repita com orçamento 2. A primeira decisão abre n2 e a segunda seleciona a revisão para aprovação. Na política direta, uma decisão basta. O loop aqui usa regras para isolar o custo de orquestração.
+
+**Quando planejar.** Para comparar dez editais, registre subtarefas por fonte e revisão. Permita apenas leituras nos ramos. Um agregador verifica cobertura, registra ausências e oferece a única prévia. Se mudar uma fonte, invalide resultados dependentes. Para uma consulta única, o plano já está no código.
+
+**Como testar um revisor.** Reserve dois ciclos e um conjunto de prazos conhecidos. Peça ao revisor a referência do trecho conflitante. Rejeite feedback sem evidência. Guarde a última versão válida e compare com a primeira em ordem cega. Pare se a segunda tentativa repetir o erro. Esse é um exercício de extensão. O controlador entregue limita decisões e não inclui um juiz generativo.
+
+## Transferir para investigação de jobs
+
+```sh
+python3 -m editais.jobs
+```
+
+Leia `jobs.py`. Um sinal indica atraso na entrada e outro indica timeout do trabalhador. Se ambos apontam falha ou falta informação, preserve a divergência para revisão. Cada resposta precisa pertencer à mesma revisão. O retorno é uma recomendação. Reexecutar um job exigiria outro pedido e uma autorização de escrita.
+
+Na simulação, consulta sequencial, leituras paralelas e especialistas por regras acertam 4/4. Consomem respectivamente 8, 8 e 16 unidades fictícias. A espera artificial serve para observar sobreposição de I/O. Meça a fila real antes de prometer redução de latência.
+
+Com servidor configurado no [laboratório de avaliação](avaliacao.qmd), `python3 -m editais.team` troca as decisões por chamadas reais. O modelo único acertou 1/4 e dois especialistas acertaram 2/4. A delegação encaminhou todos os casos para revisão, inclusive dois resolvíveis. A contagem agregada esconderia a perda de utilidade. Mantenha as regras neste recorte.
+
+**Exercício.** Passe `stale=True` a `diagnose` para j1 e depois `cancelled=True`. Espere revisão em ambos e zero unidades no segundo. Projete a mensagem de cada especialista com tarefa, escopo, revisão, prazo, sinais e motivo de abstenção. Separe cancelamento antes da chamada de descarte de um resultado já pago. Veja [equipes](equipes.qmd) e [comparação de arquiteturas](arquiteturas.qmd#orcamento).
+
+## Leituras de implementação
+
+- [nirdiamant/genai_agents](https://github.com/nirdiamant/genai_agents/blob/263bf621682c51dadcf6efe9a5be1435ee6b9ae3/all_agents_tutorials/designing_tools_for_agents.ipynb) · [Decisão e teste](repositorios.qmd#fonte-5)

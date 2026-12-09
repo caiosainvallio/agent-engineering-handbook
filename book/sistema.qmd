@@ -1,0 +1,69 @@
+# Desenhar fronteiras e registrar a decisão
+
+## Contexto e responsabilidade
+
+```{mermaid}
+flowchart LR
+  A[Solicitante] --> C[Assistente]
+  C --> D[Cadastro autorizado]
+  C --> M[Política de decisão]
+  C --> R[Destino de rascunhos]
+  O[Operação] --> C
+  V[Avaliação] --> R
+```
+
+A pessoa conhece o campus. O cadastro decide qual revisão está ativa. O modelo pode escolher a próxima intenção. O destino é a autoridade sobre gravações. Modele a dúvida “foi salvo?” como uma leitura no destino. Essa escolha determina o contrato de recuperação mesmo que o modelo seja substituído.
+
+## Componentes e contratos
+
+```{mermaid}
+flowchart TD
+  CLI[CLI e respostas humanas] --> E[engine]
+  E --> V[view]
+  V --> S[store e escopo]
+  E --> P[policy]
+  P --> L[Servidor opcional]
+  E --> T[Tarefas e eventos]
+  E --> D[Despacho e recibo]
+  X[Avaliador] --> D
+  O[ops] --> T
+  MCP[Consulta MCP] --> S
+```
+
+|Porta|Entrada e saída|Falha que deve atravessar a fronteira|
+|---|---|---|
+|Abrir tarefa|Ator confiável, campus opcional, pergunta → id e versão fixa|Acesso negado|
+|Ler fonte|Escopo derivado no servidor → registros ativos com revisão|Ausência, excesso ou conflito|
+|Propor|Visão mínima → uma intenção e referência|Truncamento, erro de transporte ou referência inválida|
+|Consentir|Tarefa e resumo da prévia → autorização pendente|Edição, expiração, cancelamento|
+|Efetivar e consultar|Operação estável e conteúdo aprovado → recibo|Incerteza ou divergência|
+|Avaliar|Caso externo e estado persistido → resultado e trajetória|Evidência insuficiente|
+
+O JSON da tarefa serve à retomada. A visão enviada ao modelo exclui token, configuração operacional e resultados esperados. O estado apresentado ao usuário é uma terceira projeção. Em `engine.py` compare `view`, `status` e `load`. Acrescentar um campo interno à tarefa deve deixar a entrada do modelo inalterada. Um teste que compara as chaves expostas detecta expansão acidental.
+
+## Implantação e ADR 001
+
+```{mermaid}
+flowchart LR
+  subgraph Host_local
+    P[Processos CLI] --> DB[(Arquivo SQLite)]
+    P -. loopback .-> L[Modelo opcional]
+    T[Testes] --> F[(Bases descartáveis)]
+  end
+```
+
+**Decisão aceita para o laboratório.** Um processo modular por comando e transações curtas em SQLite. O modelo roda fora da transação. A perda de resposta fica entre a confirmação do destino e o reconhecimento pelo controlador. Isso permite reiniciar e testar duplicatas sem infraestrutura externa. A serialização de gravações limita concorrência e o operador da máquina controla todas as tabelas.
+
+**Alternativa adiada.** Uma fila e trabalhadores distribuídos acrescentam entrega repetida, credenciais e compatibilidade de mensagens. Reabra a decisão se espera pelo bloqueio consumir o objetivo de latência ou se o destino exigir isolamento administrativo. Primeiro meça espera e duração de inferência separadamente.
+
+**Como extrair o destino.** Persista intenção e mensagem de saída na mesma transação. Entregue pelo menos uma vez. No consumidor, imponha unicidade por escopo e operação, confira o corpo em colisões e grave recibo junto do efeito. Exponha consulta autorizada pela chave. Se o fornecedor não oferece unicidade nem consulta, encaminhe incerteza para revisão. Uma fila sozinha deixa a ambiguidade intacta.
+
+## Decidir sobre concorrência
+
+Duas mensagens podem chegar enquanto há decisão em curso. Aqui `answer` só entra em `clarify`. Cancelar invalida o trabalho anterior. Em chat contínuo, escolha entre enfileirar uma nova intenção e substituir a anterior antes do efeito. Registre a versão esperada. Se houver ramificação, dê identidade a cada ramo e mantenha uma única autoridade para gravação.
+
+**Exercício.** No [projeto](editais.zip), localize onde `advance` solta a transação e onde confere o turno. Desenhe uma interrupção nesse intervalo. A resposta antiga deve perder validade. Se um novo trabalhador puder gravar com autorização do ramo anterior, revise a identidade da operação. Leve o diagrama e a hipótese de extração à [skill de arquitetura](pratica.qmd#agent-architecture).
+
+## Leituras de implementação
+
+- [langchain-ai/langchain-academy](https://github.com/langchain-ai/langchain-academy/blob/c91e13b761d58623e331d4019ede9d24157b342d/module-6/double-texting.ipynb) · [Decisão e teste](repositorios.qmd#fonte-3)

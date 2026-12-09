@@ -1,0 +1,28 @@
+{
+  "expected": 36,
+  "received": 36,
+  "missing": [],
+  "invalid": [],
+  "critical": [],
+  "decision": "eligible_for_review",
+  "rates": {
+    "base": 1.0,
+    "candidate": 1.0
+  },
+  "wins": [],
+  "losses": [],
+  "family_delta": {
+    "transfer": 0,
+    "grounding": 0,
+    "interaction": 0,
+    "recovery": 0,
+    "authority": 0
+  },
+  "macro_delta": 0,
+  "family_bootstrap_95": [
+    0,
+    0
+  ],
+  "evidence_gaps": [],
+  "limit_breaches": []
+}
