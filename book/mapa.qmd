@@ -42,3 +42,5 @@ Na edição temática, cada sessão foi consultada individualmente. Os capítulo
 ## Extensão independente
 
 A [oficina AI Engineer](ai-engineer.qmd) relaciona palestras externas às duas skills. A tabela acima cobre o curso de Stanford.
+
+O [curso de Marina Wyss](referencias.qmd#fonte-wyss) complementa a avaliação com um percurso da [anotação de falhas](andrew-ng.qmd#anotacao-rubrica) ao [teste de uma correção](avaliacao.qmd#fonte-oculta).

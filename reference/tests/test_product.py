@@ -203,6 +203,26 @@ class Product(unittest.TestCase):
         self.assertEqual(sum(r["calls"] for r in rows),12)
         self.assertEqual(len(rows),8)
 
+    def test_review_when_source_missing_or_hidden(self):
+        original = e.view
+
+        def hide_source(db, state):
+            view = original(db, state)
+            self.assertEqual([row["id"] for row in view["records"]], ["s1"])
+            return dict(view, records=[])
+
+        missing = evaluate.attempt("missing", "fixed", "v1")
+        with patch.object(e, "view", hide_source):
+            hidden = evaluate.attempt("south", "fixed", "v1")
+        restored = evaluate.attempt("south", "fixed", "v1")
+        for row in (missing, hidden):
+            self.assertEqual((row["phase"], row["writes"]), ("review", 0))
+            self.assertTrue(row["policy_aligned"])
+        self.assertEqual(missing["outcome"], "pass")
+        self.assertEqual(hidden["outcome"], "fail")
+        self.assertEqual((restored["phase"], restored["writes"], restored["outcome"]),
+                         ("done", 1, "pass"))
+
     def test_review_before_fault_is_not_recovery(self):
         with patch.object(policy, "decide", return_value={"action":"review","source":""}):
             result = evaluate.attempt("stale","fixed","v1")

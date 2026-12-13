@@ -13,7 +13,7 @@ For agent software, use the [product test matrix](product.md) to distinguish the
 
 To produce labels from observed effects adapt the [offline runner](runner.py) as described in the [release guide](release.md). For release evidence use the [manifest and decision check](release.md). Exchange failing cases and independent oracles through the [shared contract](handoff.md).
 
-When testing an agent skill, use the [skill trial](skill-trial.md) to separate routing, execution and added value.
+For a batch of traces or a disputed rubric, use [error coding and blind review](grading.md) before tuning a judge. When testing an agent skill, use the [skill trial](skill-trial.md) to separate routing, execution and added value.
 
 ## Procedure
 

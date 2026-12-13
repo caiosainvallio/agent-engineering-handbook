@@ -25,6 +25,7 @@ A edição local acompanha oito etapas de [construção](book/requisitos.qmd) a 
 |Gestão de contexto e memória|[Escolher o que preservar em cada turno](book/contexto.qmd)|
 |Riscos e segurança|[Analisar acidentes, ataques e desalinhamento](book/riscos.qmd)|
 |Dados, avaliação e otimização|[Investigar erros](book/andrew-ng.qmd) e [comparar versões](book/benchmarks.qmd)|
+|Curso de avaliação de Marina Wyss|[Testar uma rubrica](book/juizes.qmd#concordancia-revisores) e [reproduzir uma falha de contexto](book/avaliacao.qmd#fonte-oculta)|
 
 O HTML oferece um mapa com ramos expansíveis, diagramas, exercícios comentados e sete experimentos interativos. As simulações usam hipóteses explícitas. Consulte as [referências](book/referencias.qmd) para localizar os estudos e distinguir exemplos didáticos de resultados empíricos.
 

@@ -116,3 +116,40 @@ class Evidence(unittest.TestCase):
         )
         self.assertEqual(report["false_accept"]["rate"], 1)
         self.assertIsNone(report["false_reject"]["rate"])
+
+    def test_blind_review_before_adjudication(self):
+        score = runpy.run_path(str(E / "calibrate.py"))["score"]
+        rows = [
+            dict(id="a", a="pass", b="pass"),
+            dict(id="b", a="fail", b="pass"),
+            dict(id="c", a="fail", b="fail"),
+            dict(id="d", a="abstain", b="abstain"),
+        ]
+        report = score(rows, reviewers_only=True)
+        self.assertEqual(report["reviewer_agreement"]["rate"], 3 / 4)
+        self.assertEqual(report["reviewer_expected_agreement"], 5 / 16)
+        self.assertAlmostEqual(report["reviewer_kappa"], 7 / 11)
+        self.assertEqual(report["reviewer_disagreement"], ["b"])
+        self.assertNotIn("false_accept", report)
+        with self.assertRaises(ValueError):
+            score(rows)
+        self.assertIsNone(score(rows[:1], reviewers_only=True)["reviewer_kappa"])
+        for invalid in ([], rows * 2, [dict(rows[0], a="")]):
+            with self.assertRaises(ValueError):
+                score(invalid, reviewers_only=True)
+
+    def test_judge_abstentions_are_not_correct_decisions(self):
+        score = runpy.run_path(str(E / "calibrate.py"))["score"]
+        rows = [
+            dict(id=str(i), a=a, b=b, reference=a, judge=judge)
+            for i, (a, b, judge) in enumerate([
+                ("pass", "fail", "pass"), ("pass", "fail", "abstain"),
+                ("fail", "pass", "fail"), ("fail", "pass", "abstain"),
+            ])
+        ]
+        report = score(rows)
+        self.assertEqual(report["reviewer_kappa"], -1)
+        for key in ("true_accept", "true_reject", "abstain"):
+            self.assertEqual(report[key]["rate"], 0.5)
+        self.assertEqual(report["false_accept"]["rate"], 0)
+        self.assertEqual(report["false_reject"]["rate"], 0)

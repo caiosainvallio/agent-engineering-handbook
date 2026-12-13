@@ -14,6 +14,12 @@ For a metric, historical replay or cross-source synthesis, use the [analytical e
 4. Keep permissions and unfinished commitments in authoritative state. Replace bulky completed observations with scoped handles. Retain a stable reusable prefix where supported. Revalidate access and versions on resume. Compare cold and warm latency separately from tool waits.
 5. Propose or implement the smallest change at the failing stage. Give a fixture that fails before the change, the expected evidence after it and a reason to revert. Keep raw private content out of reports.
 
+## When a correct refusal hides lost evidence
+
+Keep source availability in the authorized corpus distinct from delivery to a particular turn. In a controlled fixture, compare an absent record, a present record hidden from the policy and the same record delivered. The first two may require the same safe fallback. Only the second signals a delivery failure. Record the first boundary that lost the evidence and who owns the repair.
+
+For a history-dependent failure, replay a fixed prefix and matching state before and after compaction or handoff. Use the same final request and exclude later events. Check that an earlier constraint still holds and that a supplied fact is used. Remove the fact from both history and state as a control where clarification is appropriate. Recheck authority at execution.
+
 ## Acceptance
 
 Account for the entire window when relevant. A claim points to current authorized evidence or the agent abstains. State which alternative cause remains plausible. Report quality alongside tokens and latency.

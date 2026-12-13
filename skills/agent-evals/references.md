@@ -11,6 +11,10 @@ Public sessions from [Stanford CS329Z](https://cs329z.stanford.edu/). Procedures
 - [Data Selection & Quality](https://youtu.be/y2cwbmOy12U) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf)
 - [Optimization](https://youtu.be/e_m99aR7_3Q) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf)
 
+## Error analysis and calibration
+
+Marina Wyss, [AI Evals Full Course](https://www.marinawyss.com/blog/ai-evals-course). See [rubric agreement](https://youtu.be/yeigEJPhag0?t=1458) and [reviewing changed answers](https://youtu.be/yeigEJPhag0?t=3849). See the [definition of Cohen’s kappa](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html) for the unweighted calculation.
+
 ## AI Engineer
 
 These talks inform the field tests. Examples, thresholds and procedures in this package are editorial adaptations.
