@@ -132,6 +132,19 @@ Guest Lecture: Terminal-Bench · [Vídeo](https://youtu.be/7GW-9ug2nvw) · [Slid
 - [Merrill et al. "Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces." ICLR (2026).](https://arxiv.org/abs/2601.11868)
 - [Documentação do Harbor](https://harborframework.com/docs)
 
+## Curso de avaliação de Marina Wyss {#fonte-wyss}
+
+Marina Wyss. [AI Evals Full Course](https://youtu.be/yeigEJPhag0) e [guia da autora](https://www.marinawyss.com/blog/ai-evals-course), dezembro de 2026. Os casos de editais e o código de calibração são adaptações locais.
+
+|Trecho do vídeo|Aplicação no livro|
+|---|---|
+|[11:15 · Análise de erros](https://youtu.be/yeigEJPhag0?t=675)|[Da anotação à rubrica](andrew-ng.qmd#anotacao-rubrica)|
+|[24:18 · Concordância](https://youtu.be/yeigEJPhag0?t=1458) e [45:00 · Juiz](https://youtu.be/yeigEJPhag0?t=2700)|[Separar as duas medições](juizes.qmd#concordancia-revisores)|
+|[55:05 · Evidência entre turnos](https://youtu.be/yeigEJPhag0?t=3305)|[Histórico fixo](contexto.qmd#replay-turno)|
+|[1:04:09 · Caso T20](https://youtu.be/yeigEJPhag0?t=3849)|[Fonte ausente ou omitida](avaliacao.qmd#fonte-oculta)|
+
+Para a definição de κ e o caso de denominador nulo, consulte a [documentação do coeficiente de Cohen](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html). O cálculo da skill usa apenas a biblioteca padrão do Python.
+
 ## AI Engineer
 
 A [seleção comentada](ai-engineer.qmd#trilhas) liga cada aplicação ao vídeo com minutagem e à ficha do [catálogo oficial](https://ai.engineer/data). Os testes locais são propostas editoriais. Os relatos das equipes dependem de modelo, ambiente e amostra.

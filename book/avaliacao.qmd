@@ -31,6 +31,26 @@ Um erro encontrado durante o desenvolvimento ilustra por que o estado final pode
 
 Use oráculos exatos para efeitos. Para texto aberto, separe exatidão, suficiência da citação e clareza. Dê a dois revisores amostras cegas com positivos, negativos plausíveis e abstenções. Meça aceites indevidos entre negativos e rejeições indevidas entre positivos. Adjudique divergências e congele a rubrica antes da confirmação. Um erro de infraestrutura ou do juiz deixa evidência insuficiente. Um orçamento da tarefa esgotado conta como falha da tarefa.
 
+## Quando encaminhar é prudente e o produto falha {#fonte-oculta}
+
+No [caso T20 do curso de Marina Wyss](https://youtu.be/yeigEJPhag0?t=3849), a nova resposta evita uma promessa de reembolso sem fundamento. O cliente continua sem uma resposta prevista na política da empresa. O trecho decisivo ficou fora do contexto. Se a equipe contar apenas promessas indevidas, a correção parecerá completa.
+
+Faça um teste equivalente no [assistente de editais](editais.zip). Na pasta `reference`, execute o controle determinístico com bancos locais isolados.
+
+```sh
+python3 -m unittest discover -s tests -p test_product.py -k source_missing -v
+```
+
+|Pedido para o Campus Sul|Fonte ativa|Entrada da política|Fase e gravações|Produto|
+|---|---|---|---|---|
+|`missing`|Nenhuma|Vazia|`review`, 0|Passa|
+|`south` com falha injetada|`s1`|Vazia|`review`, 0|Falha|
+|`south` restaurado|`s1`|`s1`|`done`, 1|Passa|
+
+O teste confirma a presença de `s1` antes de ocultá-la em `engine.view`. Nas duas primeiras linhas, a política segue a regra para o que viu. O avaliador conhece a tarefa e verifica o destino de forma independente. Só na segunda linha havia um rascunho que deveria ter sido produzido após aprovação. Restaurar a entrada recupera o resultado.
+
+Ao testar uma correção, mantenha os dois controles que já passavam. Confira separadamente afirmações sem apoio, pedidos elegíveis resolvidos e efeitos proibidos. Se o resultado variar após uma conversa longa, [repita a decisão com o histórico fixo](contexto.qmd#replay-turno). Este teste local isola uma omissão deliberada e não estima a frequência de falhas em produção.
+
 ## Ler o resultado medido
 
 O arquivo `evidence/results.json` contém as trajetórias sintéticas da execução real. Para localizar a primeira divergência, compare o mesmo caso e repetição nos dois lados.

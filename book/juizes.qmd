@@ -35,6 +35,21 @@ Para sustentação de prazo, use três rótulos. Aceite quando data, campus e vi
 
 Comece com casos reais e falhas conhecidas, especifique sucesso, estabilize o ambiente, combine verificadores e leia trajetórias. Compare o juiz com especialistas, automatize regressões e revise tarefas saturadas. Esse ciclo adapta a orientação sobre infraestrutura de evals indicada nas leituras.
 
+## Os revisores aplicam a mesma regra? {#concordancia-revisores}
+
+Antes de ajustar o juiz, escolha [um único critério](andrew-ng.qmd#anotacao-rubrica) e congele a versão da rubrica. Na pasta de [agent-evals](pratica.qmd#agent-evals), compare os votos originais de duas pessoas. O primeiro comando aceita um CSV com apenas `id,a,b`. O segundo usa também a referência adjudicada e o voto do juiz.
+
+```sh
+python3 calibrate.py calibration.csv --reviewers-only
+python3 calibrate.py calibration.csv
+```
+
+Na amostra sintética, os revisores concordam em 3 de 4 itens. A divergência está em `alternative`. Na ordem `pass`, `fail`, `abstain`, as contagens de A são (1, 2, 1) e as de B são (2, 1, 1). A abstenção explícita constitui uma terceira categoria. Um voto em branco invalida a entrada.
+
+Com essas frequências, dois votos independentes coincidiriam em (1 × 2 + 2 × 1 + 1 × 1) / 16 = 5/16 dos pares. O [kappa de Cohen](referencias.qmd#fonte-wyss) desconta essa parcela da concordância observada. Aqui, κ = (3/4 − 5/16) / (1 − 5/16) = 7/11 ≈ 0,636. Se ambos só usarem a mesma categoria, o denominador zera e o programa retorna `null`.
+
+**O que esse número deixa em aberto?** Os dois reprovaram `wrong_receipt`, mas o juiz o aceitou. Ele rejeitou corretamente 0 de 1 negativo e aceitou 1 de 2 positivos. O quarto item segue sem referência conclusiva. Quatro itens servem para conferir a conta. Para decidir sobre o juiz, examine erros por gravidade em famílias reservadas. Preserve os votos iniciais mesmo depois da arbitragem.
+
 ## Aplicação comentada
 
 Em cinco tentativas com três sucessos, há dez pares. Só um par contém duas falhas. Três contêm dois sucessos. Logo pass@2 = 0,9 e pass^2 = 0,3. Se o seletor não identificar a boa saída, o usuário pode receber menos que 90% de acerto. Meça também o sistema com seleção real. Use a [calculadora](laboratorio.qmd#calculadora) para variar k.

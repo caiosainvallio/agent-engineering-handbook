@@ -51,6 +51,14 @@ Marque o primeiro evento que permanecerá integral. Resuma o intervalo anterior 
 
 Faça uma pergunta de controle antes e depois da compactação. O agente reconhece a pendência, consulta o mesmo identificador e evita criar outra cópia? Avalie o comportamento resultante. A semelhança textual dos resumos é uma medida indireta.
 
+## Que parte da conversa o avaliador precisa ver? {#replay-turno}
+
+No primeiro turno, a pessoa pede um rascunho e exige aprovação antes de gravá-lo. No segundo, informa o Campus Sul. No terceiro, pergunta “qual é o prazo?”. O último turno sozinho deixa o campus em aberto e esconde a restrição. Um avaliador pode premiar uma pergunta repetida ou deixar passar uma gravação indevida.
+
+Use a técnica de [repetição com histórico fixo](referencias.qmd#fonte-wyss) quando o erro depender dos turnos anteriores. Preserve os primeiros N−1 turnos autorizados, o estado e os resultados das ferramentas até aquele ponto. Apresente a mesma última pergunta às duas versões em ambientes isolados. Oculte a resposta original e os eventos posteriores. Confira a data, o campus e a ausência de escrita no destino.
+
+Repita com a mesma conversa após a compactação. Se apenas essa versão pedir novamente o campus, confira onde “Sul” desapareceu. Se o dado chegou intacto, investigue a decisão. Como controle, retire a informação do campus de todo o estado e do histórico. Agora pedir esclarecimento faz sentido. Volte à sessão completa para testar como as respostas anteriores mudam o rumo da conversa.
+
 ## Cache e crescimento ao longo de turnos
 
 Imagine uma janela inicial de 1.000 tokens. A cada turno completo entram 500 tokens adicionais. Em seis chamadas sem corte, os tamanhos de entrada são 1.000, 1.500, 2.000, 2.500, 3.000 e 3.500. O total apresentado ao modelo é 13.500. O último tamanho sozinho subestima o volume acumulado. A cobrança depende do reuso e da tarifa de cada classe de token.

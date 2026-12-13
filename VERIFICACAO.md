@@ -1,8 +1,14 @@
 # Registro de verificações
 
+## Análise de erros e calibração · 13 de dezembro de 2026
+
+A [leitura do curso de Marina Wyss](book/referencias.qmd#fonte-wyss) levou a dois controles reproduzíveis. A [amostra sintética](skills/agent-evals/calibration.csv) tem concordância de 3/4 entre revisores e κ de 7/11. O juiz aceitou o único negativo conhecido. No [teste de editais](book/avaliacao.qmd#fonte-oculta), encaminhar sem gravar passou quando a fonte faltava e falhou quando a entrada ocultou uma fonte ativa. Restaurar a entrada produziu um rascunho.
+
+`make build` passou com 37 testes gerais, 27 de Editais e 10 de Investiga. Foram verificadas 50 páginas, 4.894 referências locais e cinco pacotes. As duas skills passaram por `quick_validate.py`. O teste do Chrome conferiu 50 diagramas em cada largura de 390 e 1.280 pixels. Os controles verificam o cálculo e a falha injetada. Não houve nova medição com modelo nem avaliação com revisores humanos.
+
 ## Segunda revisão · 9 de dezembro de 2026
 
-Esta é a edição local mais recente. As seções abaixo preservam verificações anteriores. O [mapa de implementação](IMPLEMENTACAO.md) liga as sondas A a J às decisões, aos testes e aos critérios ainda abertos.
+O [mapa de implementação](IMPLEMENTACAO.md) liga as sondas A a J às decisões, aos testes e aos critérios ainda abertos.
 
 - **Distribuição.** `make build` passou. Foram 35 testes gerais, 26 de Editais e 10 de Investiga. A checagem dos exemplos extrai e executa os cinco pacotes, inclusive os comandos com falha esperada. O verificador HTML conferiu 50 páginas e 4.864 referências locais. Chrome abriu as páginas a 390 e 1.280 pixels, com 50 diagramas em cada largura. As duas skills passaram pelo `quick_validate.py` do skill-creator. Isso verifica estrutura e exemplos locais.
 - **Editais.** A [nova coleta](reference/evidence/) com Qwen2.5 0.5B quantizado distingue produto e alinhamento de todas as propostas por tentativa. Local teve 16/18 e 14/18 respectivamente. Híbrida teve 18/18 e 16/18. A regra direta atende 18/18 sem inferência. A [errata](book/avaliacao.qmd) atribui corretamente a intervenção ao controlador. O verificador reconstrói as linhas das tabelas e confere o diagnóstico com os eventos.

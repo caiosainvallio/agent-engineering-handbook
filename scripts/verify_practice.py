@@ -228,7 +228,20 @@ def main():
             ],
         )
         run(base / "agent-architecture", [sys.executable, "replay.py"])
-        run(base / "agent-evals", [sys.executable, "calibrate.py", "calibration.csv"])
+        blind, full = blocks("juizes")[0].splitlines()
+        votes = json.loads(shell(base / "agent-evals", blind))
+        report = json.loads(shell(base / "agent-evals", full))
+        require(
+            votes["reviewer_agreement"]["rate"] == 3 / 4
+            and votes["reviewer_kappa"] == 7 / 11
+            and votes["reviewer_disagreement"] == ["alternative"]
+            and "true_reject" not in votes
+            and all(report[k] == v for k, v in votes.items())
+            and report["true_reject"]["rate"] == 0
+            and report["true_accept"]["rate"] == 1 / 2,
+            "reviewer and judge example",
+        )
+        shell(ref, blocks("avaliacao")[1])
         lab = base / "labs"
         shell(lab, blocks("trilhas")[0], 1)
         shell(lab, blocks("campo")[0])

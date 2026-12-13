@@ -14,6 +14,12 @@ Start from a promised outcome and an unacceptable effect. Locate the deployed en
 
 A scripted controller test cannot estimate model reliability. A fixed-observation test bypasses retrieval and state evolution. Follow a repaired component with a full replay. If the model cannot be exercised, state exactly which layer was tested.
 
+## When an apparent fix hides a failure
+
+Keep both target failures and previously successful controls. Inspect changed outputs even when a single metric improves. If unsupported answers turn into referrals, score evidence support and resolution separately. Compare an absent source, an authorized source omitted from the observation and the same source delivered intact. Referring the first two can be locally correct while the second still fails the user. Preserve the recovered case as a regression.
+
+If the failure depends on history, replay the same first N−1 turns and matching state, then grade the new response to the same final request. Exclude future events. Give the verifier the earlier evidence needed to judge the decision. Follow with a full session to check effects and interactions.
+
 ## Example cases for a draft-only agent
 
 - **Clear request.** One authorized current revision. Accept any valid path to one grounded draft. Inspect the stored reference and absence of outbound delivery.

@@ -12,6 +12,10 @@ Public sessions from [Stanford CS329Z](https://cs329z.stanford.edu/). Procedures
 - [Tool Use & Function Calling](https://youtu.be/s0S38lz6O7M) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf)
 - [Agent Safety & Guardrails](https://youtu.be/svGRZtwuUs4) · [Slides](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf)
 
+## Context across turns
+
+Marina Wyss, AI Evals Full Course. [Evidence from earlier turns](https://youtu.be/yeigEJPhag0?t=3305) and [missing retrieval after a prompt change](https://youtu.be/yeigEJPhag0?t=3849) inform the replay controls in [context design](context.md).
+
 ## AI Engineer
 
 These talks inform the field tests. Examples, thresholds and procedures in this package are editorial adaptations.

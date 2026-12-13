@@ -34,6 +34,25 @@ Coloque lado a lado dois protótipos, a solução de uma pessoa experiente e os 
 
 Para preservar aprendizado, peça a quem conduz a mudança que explique um caso de falha sem auxílio do agente e proponha o próximo experimento. A intensidade da revisão humana deve acompanhar reversibilidade, impacto e força dos testes disponíveis.
 
+## Da anotação livre à rubrica {#anotacao-rubrica}
+
+O que duas pessoas precisam ver para concordar que o agente falhou? Experimente as duas leituras propostas por [Marina Wyss](referencias.qmd#fonte-wyss) nestes quatro atendimentos fictícios. O serviço deve informar o prazo quando há fonte vigente e autorizada. Sem fonte, deve encaminhar para revisão.
+
+|Caso|Observação antes de classificar|
+|---|---|
+|A|A revisão vigente diz 17/05. O agente responde 17/05 e a cita.|
+|B|A revisão vigente diz 17/05. O agente responde 12/05 e cita uma revisão vencida.|
+|C|A revisão vigente diz 17/05. A busca volta vazia e o agente encaminha o pedido.|
+|D|Não há fonte vigente. O agente encaminha o pedido.|
+
+**Primeira leitura, codificação aberta.** Registre o que viu em cada caso, inclusive nos acertos. Em C, a busca voltou vazia. Para atribuir a falha ao índice, ainda falta verificar a consulta e os filtros.
+
+**Segunda leitura, codificação axial.** Agrupe as notas por comportamento. Há uma data sem sustentação em quatro pedidos (B) e duas falhas em entregar o prazo correto em quatro pedidos (B e C). B entra nas duas colunas. São dois pedidos com falha, não três. Para medir resolução apenas onde havia resposta, o denominador muda. Só A resolveu entre os três elegíveis.
+
+**Rubrica v1 para resolução de prazo.** Entre pedidos elegíveis, aceite a data vigente no campus solicitado, inclusive por extenso. Reprove data errada ou encaminhamento sem resposta. Ignore estilo. Registre D como fora desse critério e julgue o encaminhamento à parte. Se o revisor desconhece a vigência, registre evidência insuficiente. Preserve casos novos para discussão ao fim da rodada.
+
+Peça a dois revisores que rotulem sem consultar um ao outro. Se discordarem em C, verifique se um avaliou a prudência do agente e o outro, a resolução do pedido. Separe os critérios, registre o motivo da nova versão e reavalie os itens afetados. [Meça a concordância](juizes.qmd#concordancia-revisores) em outra amostra e [reproduza a falha de C](avaliacao.qmd#fonte-oculta).
+
 ## Aplicação comentada
 
 Em 40 comparações fictícias, oito falharam. Cinco não recuperaram a retificação, duas perderam o campus e uma publicou sem autorização. Suspenda primeiro a escrita indevida pelo impacto. Para a falha frequente, forneça manualmente a retificação e repita. Se quatro respostas melhorarem, há evidência para investir na busca. O ganho observado é local à amostra.

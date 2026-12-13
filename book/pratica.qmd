@@ -57,6 +57,8 @@ O agente localiza a primeira divergência e verifica se o avaliador aceita solu�
 
 Na pasta do pacote, rode `python3 compare.py sample.csv`. No exemplo, a aprovação sobe de 1/4 para 2/4 e o custo por sucesso cai de 4 para 3 unidades. Mesmo assim, o caso **d** tem uma nova falha crítica. A decisão é segurar a mudança. Adapte a entrada seguindo `comparison.md`. O programa descreve resultados pareados e não estima significância.
 
+Para investigar divergências, execute `python3 calibrate.py calibration.csv --reviewers-only` e [interprete a concordância](juizes.qmd#concordancia-revisores). Se os revisores discordarem sobre um encaminhamento, use [o teste de fonte oculta](avaliacao.qmd#fonte-oculta) e peça a `agent-architecture` que localize a primeira perda de evidência com o roteiro de `context.md`.
+
 ## Dois testes de campo
 
 Para testar o [controlador do agente](ai-engineer.qmd#contrato), execute `python3 runtime.py` na pasta de arquitetura. A simulação perde a resposta de uma escrita e retoma pela consulta do recibo. O guia `runtime.md` distingue o que ainda precisa ser implementado em produção.

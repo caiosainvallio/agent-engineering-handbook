@@ -279,5 +279,7 @@ Escolha uma candidata sob restrições por grupo e preserve um teste independent
 |A resposta cita a versão errada|[Recuperação](rag.qmd#caso-rag)|[Validade temporal](memoria.qmd#caso-memoria)|
 |A equipe concorda e erra|[Coordenação](equipes.qmd#caso-equipes)|[Incentivos e revisão](riscos.qmd#alinhamento)|
 |A média melhorou, mas há reclamações|[Análise de erros](andrew-ng.qmd#caso-andrew-ng)|[Regressões pareadas](benchmarks.qmd#caso-benchmarks)|
+|O agente encaminha perguntas que poderia resolver|[Fonte ausente ou omitida](avaliacao.qmd#fonte-oculta)|[Evidência de turnos anteriores](contexto.qmd#replay-turno)|
+|Os revisores discordam|[Definir a rubrica](andrew-ng.qmd#anotacao-rubrica)|[Calcular a concordância](juizes.qmd#concordancia-revisores)|
 
 Para localizar uma gravação específica, use a [correspondência com as aulas](mapa.qmd).
