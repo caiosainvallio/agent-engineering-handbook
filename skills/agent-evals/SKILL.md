@@ -9,7 +9,7 @@ description: "Investigate AI agent failures, build regression evals, calibrate g
 
 Use for observed misbehavior, an unreliable grader or a proposed change that needs evidence. For a design question with no measured failure, a small acceptance fixture may suffice. Skip general code reviews and ordinary test runs unrelated to agent behavior.
 
-For agent software, use the [product test matrix](product.md) to distinguish the controller under scripted proposals, model decisions on fixed observations and the complete system under realistic requests. Choose the narrowest test that can isolate the failure. Cross-check final effects independently of the trace.
+For an agent product or a cold-start walk test of a file-based workspace, use the [product test matrix](product.md) to distinguish the controller under scripted proposals, model decisions on fixed observations and the complete system under realistic requests. Choose the narrowest test that can isolate the failure. Cross-check final effects independently of the trace.
 
 To produce labels from observed effects adapt the [offline runner](runner.py) as described in the [release guide](release.md). For release evidence use the [manifest and decision check](release.md). Exchange failing cases and independent oracles through the [shared contract](handoff.md).
 

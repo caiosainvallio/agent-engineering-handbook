@@ -93,3 +93,20 @@ python3 verify.py --historical evidence/hybrid-manifest.json evidence/hybrid-res
 ```
 
 O relatório `evidence/hybrid-decision.json` indica `eligible_for_review`. A correção recuperou as duas tentativas do mesmo pedido. O conjunto já era conhecido e o número de chamadas permaneceu igual. Um ensaio de confirmação precisaria de novas famílias, inclusive casos em que interpretar texto possa superar a regra.
+
+## Laboratório de contexto em arquivos
+
+Na pasta `reference`, execute uma rodada sem modelo ou prepare uma cópia sintética para outro leitor. Use um destino novo. Entregue ao participante apenas a pasta gerada. Peça que localize a fonte, informe a proposta e diga o que depende de aprovação. Depois compare com o percurso programado.
+
+```sh
+python3 -m editais.workspace
+python3 -m editais.workspace --prepare ensaio
+python3 -m editais.workspace --walk ensaio
+python3 -m unittest discover -s tests -p test_workspace.py -v
+```
+
+O modo `--walk` opera sobre pastas de exercício locais de confiança. O mapa tem formato fixo. O hash detecta uma ficha alterada em relação ao índice. Só o serviço verifica validade e autoridade. O leitor não executa instruções dos arquivos.
+
+Para repetir a inferência, use o servidor de Qwen acima com `-c 4096`, mesma porta e variáveis. Rode `python3 -m editais.workspace --local`. A saída é JSON. O código 1 indica ao menos uma tentativa sem aceite. Confira `outcome` para separar infraestrutura e erro de decisão. A gravação local em cada cenário é simulada em banco descartável. Não há publicação.
+
+Em `evidence/workspace.json`, `run` registra pesos, backend e hashes do código. Compare os braços A (mensagem completa), B (catálogo e ficha sob demanda) e C (dois papéis com consenso em código) por caso. Em cada linha, `calls` lista propostas e bytes de texto, `walks` registra as leituras de B, `interventions` conta divergências entre a proposta final do turno e a regra, `writes` conta os rascunhos e `ms` inclui a preparação e a consulta ao destino. Os dados são sintéticos. Os nove casos e os critérios vêm de `editais.evaluate`.

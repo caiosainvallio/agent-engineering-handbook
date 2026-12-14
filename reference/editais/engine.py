@@ -313,10 +313,10 @@ def advance(path, actor, key, proposer=None):
         return save(db, s, "approval")
 
 
-def run(path, actor, key):
+def run(path, actor, key, *, proposer=None):
     # A provider error yields control to the caller for bounded, delayed retry.
     for _ in range(8):
-        if advance(path, actor, key) != "ready":
+        if advance(path, actor, key, proposer) != "ready":
             break
         if status(path, actor, key)["reason"]:
             break

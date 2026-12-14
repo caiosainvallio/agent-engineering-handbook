@@ -16,11 +16,12 @@ Livro em português brasileiro e duas skills portáveis para projetar, avaliar e
 |[Avaliar as skills](book/campo.qmd)|Piloto limitado, protocolo em sessões limpas e revisão dos artefatos|
 |[Registro de verificação](VERIFICACAO.md)|Medições, contraprovas e limites desta edição|
 
-A edição local acompanha oito etapas de [construção](book/requisitos.qmd) a [operação](book/operacao.qmd). O [assistente de editais](reference/README.md) roda com Python 3.11+ sem credenciais. Execute `python3 reference/ci.py` para testar. Consulte o [ensaio com modelo real](book/avaliacao.qmd), as [24 fichas de palestras](book/palestras.qmd) e a [análise dos sete repositórios](book/repositorios.qmd). A tabela abaixo é um índice temático complementar. O site acompanha a última publicação manual e pode estar em uma revisão anterior.
+A edição local acompanha oito etapas de [construção](book/requisitos.qmd) a [operação](book/operacao.qmd). O [assistente de editais](reference/README.md) roda com Python 3.11+ sem credenciais. Execute `python3 reference/ci.py` para testar. Consulte o [ensaio com modelo real](book/avaliacao.qmd), as [24 fichas de palestras](book/palestras.qmd) e a [análise dos oito repositórios](book/repositorios.qmd). A tabela abaixo é um índice temático complementar. O site acompanha a última publicação manual e pode estar em uma revisão anterior.
 
 |Assunto|Por onde começar|
 |---|---|
 |Padrões de workflow|[Encadear, rotear, paralelizar, delegar e revisar](book/workflows.qmd)|
+|Contexto em arquivos|[Comparar três políticas em Editais e ensaiar a retomada](book/arquiteturas.qmd#icm)|
 |Padrões de agentes|[Comparar ReAct, CodeAct e arquiteturas compostas](book/arquiteturas.qmd)|
 |Gestão de contexto e memória|[Escolher o que preservar em cada turno](book/contexto.qmd)|
 |Riscos e segurança|[Analisar acidentes, ataques e desalinhamento](book/riscos.qmd)|

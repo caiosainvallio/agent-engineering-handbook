@@ -63,6 +63,13 @@ Separe a qualidade da transformação, as transições de estado e a recuperaç�
 Quando a próxima ação depende do que foi observado?
 
 <details class="twig">
+<summary>Contexto em arquivos</summary>
+
+O leitor sabe quando abrir uma ficha e quando pedir esclarecimento? [Comparar três políticas em Editais](arquiteturas.qmd#icm) e [ensaiar uma retomada](arquiteturas.qmd#walk-test).
+
+</details>
+
+<details class="twig">
 <summary>ReAct e CodeAct</summary>
 
 Combine decisão adaptativa e execução em código. Compare com uma função em lote sob o mesmo orçamento. [Explorar ReAct e CodeAct](arquiteturas.qmd#orcamento)

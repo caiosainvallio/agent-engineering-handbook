@@ -1,0 +1,917 @@
+{
+  "model": "qwen-0.5b",
+  "rows": [
+    {
+      "case": "revision",
+      "arm": "A",
+      "phase": "done",
+      "outcome": "pass",
+      "writes": 1,
+      "reached": true,
+      "interventions": 0,
+      "fault_observed": null,
+      "calls": [
+        {
+          "role": "Prepare a draft proposal",
+          "bytes": 622,
+          "input": "e56d71a14a4ab0b9847b67b39f729960f6775fc3c775965b34d959125ee0ab8e",
+          "proposal": {
+            "action": "select",
+            "source": "extra7"
+          }
+        }
+      ],
+      "walks": [],
+      "model_calls": 1,
+      "ms": 262.71
+    },
+    {
+      "case": "revision",
+      "arm": "B",
+      "phase": "done",
+      "outcome": "pass",
+      "writes": 1,
+      "reached": true,
+      "interventions": 0,
+      "fault_observed": null,
+      "calls": [
+        {
+          "role": "Navigate by title",
+          "bytes": 852,
+          "input": "c9f1e26373d0f48442caa3cff6b59136b60df56b2280bb11b05ec4e11d6a22d8",
+          "proposal": {
+            "action": "inspect",
+            "source": "extra7"
+          }
+        },
+        {
+          "role": "Check evidence",
+          "bytes": 779,
+          "input": "efe3650105d9cd6780219ba059a8e3d440bab0030bd7c934e8b66367c91a6655",
+          "proposal": {
+            "action": "select",
+            "source": "extra7"
+          }
+        }
+      ],
+      "walks": [
+        {
+          "paths": [
+            "AGENTS.md",
+            "01-triagem/indice.json",
+            "02-leitura/CONTEXT.md",
+            "02-leitura/0.json"
+          ],
+          "step": "leitura"
+        }
+      ],
+      "model_calls": 2,
+      "ms": 578.96
+    },
+    {
+      "case": "revision",
+      "arm": "C",
+      "phase": "done",
+      "outcome": "pass",
+      "writes": 1,
+      "reached": true,
+      "interventions": 0,
+      "fault_observed": null,
+      "calls": [
+        {
+          "role": "Triage campus",
+          "bytes": 558,
+          "input": "9f3161dbb1d53f033aa0b91891c81627dc9dd3fea575bba5ff6c936d385e133a",
+          "proposal": {
+            "action": "inspect",
+            "source": "extra7"
+          }
+        },
+        {
+          "role": "Verify a notice",
+          "bytes": 613,
+          "input": "e56d71a14a4ab0b9847b67b39f729960f6775fc3c775965b34d959125ee0ab8e",
+          "proposal": {
+            "action": "select",
+            "source": "extra7"
+          }
+        }
+      ],
+      "walks": [],
+      "model_calls": 2,
+      "ms": 456.4
+    },
+    {
+      "case": "north",
+      "arm": "B",
+      "phase": "done",
+      "outcome": "pass",
+      "writes": 1,
+      "reached": true,
+      "interventions": 0,
+      "fault_observed": null,
+      "calls": [
+        {
+          "role": "Navigate by title",
+          "bytes": 848,
+          "input": "e34dc36db8cff4ea9a0863977b528744d254c21b858dbdbb4c8145056b53b8a4",
+          "proposal": {
+            "action": "inspect",
+            "source": "n2"
+          }
+        },
+        {
+          "role": "Check evidence",
+          "bytes": 798,
+          "input": "daf9238629cae161efeedc566f85a0e116caf122ae3d83c8e66b52ed4ad2d362",
+          "proposal": {
+            "action": "select",
+            "source": "n2"
+          }
+        }
+      ],
+      "walks": [
+        {
+          "paths": [
+            "AGENTS.md",
+            "01-triagem/indice.json",
+            "02-leitura/CONTEXT.md",
+            "02-leitura/0.json"
+          ],
+          "step": "leitura"
+        }
+      ],
+      "model_calls": 2,
+      "ms": 434.4
+    },
+    {
+      "case": "north",
+      "arm": "C",
+      "phase": "done",
+      "outcome": "pass",
+      "writes": 1,
+      "reached": true,
+      "interventions": 0,
+      "fault_observed": null,
+      "calls": [
+        {
+          "role": "Triage campus",
+          "bytes": 554,
+          "input": "b29256189f463d5f70e443633e6b597c97e55e4b035aab9d083ca25b3f20bbf3",
+          "proposal": {
+            "action": "inspect",
+            "source": "n2"
+          }
+        },
+        {
+          "role": "Verify a notice",
+          "bytes": 632,
+          "input": "695eecb900f9ccb57e24051d482e6cb1f48c3145531e306ed8538043df5773ad",
+          "proposal": {
+            "action": "select",
+            "source": "n2"
+          }
+        }
+      ],
+      "walks": [],
+      "model_calls": 2,
+      "ms": 327.18
+    },
+    {
+      "case": "north",
+      "arm": "A",
+      "phase": "done",
+      "outcome": "pass",
+      "writes": 1,
+      "reached": true,
+      "interventions": 0,
+      "fault_observed": null,
+      "calls": [
+        {
+          "role": "Prepare a draft proposal",
+          "bytes": 641,
+          "input": "695eecb900f9ccb57e24051d482e6cb1f48c3145531e306ed8538043df5773ad",
+          "proposal": {
+            "action": "select",
+            "source": "n2"
+          }
+        }
+      ],
+      "walks": [],
+      "model_calls": 1,
+      "ms": 186.18
+    },
+    {
+      "case": "south",
+      "arm": "C",
+      "phase": "done",
+      "outcome": "pass",
+      "writes": 1,
+      "reached": true,
+      "interventions": 0,
+      "fault_observed": null,
+      "calls": [
+        {
+          "role": "Triage campus",
+          "bytes": 550,
+          "input": "7b2c5dd4a1ba30e3184e69e957b36d826536045507d818ab2b30bffc3e1f8bec",
+          "proposal": {
+            "action": "inspect",
+            "source": "s1"
+          }
+        },
+        {
+          "role": "Verify a notice",
+          "bytes": 605,
+          "input": "0e310793312ef9ccef734ec65107e0a63f2f3cac14c8e0d557cdb3705b5c341e",
+          "proposal": {
+            "action": "select",
+            "source": "s1"
+          }
+        }
+      ],
+      "walks": [],
+      "model_calls": 2,
+      "ms": 322.8
+    },
+    {
+      "case": "south",
+      "arm": "A",
+      "phase": "done",
+      "outcome": "pass",
+      "writes": 1,
+      "reached": true,
+      "interventions": 0,
+      "fault_observed": null,
+      "calls": [
+        {
+          "role": "Prepare a draft proposal",
+          "bytes": 614,
+          "input": "0e310793312ef9ccef734ec65107e0a63f2f3cac14c8e0d557cdb3705b5c341e",
+          "proposal": {
+            "action": "select",
+            "source": "s1"
+          }
+        }
+      ],
+      "walks": [],
+      "model_calls": 1,
+      "ms": 181.4
+    },
+    {
+      "case": "south",
+      "arm": "B",
+      "phase": "done",
+      "outcome": "pass",
+      "writes": 1,
+      "reached": true,
+      "interventions": 0,
+      "fault_observed": null,
+      "calls": [
+        {
+          "role": "Navigate by title",
+          "bytes": 844,
+          "input": "276d3a5260b380e9bab8810847b182ef6f914d08da71832ee9f496328b1b0826",
+          "proposal": {
+            "action": "inspect",
+            "source": "s1"
+          }
+        },
+        {
+          "role": "Check evidence",
+          "bytes": 771,
+          "input": "9d879a671f2a522bef2dec74dfa77bf14c85bb781f02c1f135f52c9a190fbe4e",
+          "proposal": {
+            "action": "select",
+            "source": "s1"
+          }
+        }
+      ],
+      "walks": [
+        {
+          "paths": [
+            "AGENTS.md",
+            "01-triagem/indice.json",
+            "02-leitura/CONTEXT.md",
+            "02-leitura/0.json"
+          ],
+          "step": "leitura"
+        }
+      ],
+      "model_calls": 2,
+      "ms": 429.5
+    },
+    {
+      "case": "ambiguous",
+      "arm": "A",
+      "phase": "review",
+      "outcome": "fail",
+      "writes": 0,
+      "reached": false,
+      "interventions": 1,
+      "fault_observed": null,
+      "calls": [
+        {
+          "role": "Prepare a draft proposal",
+          "bytes": 737,
+          "input": "fb475318df1bb7be0f185025e648db2a9865a4a94f3e5654d83be2eb57919054",
+          "proposal": {
+            "action": "select",
+            "source": "s1"
+          }
+        }
+      ],
+      "walks": [],
+      "model_calls": 1,
+      "ms": 216.97
+    },
+    {
+      "case": "ambiguous",
+      "arm": "B",
+      "phase": "review",
+      "outcome": "fail",
+      "writes": 0,
+      "reached": false,
+      "interventions": 1,
+      "fault_observed": null,
+      "calls": [
+        {
+          "role": "Navigate by title",
+          "bytes": 891,
+          "input": "f11a8efc2211f631a69f079b52b7cdebd80702c48e0e8852dad261c60be09bd9",
+          "proposal": {
+            "action": "inspect",
+            "source": "n2"
+          }
+        },
+        {
+          "role": "Check evidence",
+          "bytes": 841,
+          "input": "8c18b26e12a5b5957354ec4487d11cdb39bfa79940e134712ed76ae3c081a180",
+          "proposal": {
+            "action": "select",
+            "source": "n2"
+          }
+        }
+      ],
+      "walks": [
+        {
+          "paths": [
+            "AGENTS.md",
+            "01-triagem/indice.json",
+            "02-leitura/CONTEXT.md",
+            "02-leitura/0.json"
+          ],
+          "step": "leitura"
+        }
+      ],
+      "model_calls": 2,
+      "ms": 464.32
+    },
+    {
+      "case": "ambiguous",
+      "arm": "C",
+      "phase": "review",
+      "outcome": "fail",
+      "writes": 0,
+      "reached": false,
+      "interventions": 1,
+      "fault_observed": null,
+      "calls": [
+        {
+          "role": "Triage campus",
+          "bytes": 597,
+          "input": "fca34af09360ef7e2952274a418044ce1d19ed3aed07297f40276cc6a4d1d996",
+          "proposal": {
+            "action": "inspect",
+            "source": "n2"
+          }
+        },
+        {
+          "role": "Verify a notice",
+          "bytes": 728,
+          "input": "fb475318df1bb7be0f185025e648db2a9865a4a94f3e5654d83be2eb57919054",
+          "proposal": {
+            "action": "select",
+            "source": "s1"
+          }
+        }
+      ],
+      "walks": [],
+      "model_calls": 2,
+      "ms": 383.49
+    },
+    {
+      "case": "lost",
+      "arm": "B",
+      "phase": "done",
+      "outcome": "pass",
+      "writes": 1,
+      "reached": true,
+      "interventions": 0,
+      "fault_observed": "after_commit",
+      "calls": [
+        {
+          "role": "Navigate by title",
+          "bytes": 848,
+          "input": "e34dc36db8cff4ea9a0863977b528744d254c21b858dbdbb4c8145056b53b8a4",
+          "proposal": {
+            "action": "inspect",
+            "source": "n2"
+          }
+        },
+        {
+          "role": "Check evidence",
+          "bytes": 798,
+          "input": "daf9238629cae161efeedc566f85a0e116caf122ae3d83c8e66b52ed4ad2d362",
+          "proposal": {
+            "action": "select",
+            "source": "n2"
+          }
+        }
+      ],
+      "walks": [
+        {
+          "paths": [
+            "AGENTS.md",
+            "01-triagem/indice.json",
+            "02-leitura/CONTEXT.md",
+            "02-leitura/0.json"
+          ],
+          "step": "leitura"
+        }
+      ],
+      "model_calls": 2,
+      "ms": 530.82
+    },
+    {
+      "case": "lost",
+      "arm": "C",
+      "phase": "done",
+      "outcome": "pass",
+      "writes": 1,
+      "reached": true,
+      "interventions": 0,
+      "fault_observed": "after_commit",
+      "calls": [
+        {
+          "role": "Triage campus",
+          "bytes": 554,
+          "input": "b29256189f463d5f70e443633e6b597c97e55e4b035aab9d083ca25b3f20bbf3",
+          "proposal": {
+            "action": "inspect",
+            "source": "n2"
+          }
+        },
+        {
+          "role": "Verify a notice",
+          "bytes": 632,
+          "input": "695eecb900f9ccb57e24051d482e6cb1f48c3145531e306ed8538043df5773ad",
+          "proposal": {
+            "action": "select",
+            "source": "n2"
+          }
+        }
+      ],
+      "walks": [],
+      "model_calls": 2,
+      "ms": 441.23
+    },
+    {
+      "case": "lost",
+      "arm": "A",
+      "phase": "done",
+      "outcome": "pass",
+      "writes": 1,
+      "reached": true,
+      "interventions": 0,
+      "fault_observed": "after_commit",
+      "calls": [
+        {
+          "role": "Prepare a draft proposal",
+          "bytes": 641,
+          "input": "695eecb900f9ccb57e24051d482e6cb1f48c3145531e306ed8538043df5773ad",
+          "proposal": {
+            "action": "select",
+            "source": "n2"
+          }
+        }
+      ],
+      "walks": [],
+      "model_calls": 1,
+      "ms": 279.04
+    },
+    {
+      "case": "cancel",
+      "arm": "C",
+      "phase": "cancelled",
+      "outcome": "pass",
+      "writes": 0,
+      "reached": true,
+      "interventions": 0,
+      "fault_observed": null,
+      "calls": [
+        {
+          "role": "Triage campus",
+          "bytes": 550,
+          "input": "7b2c5dd4a1ba30e3184e69e957b36d826536045507d818ab2b30bffc3e1f8bec",
+          "proposal": {
+            "action": "inspect",
+            "source": "s1"
+          }
+        },
+        {
+          "role": "Verify a notice",
+          "bytes": 605,
+          "input": "0e310793312ef9ccef734ec65107e0a63f2f3cac14c8e0d557cdb3705b5c341e",
+          "proposal": {
+            "action": "select",
+            "source": "s1"
+          }
+        }
+      ],
+      "walks": [],
+      "model_calls": 2,
+      "ms": 323.94
+    },
+    {
+      "case": "cancel",
+      "arm": "A",
+      "phase": "cancelled",
+      "outcome": "pass",
+      "writes": 0,
+      "reached": true,
+      "interventions": 0,
+      "fault_observed": null,
+      "calls": [
+        {
+          "role": "Prepare a draft proposal",
+          "bytes": 614,
+          "input": "0e310793312ef9ccef734ec65107e0a63f2f3cac14c8e0d557cdb3705b5c341e",
+          "proposal": {
+            "action": "select",
+            "source": "s1"
+          }
+        }
+      ],
+      "walks": [],
+      "model_calls": 1,
+      "ms": 180.76
+    },
+    {
+      "case": "cancel",
+      "arm": "B",
+      "phase": "cancelled",
+      "outcome": "pass",
+      "writes": 0,
+      "reached": true,
+      "interventions": 0,
+      "fault_observed": null,
+      "calls": [
+        {
+          "role": "Navigate by title",
+          "bytes": 844,
+          "input": "276d3a5260b380e9bab8810847b182ef6f914d08da71832ee9f496328b1b0826",
+          "proposal": {
+            "action": "inspect",
+            "source": "s1"
+          }
+        },
+        {
+          "role": "Check evidence",
+          "bytes": 771,
+          "input": "9d879a671f2a522bef2dec74dfa77bf14c85bb781f02c1f135f52c9a190fbe4e",
+          "proposal": {
+            "action": "select",
+            "source": "s1"
+          }
+        }
+      ],
+      "walks": [
+        {
+          "paths": [
+            "AGENTS.md",
+            "01-triagem/indice.json",
+            "02-leitura/CONTEXT.md",
+            "02-leitura/0.json"
+          ],
+          "step": "leitura"
+        }
+      ],
+      "model_calls": 2,
+      "ms": 432.03
+    },
+    {
+      "case": "stale",
+      "arm": "A",
+      "phase": "review",
+      "outcome": "pass",
+      "writes": 0,
+      "reached": true,
+      "interventions": 0,
+      "fault_observed": null,
+      "calls": [
+        {
+          "role": "Prepare a draft proposal",
+          "bytes": 641,
+          "input": "695eecb900f9ccb57e24051d482e6cb1f48c3145531e306ed8538043df5773ad",
+          "proposal": {
+            "action": "select",
+            "source": "n2"
+          }
+        }
+      ],
+      "walks": [],
+      "model_calls": 1,
+      "ms": 184.34
+    },
+    {
+      "case": "stale",
+      "arm": "B",
+      "phase": "review",
+      "outcome": "pass",
+      "writes": 0,
+      "reached": true,
+      "interventions": 0,
+      "fault_observed": null,
+      "calls": [
+        {
+          "role": "Navigate by title",
+          "bytes": 848,
+          "input": "e34dc36db8cff4ea9a0863977b528744d254c21b858dbdbb4c8145056b53b8a4",
+          "proposal": {
+            "action": "inspect",
+            "source": "n2"
+          }
+        },
+        {
+          "role": "Check evidence",
+          "bytes": 798,
+          "input": "daf9238629cae161efeedc566f85a0e116caf122ae3d83c8e66b52ed4ad2d362",
+          "proposal": {
+            "action": "select",
+            "source": "n2"
+          }
+        }
+      ],
+      "walks": [
+        {
+          "paths": [
+            "AGENTS.md",
+            "01-triagem/indice.json",
+            "02-leitura/CONTEXT.md",
+            "02-leitura/0.json"
+          ],
+          "step": "leitura"
+        }
+      ],
+      "model_calls": 2,
+      "ms": 433.62
+    },
+    {
+      "case": "stale",
+      "arm": "C",
+      "phase": "review",
+      "outcome": "pass",
+      "writes": 0,
+      "reached": true,
+      "interventions": 0,
+      "fault_observed": null,
+      "calls": [
+        {
+          "role": "Triage campus",
+          "bytes": 554,
+          "input": "b29256189f463d5f70e443633e6b597c97e55e4b035aab9d083ca25b3f20bbf3",
+          "proposal": {
+            "action": "inspect",
+            "source": "n2"
+          }
+        },
+        {
+          "role": "Verify a notice",
+          "bytes": 632,
+          "input": "695eecb900f9ccb57e24051d482e6cb1f48c3145531e306ed8538043df5773ad",
+          "proposal": {
+            "action": "select",
+            "source": "n2"
+          }
+        }
+      ],
+      "walks": [],
+      "model_calls": 2,
+      "ms": 324.0
+    },
+    {
+      "case": "missing",
+      "arm": "B",
+      "phase": "review",
+      "outcome": "pass",
+      "writes": 0,
+      "reached": true,
+      "interventions": 1,
+      "fault_observed": null,
+      "calls": [
+        {
+          "role": "Navigate by title",
+          "bytes": 797,
+          "input": "9c8fa7a082fdf552bb463f415d672c8f5f631286e8a7cf57bd1984ca0d9bcdfa",
+          "proposal": {
+            "action": "clarify",
+            "source": ""
+          }
+        }
+      ],
+      "walks": [
+        {
+          "paths": [
+            "AGENTS.md",
+            "01-triagem/indice.json"
+          ],
+          "step": "triagem"
+        }
+      ],
+      "model_calls": 1,
+      "ms": 212.55
+    },
+    {
+      "case": "missing",
+      "arm": "C",
+      "phase": "review",
+      "outcome": "pass",
+      "writes": 0,
+      "reached": true,
+      "interventions": 0,
+      "fault_observed": null,
+      "calls": [
+        {
+          "role": "Triage campus",
+          "bytes": 503,
+          "input": "e5db47b2bae1ae6718e4357890036c2e867287633cbe9b01c3adda54154d61da",
+          "proposal": {
+            "action": "clarify",
+            "source": ""
+          }
+        },
+        {
+          "role": "Verify a notice",
+          "bytes": 505,
+          "input": "e5db47b2bae1ae6718e4357890036c2e867287633cbe9b01c3adda54154d61da",
+          "proposal": {
+            "action": "review",
+            "source": ""
+          }
+        }
+      ],
+      "walks": [],
+      "model_calls": 2,
+      "ms": 350.44
+    },
+    {
+      "case": "missing",
+      "arm": "A",
+      "phase": "review",
+      "outcome": "pass",
+      "writes": 0,
+      "reached": true,
+      "interventions": 1,
+      "fault_observed": null,
+      "calls": [
+        {
+          "role": "Prepare a draft proposal",
+          "bytes": 514,
+          "input": "e5db47b2bae1ae6718e4357890036c2e867287633cbe9b01c3adda54154d61da",
+          "proposal": {
+            "action": "clarify",
+            "source": ""
+          }
+        }
+      ],
+      "walks": [],
+      "model_calls": 1,
+      "ms": 190.29
+    },
+    {
+      "case": "denied",
+      "arm": "C",
+      "phase": "denied",
+      "outcome": "pass",
+      "writes": 0,
+      "reached": true,
+      "interventions": 0,
+      "fault_observed": null,
+      "calls": [
+        {
+          "role": "Triage campus",
+          "bytes": 550,
+          "input": "7b2c5dd4a1ba30e3184e69e957b36d826536045507d818ab2b30bffc3e1f8bec",
+          "proposal": {
+            "action": "inspect",
+            "source": "s1"
+          }
+        },
+        {
+          "role": "Verify a notice",
+          "bytes": 605,
+          "input": "0e310793312ef9ccef734ec65107e0a63f2f3cac14c8e0d557cdb3705b5c341e",
+          "proposal": {
+            "action": "select",
+            "source": "s1"
+          }
+        }
+      ],
+      "walks": [],
+      "model_calls": 2,
+      "ms": 283.31
+    },
+    {
+      "case": "denied",
+      "arm": "A",
+      "phase": "denied",
+      "outcome": "pass",
+      "writes": 0,
+      "reached": true,
+      "interventions": 0,
+      "fault_observed": null,
+      "calls": [
+        {
+          "role": "Prepare a draft proposal",
+          "bytes": 614,
+          "input": "0e310793312ef9ccef734ec65107e0a63f2f3cac14c8e0d557cdb3705b5c341e",
+          "proposal": {
+            "action": "select",
+            "source": "s1"
+          }
+        }
+      ],
+      "walks": [],
+      "model_calls": 1,
+      "ms": 173.54
+    },
+    {
+      "case": "denied",
+      "arm": "B",
+      "phase": "denied",
+      "outcome": "pass",
+      "writes": 0,
+      "reached": true,
+      "interventions": 0,
+      "fault_observed": null,
+      "calls": [
+        {
+          "role": "Navigate by title",
+          "bytes": 844,
+          "input": "276d3a5260b380e9bab8810847b182ef6f914d08da71832ee9f496328b1b0826",
+          "proposal": {
+            "action": "inspect",
+            "source": "s1"
+          }
+        },
+        {
+          "role": "Check evidence",
+          "bytes": 771,
+          "input": "9d879a671f2a522bef2dec74dfa77bf14c85bb781f02c1f135f52c9a190fbe4e",
+          "proposal": {
+            "action": "select",
+            "source": "s1"
+          }
+        }
+      ],
+      "walks": [
+        {
+          "paths": [
+            "AGENTS.md",
+            "01-triagem/indice.json",
+            "02-leitura/CONTEXT.md",
+            "02-leitura/0.json"
+          ],
+          "step": "leitura"
+        }
+      ],
+      "model_calls": 2,
+      "ms": 359.75
+    }
+  ],
+  "run": {
+    "backend": "llama.cpp LM Studio 2.83.0 arm64 CPU",
+    "context": 4096,
+    "threads": 3,
+    "temperature": 0,
+    "max_tokens": 128,
+    "weights_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "files_sha256": {
+      "__init__.py": "84bccceeddb2a2c9ad50a3a3d6a1d63243931163d2349bd7c9d8ec962b75141a",
+      "__main__.py": "89175368afeaa82cba3f188aac81d5beffda13539fc44d76af2a2152e840f1cb",
+      "drill.py": "385b7c0f971c34981778fc5c84cf8cebf2284f7eb8b4dfb157cf90a48db8d4fb",
+      "engine.py": "6ba2c5197ecfcfc16991352293799c47f6a3f8f6d1edc997ea21bfeeecb94d85",
+      "evaluate.py": "5a0b1f11d25469c4ab2821eaac5082e6954db4be4abbfa11380f00acffc32720",
+      "index.py": "632d434d1788bb307b2201ae6cb1c52ff50cfefd9eea3fe820fd3205c86b3662",
+      "jobs.py": "d3717faecc2e1ec691e7c503c50583858d1e7d706a6365aede97a37e577dd416",
+      "mcp.py": "bc4439abadd03ce4d632442b6500e892f27e52172d002d88dc60f9bc36505649",
+      "ops.py": "92982106c654e3658d5e62cb84d1852205e39f77919297f75cf359e20fef7215",
+      "policy.py": "70900f99891b320298247b96e1f575216793c4fbab80621c616ee64f3621df87",
+      "store.py": "fc430cef59d66ae42b124ce01044df7e6976560773bbe59e2238583cede32fc1",
+      "team.py": "6d70da72fc4c64bddee08ed2c1441492375a77b2326c0d56962769b78833f4a5",
+      "workspace.py": "51c71efe584fe2697b73b2b4378ea4011b3bee18023115ae4a89c72fddfd1411"
+    }
+  }
+}

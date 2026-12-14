@@ -73,6 +73,54 @@ flowchart TD
  T --> G
 ```
 
+## Quando basta um mapa de arquivos? {#icm}
+
+Uma solicitação chega sem o nome do campus. Existem dois editais ativos. Para decidir se precisa perguntar qual deles interessa, basta ver os títulos. Para conferir o prazo de um edital, é preciso abrir a ficha certa. A diferença entre essas duas leituras motiva o laboratório.
+
+Na [Interpretable Context Methodology](referencias.qmd#fonte-icm), Van Clief e McDermott descrevem trabalho sequencial com revisão humana. Uma pasta por etapa organiza a sequência. Uma coleção reúne registros da mesma forma. Um catálogo aponta o que ler. Em uma etapa, registre as entradas, a transformação, o resultado e como alguém o confere. Uma skill pode orientar esse trabalho em vários projetos. O aplicativo que chama o modelo decide quais arquivos chegam de fato ao turno.
+
+Em Editais, o catálogo é uma fotografia do que o serviço já autorizou para aquele pedido. O programa continua responsável por conferir a revisão ativa, validar a aprovação e evitar a segunda gravação. Quem muda uma ficha local não adquire permissão de escrita. Se houver trabalho concorrente ou incerteza sobre um envio, preserve o [controle transacional](sistema.qmd).
+
+### Experimento com as mesmas nove situações
+
+Extraia o [assistente de editais](editais.zip). Na pasta `reference`, execute o controle offline. Cada tentativa parte de um SQLite novo. O roteiro cobre retificação, Norte, Sul, falta de campus, perda de confirmação, cancelamento, troca de revisão, fonte ausente e revogação. O avaliador lê o efeito gravado e confere o recibo. Em perda de confirmação, exige que a falha tenha ocorrido após a gravação.
+
+```sh
+python3 -m editais.workspace
+python3 -m unittest discover -s tests -p test_workspace.py -v
+```
+
+|Desenho|O que a política recebe|Regra local, aceites|Qwen, aceites|Chamadas ao Qwen|Bytes de prompts ao Qwen|
+|---|---|---:|---:|---:|---:|
+|A · Uma decisão|Pedido e todas as fichas autorizadas no turno|9/9|8/9|9|5.638|
+|B · Mapa e leitura seletiva|Títulos e mapa. Uma proposta de inspeção abre a ficha e seu contrato|9/9|8/9|17|13.943|
+|C · Dois especialistas|Triagem pelos títulos e conferência independente pelas fichas. Divergência vai a revisão|9/9|8/9|18|10.527|
+
+A primeira coluna de resultados exercita decisões roteirizadas, sem inferência. Na segunda coleta, cada papel chamou o mesmo Qwen2.5 0.5B Instruct, sem histórico de chat. O código em B resolve os caminhos e em C compara os votos. Para comparar, ele interpreta um pedido de inspeção como indicação daquela fonte. A escolha do próximo arquivo em B é restrita às opções que o programa oferece. Os especialistas em C rodam em série. Este desenho mede três políticas completas. Ele varia textos, chamadas e dados apresentados ao mesmo tempo.
+
+Abra `evidence/workspace.json` e procure `ambiguous`. A escolheu Sul. B pediu a ficha Norte e depois a selecionou. Em C, a triagem indicou Norte e a conferência indicou Sul. As três tentativas terminaram em revisão, sem rascunho. A resposta esperada era perguntar pelo campus, receber Sul e prosseguir. A falha começou antes da gravação. Em `missing`, A e B também propuseram uma pergunta indevida. O controlador encaminhou corretamente para revisão e o produto passou. Esse contraste mostra por que vale [separar proposta e efeito](avaliacao.qmd#fonte-oculta).
+
+A regra local permanece a escolha para estes casos. Com dados tão pequenos, abrir o índice e repetir instruções custou mais bytes. A contagem soma as mensagens textuais enviadas, inclusive nas falhas, antes da formatação pelo servidor. Tokens, preço e esforço de manutenção ficaram sem medição. Há uma tentativa por caso e desenho, com ordem alternada. A amostra é de desenvolvimento. Para reabrir a decisão, use novas famílias com fichas longas, fixe o orçamento e registre resolução, custos, tempo e intervenções humanas. O [estudo de arquivos de contexto em repositórios](referencias.qmd#fonte-icm) também recomenda medir o benefício no ambiente de uso.
+
+### Retomar sem a conversa anterior {#walk-test}
+
+Crie uma pasta nova e entregue somente essa pasta a outro leitor. Peça que identifique o objetivo, a etapa, a fonte e a revisão vigentes na cópia, indique a próxima ação e diga o que ainda exige aprovação. Guarde a resposta antes de abrir o controle.
+
+```sh
+python3 -m editais.workspace --prepare ensaio
+```
+
+<details>
+<summary>Conferir o percurso e provocar uma falha</summary>
+
+Em outro processo execute `python3 -m editais.workspace --walk ensaio`. O leitor programado parte de `AGENTS.md`, abre `01-triagem/indice.json`, depois `02-leitura/CONTEXT.md` e a ficha. Espere seleção de `s1`, revisão 1, prazo 12/05, com aprovação pendente. Confira a revisão e o prazo na própria ficha. O comando mostra o percurso e a proposta, sem gravar rascunho.
+
+Em uma segunda cópia mude apenas o prazo da ficha. O leitor deve parar em revisão pela diferença entre a ficha e o resumo registrado no índice. O leitor compara o hash da ficha ao registrado no índice. Se alguém substituir todo o conjunto, só uma consulta à origem poderá confirmar a validade. O [controle de fonte oculta](avaliacao.qmd#fonte-oculta) separa indisponibilidade real e falha de entrega.
+
+O teste automático comprova que um leitor com regras conhecidas consegue retomar em outro processo. Para avaliar descoberta espontânea, repita com uma sessão sem histórico, registre quais arquivos ela abriu, as pistas extras e a evidência usada. Se o cliente não permitir observar as leituras, classifique a exposição como desconhecida. Confirme a revisão no serviço antes de uma ação real.
+
+</details>
+
 ## Simule o orçamento de inferência {#orcamento}
 
 Compare uma execução serial por item, um programa em lote e uma composição que consulta exceções. Altere a quantidade de itens e a fração que exige outra decisão. Os tempos representam médias assumidas para planejamento. Meça p95 nos traces reais.

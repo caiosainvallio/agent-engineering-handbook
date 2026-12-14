@@ -59,6 +59,8 @@ Na pasta do pacote, rode `python3 compare.py sample.csv`. No exemplo, a aprovaç
 
 Para investigar divergências, execute `python3 calibrate.py calibration.csv --reviewers-only` e [interprete a concordância](juizes.qmd#concordancia-revisores). Se os revisores discordarem sobre um encaminhamento, use [o teste de fonte oculta](avaliacao.qmd#fonte-oculta) e peça a `agent-architecture` que localize a primeira perda de evidência com o roteiro de `context.md`.
 
+Use também o [laboratório de contexto em arquivos](arquiteturas.qmd#icm). Aplique a seção de mapas em `agent-architecture/context.md` para definir a leitura mínima. Confira em `agent-evals/product.md` como avaliar a retomada em outra sessão.
+
 ## Dois testes de campo
 
 Para testar o [controlador do agente](ai-engineer.qmd#contrato), execute `python3 runtime.py` na pasta de arquitetura. A simulação perde a resposta de uma escrita e retoma pela consulta do recibo. O guia `runtime.md` distingue o que ainda precisa ser implementado em produção.

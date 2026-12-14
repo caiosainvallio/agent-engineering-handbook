@@ -1,5 +1,11 @@
 # Registro de verificações
 
+## Contexto em arquivos e retomada
+
+O [ensaio A/B/C](book/arquiteturas.qmd#icm) usa os nove cenários de Editais. Execute `python3 -m editais.workspace` em `reference` para o controle por regras. Os três desenhos passaram em 9/9, sem inferência. Na [coleta local com Qwen](reference/evidence/workspace.json), cada desenho passou em 8/9 e produziu quatro rascunhos. O caso sem campus ficou em revisão em todos os desenhos, sem pedir esclarecimento. A, B e C consumiram respectivamente 9, 17 e 18 chamadas ao modelo. O código 1 do ensaio local sinalizou a perda. A recomendação é manter a regra atual.
+
+Os [testes de contexto](reference/tests/test_workspace.py) verificam os três desenhos, a ausência de gravação indevida, o controle de ficha oculta, a divergência entre papéis, a indisponibilidade de inferência e a retomada com um leitor programado em outro processo. A coleta não mede descoberta autônoma em outro cliente, custo em tokens ou manutenção ao longo do tempo.
+
 ## Análise de erros e calibração · 13 de dezembro de 2026
 
 A [leitura do curso de Marina Wyss](book/referencias.qmd#fonte-wyss) levou a dois controles reproduzíveis. A [amostra sintética](skills/agent-evals/calibration.csv) tem concordância de 3/4 entre revisores e κ de 7/11. O juiz aceitou o único negativo conhecido. No [teste de editais](book/avaliacao.qmd#fonte-oculta), encaminhar sem gravar passou quando a fonte faltava e falhou quando a entrada ocultou uma fonte ativa. Restaurar a entrada produziu um rascunho.

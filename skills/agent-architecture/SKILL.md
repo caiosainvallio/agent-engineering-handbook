@@ -16,7 +16,7 @@ Start with the product behavior or engineering decision requested. Keep the depl
 - For the agent product itself, use [runtime contracts](runtime.md) when designing the model loop, state transitions or controller tests. Identify the variable decision, trusted enforcement and independent verifier.
 - For deployment, interruptions, migration or retirement, use [operations](operations.md). Pass acceptance cases to evaluation through the [shared contract](handoff.md).
 - For handoffs between clients, recovery choices or agent-assisted migrations, use [resume and verify](resume.md). Return the smallest safe checkpoint and a replay test.
-- For context windows, RAG or memory boundaries, follow [context design](context.md). Return the evidence path, scope and replay.
+- For file-based context maps (ICM), context windows, RAG or memory boundaries, follow [context design](context.md). Return the evidence path, scope and replay.
 - For tool selection, permissions, injection risk or uncertain writes, follow [tool contracts](tools.md). Return enforcement points and failure tests.
 - For orchestration and ownership, use the procedure below. Combine paths only where a concrete dependency crosses boundaries.
 

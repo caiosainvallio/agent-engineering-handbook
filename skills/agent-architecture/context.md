@@ -20,6 +20,12 @@ Keep source availability in the authorized corpus distinct from delivery to a pa
 
 For a history-dependent failure, replay a fixed prefix and matching state before and after compaction or handoff. Use the same final request and exclude later events. Check that an earlier constraint still holds and that a supplied fact is used. Remove the fact from both history and state as a control where clarification is appropriate. Recheck authority at execution.
 
+## Try a file-based map before delegating
+
+For a sequential, reviewable task compare the simplest existing route with a small entry map and on-demand records. Keep one source of truth. Name each stage’s input, action, output, check and stop owner. Reuse existing files when they suffice. Put the current state and evidence reference where another authorized session can find them. A link guides discovery. The service must still check scope, revision, approval and receipts at execution.
+
+Test a fresh session with only the task and its authorized workspace. Ask for the goal, current evidence and revision, next action, and any unresolved approval. Record actual reads where observable. Withhold a required file or replace it with an older revision and verify a safe stop. If the map adds effort without reducing errors or recovery time, remove it. Escalate to explicit coordination for concurrent writers or independent authority.
+
 ## Acceptance
 
 Account for the entire window when relevant. A claim points to current authorized evidence or the agent abstains. State which alternative cause remains plausible. Report quality alongside tokens and latency.

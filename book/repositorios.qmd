@@ -1,12 +1,12 @@
-# Sete repositórios de engenharia de agentes
+# Oito repositórios de engenharia de agentes
 
-Leitura dirigida de 50 arquivos em 9 de dezembro de 2026, incluindo os sete guias iniciais. Examinei código, testes e materiais didáticos nas revisões vinculadas. Os projetos externos não foram executados. As adaptações são implementações próprias. Uma aula propõe uma hipótese, e o teste local delimita o que podemos afirmar.
+A primeira leitura cobriu 50 arquivos de sete projetos em 9 de dezembro de 2026. A [oitava ficha](#fonte-8) acrescenta o estudo de contexto em arquivos. Examinei código, testes e materiais didáticos nas revisões vinculadas. Os projetos externos não foram executados. As adaptações são implementações próprias. Uma aula propõe uma hipótese, e o teste local delimita o que podemos afirmar.
 
 **Ordem sugerida.** Para começar um produto, leia Hugging Face e GenAI Agents. Para retomar trabalho e delegar, combine os dois cursos LangChain. Antes de liberar escrita, confronte Microsoft com os testes de ingestão do Agents Towards Production e as medições da Anthropic.
 
 ## Registro de transferência
 
-Revisão local de 9 de dezembro de 2026. Abra as fichas abaixo para os commits de origem. Os testes exercitam nossas adaptações. Cada linha indica quando revisitar a decisão.
+Abra as fichas abaixo para os commits de origem. Os testes exercitam nossas adaptações. Cada linha indica quando revisitar a decisão.
 
 |Fonte|Símbolo ou artefato local|Verificação e condição para reabrir|
 |---|---|---|
@@ -17,6 +17,7 @@ Revisão local de 9 de dezembro de 2026. Abra as fichas abaixo para os commits d
 |GenAI Agents|editais.policy.needs_campus|Regra de esclarecimento recuperou duas tentativas. Reavaliar com linguagem livre.|
 |Agents Towards Production|editais.index.ingest|Anexo removido desaparece da busca. Ensaiar atraso em índice remoto.|
 |Anthropic|investiga.benchmark e investiga.drill|Comparação de cinco políticas e recibos restaurados. Repetir com novas famílias e carga representativa.|
+|ICM Architect|editais.workspace.walk|Abrir a ficha só após a triagem. Verificar retomada com outro leitor e repetir com registros longos.|
 
 ## Como combinar as fontes em uma revisão de mudança
 
@@ -184,3 +185,11 @@ Os padrões distinguem roteamento, paralelismo, coordenação e revisão. No exe
 - [tool\_use / context\_engineering / context\_engineering\_tools.ipynb](https://github.com/anthropics/claude-cookbooks/blob/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/tool_use/context_engineering/context_engineering_tools.ipynb)
 - [tool\_use / tool\_search\_alternate\_approaches.ipynb](https://github.com/anthropics/claude-cookbooks/blob/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/tool_use/tool_search_alternate_approaches.ipynb)
 :::
+
+## ICM Architect · passar o trabalho pela pasta {#fonte-8}
+
+O [guia](https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/README.md) orienta a experimentar uma sessão sem memória. As [instruções](https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/SKILL.md) separam o mapa da entrada, o contrato da etapa e os registros consultados. A [licença](https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/LICENSE) é MIT. O laboratório usa implementação própria.
+
+Em [Editais](arquiteturas.qmd#icm), o mapa orienta uma proposta. A autorização e o recibo continuam no serviço. Em `test_abstention_requires_independent_oracle`, a ausência da ficha de uma fonte ativa provoca revisão e falha do produto. Em `test_cold_start`, um processo recebe a pasta, propõe a fonte e devolve o percurso sem modificar arquivos.
+
+O ensaio com Qwen usa caminhos resolvidos em código. Falta observar a descoberta em clientes livres, comparar o custo de atualização das pastas e medir quantas intervenções uma pessoa precisa fazer.

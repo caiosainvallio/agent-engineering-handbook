@@ -42,3 +42,7 @@ Pinned reading, not runtime dependencies. Record the revision, adaptation, count
 - [Tool interface](https://github.com/nirdiamant/genai_agents/blob/263bf621682c51dadcf6efe9a5be1435ee6b9ae3/all_agents_tutorials/designing_tools_for_agents.ipynb) · [nirdiamant/genai_agents](https://github.com/nirdiamant/genai_agents/blob/263bf621682c51dadcf6efe9a5be1435ee6b9ae3/all_agents_tutorials/agent_while_loop_from_scratch.ipynb)
 - [Index replacement](https://github.com/NirDiamant/agents-towards-production/blob/aaf3a2c23175339af1b6b612bbed35e7a5ead199/tutorials/durable-rag-ingestion-inngest/test_reingest.py) · [NirDiamant/agents-towards-production](https://github.com/NirDiamant/agents-towards-production/blob/aaf3a2c23175339af1b6b612bbed35e7a5ead199/tutorials/durable-rag-ingestion-inngest/pipeline.py)
 - [Bounded review](https://github.com/anthropics/claude-cookbooks/blob/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/patterns/agents/evaluator_optimizer.ipynb) · [anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks/blob/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/tool_evaluation/tool_evaluation.ipynb)
+
+## Workspace handoff
+
+[Van Clief and McDermott](https://arxiv.org/abs/2603.16021v2) and the [ICM Architect walk test](https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/SKILL.md) motivate testing a handoff from files. [Gloaguen et al.](https://arxiv.org/abs/2602.11988v3) motivate measuring success and cost together on the actual task.

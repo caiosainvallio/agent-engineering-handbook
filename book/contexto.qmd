@@ -6,6 +6,8 @@
 
 Um agente lê um log de 30 mil tokens, descobre o identificador de um lote e precisa consultar sua versão. Reenviar o log inteiro preserva detalhes e consome espaço. Conservar apenas o identificador perde a razão da escolha. Uma representação intermediária útil inclui o lote, o trecho que sustentou a decisão, uma referência para releitura e a dúvida ainda aberta.
 
+Para testar o que uma sessão nova recupera de uma pasta, faça o [exercício de retomada em Editais](arquiteturas.qmd#walk-test).
+
 ## Duas representações do mesmo trabalho
 
 ```{mermaid}

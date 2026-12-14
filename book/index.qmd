@@ -41,7 +41,7 @@ Cada parte começa com uma decisão aplicada. Use a pasta `reference` para edita
 7. [Avaliação, experimentação e otimização](avaliacao.qmd)
 8. [Implantação, observabilidade e operação](operacao.qmd)
 
-**Para trabalhar no seu repositório**, use as [duas skills](pratica.qmd) para passar do desenho aos testes. Para estudar por assunto, abra o [mapa interativo](temas.qmd). Para conferir as origens, consulte as [aulas](mapa.qmd), a [oficina](ai-engineer.qmd), as [24 palestras](palestras.qmd) e a [leitura crítica dos sete repositórios](repositorios.qmd).
+**Para trabalhar no seu repositório**, use as [duas skills](pratica.qmd) para passar do desenho aos testes. Para estudar por assunto, abra o [mapa interativo](temas.qmd). Para conferir as origens, consulte as [aulas](mapa.qmd), a [oficina](ai-engineer.qmd), as [24 palestras](palestras.qmd) e a [leitura crítica dos oito repositórios](repositorios.qmd).
 
 ## Escolha um percurso
 

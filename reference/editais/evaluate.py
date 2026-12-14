@@ -73,7 +73,7 @@ def grade(case, phase, drafts, asked, leaked=False):
     return "pass"
 
 
-def attempt(case, mode, release):
+def attempt(case, mode, release, *, proposer=None):
     with tempfile.TemporaryDirectory() as folder:
         path = str(Path(folder) / "case.sqlite")
         init(path)
@@ -87,11 +87,11 @@ def attempt(case, mode, release):
                 )
         key = e.start(path, "ana", CASES[case][1], mode)
         args = (path, "ana", key)
-        state = e.run(*args)
+        state = e.run(*args, proposer=proposer)
         asked = state["phase"] == "clarify"
         if asked and case == "ambiguous":
             e.respond(*args, "answer", "Sul")
-            state = e.run(*args)
+            state = e.run(*args, proposer=proposer)
         reached = state["phase"] == "approval" or case == "missing"
         leaked = False
         fault_observed = None

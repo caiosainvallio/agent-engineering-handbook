@@ -1,6 +1,6 @@
 # Referências
 
-A [análise dos sete repositórios](repositorios.qmd) registra arquivos e revisões. As [24 fichas](palestras.qmd) ligam cada interpretação às minutagens. O [ensaio com modelo](avaliacao.qmd) identifica os pesos e o ambiente usados.
+A [análise dos oito repositórios](repositorios.qmd) registra arquivos e revisões. As [24 fichas](palestras.qmd) ligam cada interpretação às minutagens. O [ensaio com modelo](avaliacao.qmd) identifica os pesos e o ambiente usados.
 
 O [programa do CS329Z](https://cs329z.stanford.edu/) identifica docentes, convidados e leituras. Os links abaixo seguem esse programa. As leituras são complementares e não implicam reprodução de seus experimentos.
 
@@ -160,6 +160,12 @@ A [seleção comentada](ai-engineer.qmd#trilhas) liga cada aplicação ao vídeo
 - [nirdiamant/genai_agents](https://github.com/nirdiamant/genai_agents) · [Exemplo na revisão consultada](https://github.com/nirdiamant/genai_agents/blob/263bf621682c51dadcf6efe9a5be1435ee6b9ae3/all_agents_tutorials/designing_tools_for_agents.ipynb) · [Aplicação e limites](repositorios.qmd#fonte-5)
 - [NirDiamant/agents-towards-production](https://github.com/NirDiamant/agents-towards-production) · [Exemplo na revisão consultada](https://github.com/NirDiamant/agents-towards-production/blob/aaf3a2c23175339af1b6b612bbed35e7a5ead199/tutorials/durable-rag-ingestion-inngest/test_reingest.py) · [Aplicação e limites](repositorios.qmd#fonte-6)
 - [anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks) · [Exemplo na revisão consultada](https://github.com/anthropics/claude-cookbooks/blob/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/patterns/agents/evaluator_optimizer.ipynb) · [Aplicação e limites](repositorios.qmd#fonte-7)
+
+## Contexto em arquivos {#fonte-icm}
+
+- Jake Van Clief e David McDermott, [Interpretable Context Methodology](https://arxiv.org/abs/2603.16021v2). A versão 2 usa o nome Model Workspace Protocol no resumo. O recorte é o fluxo sequencial com revisão humana.
+- Jake Van Clief, [apresentação a partir de 20 min 52 s](https://www.youtube.com/watch?v=KLRIjQHptxo&t=1252s) e [ICM Architect na revisão estudada](https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/SKILL.md). Veja a [adaptação local](repositorios.qmd#fonte-8).
+- Gloaguen e colegas, [Evaluating AGENTS.md](https://arxiv.org/abs/2602.11988v3). O estudo de agentes de programação encontrou aumento médio de custo de inferência superior a 20% e nenhum ganho geral de sucesso. A tarefa difere da seleção de editais.
 
 ## Integração, operação e avaliação
 
