@@ -1,0 +1,5 @@
+editais.zip
+investiga.zip
+laboratorios.zip
+kits/agent-architecture.zip
+kits/agent-evals.zip

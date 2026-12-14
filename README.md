@@ -6,6 +6,8 @@ Livro em português brasileiro e duas skills portáveis para projetar, avaliar e
 
 [Segunda revisão, entregas e critérios pendentes](IMPLEMENTACAO.md)
 
+[Livro completo](https://github.com/caiosainvallio/agent-engineering-handbook/releases/latest/download/handbook-html.zip) · [Editais](https://github.com/caiosainvallio/agent-engineering-handbook/releases/latest/download/editais.zip) · [Investigação de dados](https://github.com/caiosainvallio/agent-engineering-handbook/releases/latest/download/investiga.zip) · [Laboratórios](https://github.com/caiosainvallio/agent-engineering-handbook/releases/latest/download/laboratorios.zip) · [Arquitetura](https://github.com/caiosainvallio/agent-engineering-handbook/releases/latest/download/agent-architecture.zip) · [Avaliação](https://github.com/caiosainvallio/agent-engineering-handbook/releases/latest/download/agent-evals.zip)
+
 ## Projetos desta edição
 
 |Comece aqui|Resultado verificável|
@@ -59,11 +61,17 @@ Copie uma pasta de [skills](skills/README.md) ou baixe seu ZIP na biblioteca do 
 - Ao acrescentar conteúdo, atualize navegação, mapa, referências, vínculos com skills e contagens esperadas nos testes. Use apenas fontes públicas nos links. Remova identificadores pessoais, dados de projetos e materiais restritos antes de versionar.
 - Consulte o [registro de verificações](VERIFICACAO.md) para escopo e limitações.
 
-## Revisão e publicação
+## Publicar uma versão
 
-O [workflow](.github/workflows/book.yml) verifica pull requests e mudanças na main e disponibiliza o artefato `handbook-html` quando o build passa. O HTML gerado fica fora do Git. Para ler o artefato, extraia o ZIP e sirva a pasta que contém index.html.
+O [workflow Livro e publicação](https://github.com/caiosainvallio/agent-engineering-handbook/actions/workflows/book.yml) compila o livro, executa os testes e verifica os downloads em cada pull request e push na `main`. O artefato de conferência fica disponível no Actions. A publicação no Pages e no histórico de versões exige uma execução manual.
 
-O Pages está configurado para GitHub Actions. Depois da revisão e do merge, uma pessoa autorizada pode executar **Livro e skills** na main com a opção de publicação marcada. A execução informa a URL efetiva. Push e merge sozinhos não publicam.
+1. Revise o commit da `main` e consulte as [versões anteriores](https://github.com/caiosainvallio/agent-engineering-handbook/releases).
+2. Em **Actions → Livro e publicação → Run workflow**, selecione `main`, informe uma versão estável inédita no formato `vX.Y.Z` e marque **Publicar site e release**. Deixe a opção desmarcada para ensaiar a compilação. Incremente o último número para correções, o segundo para acréscimos compatíveis e o primeiro para mudanças incompatíveis.
+3. Confira os jobs de implantação e publicação. O site e os ZIPs vêm da mesma compilação. O fluxo confere o commit e os arquivos no Pages antes de criar a release, depois verifica a tag e os hashes dos downloads.
+
+Para conferir um download, obtenha `SHA256SUMS` e os ZIPs da mesma release e execute `shasum -a 256 -c SHA256SUMS` na pasta dos arquivos. O ZIP `handbook-html.zip` contém o livro e os materiais da edição. As versões dos dois handbooks são independentes.
+
+Se a publicação parar depois da implantação, confira o site, a tag e a lista de releases, inclusive rascunhos. Se o commit ainda for o atual e a versão estiver livre, repita os jobs que falharam. Preserve tags publicadas. Para reverter conteúdo, restaure a versão desejada em uma mudança revisada na `main` e publique com versão superior. A branch `gh-pages`, quando presente, é somente histórica.
 
 ## Política de referências
 

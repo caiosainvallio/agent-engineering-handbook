@@ -17,3 +17,5 @@ investigation/*.sqlite*
 .ruff_cache/
 labs/work.py
 labs/tentativas/
+
+dist/

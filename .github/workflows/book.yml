@@ -1,49 +1,103 @@
-name: Livro e skills
+name: Livro e publicação
 on:
-  pull_request:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
     inputs:
+      version:
+        description: Versão estável inédita (vX.Y.Z)
+        required: true
+        type: string
       publish:
-        description: Publicar no GitHub Pages a versão da main já revisada
+        description: Publicar site e release
         type: boolean
         default: false
+
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.event_name == 'workflow_dispatch' && inputs.publish && 'publish-handbook' || github.run_id }}
+  cancel-in-progress: false
+
+env:
+  VERSION: ${{ inputs.version }}
+
 jobs:
   build:
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.14.3'
-      - uses: quarto-dev/quarto-actions/setup@v2
+      - uses: quarto-dev/quarto-actions/setup@8a96df13519ee81fd526f2dfca5962811136661b # v2
         with:
           version: '1.6.40'
+      - run: python3 -B .github/test_publication.py
+      - name: Conferir versão, ramo e revisão
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/publication.py preflight
       - run: make build
-      - uses: actions/upload-artifact@v7
+      - run: python3 .github/publication.py package
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: handbook-html
           path: book/_book/
           if-no-files-found: error
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: downloads
+          path: dist/release/
+          if-no-files-found: error
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
         with:
           path: book/_book/
-  publish:
+
+  deploy:
     needs: build
     if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     permissions:
       pages: write
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.pages.outputs.page_url }}
+    outputs:
+      url: ${{ steps.pages.outputs.page_url }}
     steps:
-      - id: deploy
-        uses: actions/deploy-pages@v5
+      - id: pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+
+  release:
+    needs: deploy
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      PAGE_URL: ${{ needs.deploy.outputs.url }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: downloads
+          path: dist/release/
+      - name: Conferir site e ZIPs públicos
+        run: python3 .github/publication.py site
+      - name: Publicar e conferir tag e downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/publication.py publish

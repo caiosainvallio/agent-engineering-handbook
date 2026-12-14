@@ -10,6 +10,8 @@ Um assistente encontra dois editais, pede o campus e prepara um rascunho. A conf
 [Começar o projeto](requisitos.qmd){.cta} [Baixar aplicação em Python](editais.zip){.cta}
 :::
 
+[Livro completo para leitura offline](https://github.com/caiosainvallio/agent-engineering-handbook/releases/latest/download/handbook-html.zip) · [Histórico de versões e downloads](https://github.com/caiosainvallio/agent-engineering-handbook/releases)
+
 ## Escolha seu projeto
 
 |Percurso|O que você vai demonstrar|Material|
