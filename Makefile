@@ -1,6 +1,7 @@
 PYTHON ?= python3
 .PHONY: check build preview
 check:
+	$(PYTHON) -B -m unittest discover -s evaluation -v
 	$(PYTHON) scripts/check.py
 	$(PYTHON) -m unittest discover -s tests -v
 	$(PYTHON) book/lab.py

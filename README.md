@@ -76,3 +76,7 @@ Se a publicação parar depois da implantação, confira o site, a tag e a lista
 ## Política de referências
 
 Sempre registre em [referências](book/referencias.qmd) cada repositório usado no handbook. Na [análise](book/repositorios.qmd), vincule o arquivo à revisão exata, indique a decisão que ele informa, a adaptação local, o teste correspondente e o que ficou sem validação. Atualize as leituras das skills quando pertinentes. Verifique licença e atribuição antes de reutilizar código.
+
+## Reprodução técnica
+
+O [ensaio offline](evaluation/README.md) fixa as entradas antes de executar as verificações sintéticas e preserva resultados incompletos.

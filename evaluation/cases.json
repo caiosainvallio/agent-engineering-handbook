@@ -1,0 +1,32 @@
+{
+  "project": "Agentes",
+  "budget_seconds": 30,
+  "files": [
+    "labs/check.py",
+    "labs/starter.py",
+    "labs/solution.py",
+    "labs/field.py",
+    "skills/agent-evals/SKILL.md",
+    "skills/agent-architecture/SKILL.md"
+  ],
+  "cases": [
+    {
+      "id": "transfer-reference-0",
+      "family": "transfer",
+      "condition": "reference",
+      "repeat": 0,
+      "args": [
+        "labs/check.py",
+        "labs/solution.py",
+        "--extra"
+      ],
+      "exit": 0,
+      "contains": [
+        "Etapa 1 OK",
+        "Etapa 2 OK",
+        "Etapa 3 OK",
+        "Etapa 4 OK"
+      ]
+    }
+  ]
+}
