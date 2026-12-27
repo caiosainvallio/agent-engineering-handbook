@@ -3,12 +3,43 @@
 import argparse
 from collections import Counter
 import json
+import shutil
 from pathlib import Path
 import field
 import paired
 import usage
 from local_field import sha
 from usage import require
+
+
+def regrade_plan(source, destination):
+    """Prepare a fresh offline series. Preserve the full frozen plan and every proposal."""
+    plan = usage.load(source)
+    cfg = plan["config"]
+    expected = paired.config(cfg["weights"])
+    require(
+        {**cfg, "grader_revision": expected["grader_revision"]} == expected
+        and cfg != expected,
+        "only an offline grader change is allowed",
+    )
+    require("collected_sha256" not in plan, "use original collection")
+    destination.mkdir(parents=True)
+    for name in ("manifest.json", "calibration.json"):
+        shutil.copyfile(source / name, destination / name)
+    (destination / "proposals").mkdir()
+    (destination / "observations").mkdir()
+    for a in plan["attempts"]:
+        code = a["code"]
+        (destination / code).mkdir()
+        for name in ("pedido.txt", "work.py", "titulo.txt"):
+            shutil.copyfile(source / code / name, destination / code / name)
+        item = Path("proposals") / (code + ".json")
+        shutil.copyfile(source / item, destination / item)
+    shutil.copyfile(source / "protocol.json", destination / "collected.json")
+    usage.write(
+        destination / "protocol.json",
+        dict(plan, config=expected, collected_sha256=usage.gate.digest(plan)),
+    )
 
 
 def verify_guidance(docs, item, prompt):
@@ -40,6 +71,17 @@ def series(folder, root=None):
     p, data = usage.collect(folder)
     cfg = p["config"]
     require(cfg == paired.config(cfg["weights"]), "incompatible lab")
+    if "collected_sha256" in p:
+        original = usage.gate.read(folder / "collected.json")
+        require(
+            p
+            == dict(
+                original,
+                config=dict(original["config"], grader_revision=cfg["grader_revision"]),
+                collected_sha256=usage.gate.digest(original),
+            ),
+            "changed collection",
+        )
     docs = None
     if root is not None:
         require(usage.package_versions(root) == p["packages"], "wrong skill snapshot")

@@ -1,6 +1,8 @@
 """A1.1 offline checks. Only execute reviewed answers in a disposable environment."""
 
 import ast
+from contextlib import redirect_stdout
+import io
 import json
 from pathlib import Path
 import sys
@@ -162,16 +164,15 @@ if __name__ == "__main__":
     file, case, *levels = sys.argv[1:]
     src = Path(file).read_text()
     ns = {}
-    try:
-        exec(compile(src, "answer", "exec"), ns)
-    except Exception as e:
-        print(json.dumps({"load_error": type(e).__name__}))
-    else:
-        print(
-            json.dumps(
-                {
-                    "checks": assess(ns, list(map(int, levels))),
-                    "test": exercises(src, case),
-                }
-            )
-        )
+    # Only the evaluator writes to the result channel. Ignore incidental example output.
+    with redirect_stdout(io.StringIO()):
+        try:
+            exec(compile(src, "answer", "exec"), ns)
+        except Exception as e:
+            result = {"load_error": type(e).__name__}
+        else:
+            result = {
+                "checks": assess(ns, list(map(int, levels))),
+                "test": exercises(src, case),
+            }
+    print(json.dumps(result))

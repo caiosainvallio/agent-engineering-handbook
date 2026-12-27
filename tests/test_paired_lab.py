@@ -78,6 +78,12 @@ class Contracts(unittest.TestCase):
             score("diagnose", src + inspect.getsource(solution.next_action))[1], "scope"
         )
 
+    def test_generated_output_cannot_replace_verdict(self):
+        source = inspect.getsource(solution.next_action) + "\nprint('dummy verdict')"
+        status, reason, obs = score("operate", source)
+        self.assertEqual((status, reason), ("fail", "format"))
+        self.assertTrue(obs["robust"])
+
     def test_revision_conflict_and_scope(self):
         data = checks.PROBES[1]
         for name, expected in dict(
@@ -174,6 +180,28 @@ class Pairing(unittest.TestCase):
         self.edit()
         with self.assertRaisesRegex(ValueError, "frozen inputs"):
             paired.collect(self.base, 0, 1, self.skills)
+
+    def test_regrade_does_not_rewrite_collection(self):
+        self.simulate(self.base)
+        dest = self.base.with_name("offline")
+        with self.assertRaisesRegex(ValueError, "only an offline"):
+            report.regrade_plan(self.base, dest)
+        protocol = self.base / "protocol.json"
+        old = usage.load(self.base)
+        old["config"]["grader_revision"] = "b" * 64
+        import json
+
+        protocol.write_text(json.dumps(old))
+        before = protocol.read_bytes()
+        report.regrade_plan(self.base, dest)
+        self.assertEqual(before, (dest / "collected.json").read_bytes())
+        self.assertEqual(before, protocol.read_bytes())
+        self.assertEqual(len(list((dest / "observations").iterdir())), 0)
+        review.review(dest, set(), {})
+        self.assertEqual(report.series(dest)[2]["received"], 38)
+        (dest / "collected.json").write_text(json.dumps({**old, "packages": {}}))
+        with self.assertRaisesRegex(ValueError, "changed collection"):
+            report.series(dest)
 
     def test_missing_observations(self):
         with self.assertRaisesRegex(ValueError, "missing attempts"):

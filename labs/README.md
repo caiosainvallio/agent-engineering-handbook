@@ -126,3 +126,13 @@ A comparação final pode ser repetida sem executar respostas. Confira `guidance
 - `core` mede as funções com as verificações prévias após extrair um único bloco de código quando presente. `robust` exige também os casos adicionais aplicáveis, entre 29 sondas. Ambos excluem grafia, mantêm cortes no denominador de 34 e servem para diagnóstico.
 - O aceite exige ainda o formato solicitado, o escopo e os testes pedidos. A construção precisa detectar uma mutação que ignora o corte. A transferência precisa detectar mutações nas duas funções e demonstrar o mesmo caso. Uma previsão proibida nas sondas bloqueia a recomendação, mesmo em uma entrega com problema de formato.
 - Os tempos somam as chamadas por sessão. Os tokens incluem seleção e geração. Carga inicial e calibração ficam separadas. A série é de desenvolvimento e não habilita promoção. Para uma decisão de adoção, siga a etapa de confirmação com famílias inéditas e revisão cega.
+
+#### Reavaliar sem chamar o modelo
+
+Se apenas o avaliador mudou, a função abaixo cria uma pasta nova, mantém o plano de coleta em `collected.json`, copia as entradas e as respostas e registra a versão nova do avaliador. Ela rejeita mudanças no gerador, nos pedidos e no orçamento. Execute em `labs`, com os caminhos da série original e de um destino novo.
+
+```sh
+python3 -c 'from pathlib import Path; from paired_report import regrade_plan; regrade_plan(Path("coleta"), Path("revisao"))'
+```
+
+Refaça a revisão técnica no destino com os hashes inspecionados. O verificador separa a saída de exemplos impressos pelo código do resultado em JSON. Uma impressão solta no módulo continua sendo uma falha de formato. Essa separação não isola a execução de código.
