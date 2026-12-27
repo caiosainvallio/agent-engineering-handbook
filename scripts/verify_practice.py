@@ -241,6 +241,22 @@ def main():
             and report["true_accept"]["rate"] == 1 / 2,
             "reviewer and judge example",
         )
+        demo, rollback = blocks("juizes")[1].splitlines()
+        triage = json.loads(shell(base / "agent-evals", demo))
+        original = json.loads(shell(base / "agent-evals", rollback))
+        require(
+            triage["coverage"]["count"] == 80 and triage["volume"] == 90
+            and triage["cascade"]["total_cost"] == 407 and triage["cascade"]["p95_ms"] == 135
+            and triage["net_after_development"] == -1095
+            and original["cascade"] == triage["full"] and original["coverage"]["count"] == 0,
+            "frozen cascade and full rollback",
+        )
+        for split, n in (("development", 100), ("confirmation", 140)):
+            path = base / "investigation" / "evidence" / split / "attempts.jsonl"
+            logs = list(map(json.loads, path.read_text().splitlines()))
+            claims = [r for r in logs if r["result"].get("report", {}).get("claims")]
+            require(len(logs) == n and len(claims) == 24 and len({r["case"] for r in claims}) == 4,
+                    "Investiga semantic inventory")
         shell(ref, blocks("avaliacao")[1])
         lab = base / "labs"
         shell(lab, blocks("trilhas")[0], 1)

@@ -50,6 +50,42 @@ Com essas frequências, dois votos independentes coincidiriam em (1 × 2 + 2 × 
 
 **O que esse número deixa em aberto?** Os dois reprovaram `wrong_receipt`, mas o juiz o aceitou. Ele rejeitou corretamente 0 de 1 negativo e aceitou 1 de 2 positivos. O quarto item segue sem referência conclusiva. Quatro itens servem para conferir a conta. Para decidir sobre o juiz, examine erros por gravidade em famílias reservadas. Preserve os votos iniciais mesmo depois da arbitragem.
 
+## A2 · Quando vale encaminhar uma explicação? {#triagem-investiga}
+
+Imagine que o Investiga explique por que mudou o total de inscrições. O verificador existente confere valores, datas de disponibilidade, identidade dos registros e referências. Só a compatibilidade entre a explicação e a evidência citada é candidata à triagem. Preserve as verificações de permissão e efeitos externos.
+
+**Viabilidade.** Há 100 tentativas de desenvolvimento e 140 de confirmação nos arquivos de evidência do Investiga. Em cada conjunto, 24 tentativas contêm afirmações com registros de apoio. Elas repetem quatro tipos de pergunta. Os arquivos medem o trabalho do agente. Faltam o custo do julgamento semântico completo, probabilidades observadas e rótulos independentes representativos. A frequência real em operação é desconhecida. Os quatro exemplos de `calibration.csv` conferem as contas de concordância. A rotina atual continua integral.
+
+### Uma simulação que pode ser refeita
+
+Na pasta extraída do [kit de avaliação](pratica.qmd#agent-evals), execute os comandos em separado. O primeiro simula a política e o segundo encaminha tudo ao método original.
+
+```sh
+python3 cascade.py cascade.csv
+python3 cascade.py cascade.csv --full-only
+```
+
+O arquivo complementar é fictício. Cada origem de pergunta ocupa uma única linha, inclusive quando há duas ordens. O primeiro juiz registra a probabilidade do rótulo escolhido. No par invertido, escolher a posição 1 nas duas apresentações muda a identidade da resposta. O simulador encaminha esse desacordo. Se a identidade coincidir, usa a menor probabilidade. O segundo juiz recebe a evidência sem ver o primeiro voto. A referência é adjudicada à parte. O simulador lê os votos congelados e não comprova sozinho a independência da coleta.
+
+**Antes da confirmação**, fixamos para este exercício uma tolerância de 10% por classe entre as decisões automáticas. Testamos os cortes 0,80, 0,90, 0,95 e 0,99 em desenvolvimento. Para cada família, usamos o limite superior unilateral de Wilson, aproximado, dividindo 5% entre as duas classes e os quatro cortes. Escolhemos a maior cobertura admissível e, em empate, o corte mais alto. Na confirmação, o corte já está fixado e a divisão considera apenas as duas classes. Sem suporte nas duas classes, toda a família segue para revisão.
+
+Nos 122 itens sintéticos de desenvolvimento, o corte de 0,95 selecionou 120 itens da família principal. A família rara ficou sem corte. Na confirmação, houve zero erros nas 40 decisões automáticas de cada classe, mas o limite superior ainda chega a 8,76% por classe. Essas probabilidades e custos foram inventados para testar o cálculo.
+
+| Indicador nos mesmos 90 itens | Integral | Triagem simulada |
+|---|---:|---:|
+| Falsos aceites entre referências inválidas | 0/46 | 0/46 |
+| Erros nas decisões automáticas | sem automação | 0/80 |
+| Cobertura automática | 0/90 | 80/90 |
+| Recusas finais | 46 | 46 |
+| Abstenções finais | 1 | 1 |
+| Custo total em unidades fictícias | 900 | 407 |
+| Custo por item | 10,00 | 4,52 |
+| Latência no percentil 95 | 120 ms | 135 ms |
+
+A triagem consumiria 91 unidades nas primeiras avaliações, 100 na rotina integral de dez itens, 40 na auditoria de quatro dos 40 aceites automáticos e 176 na rotulagem. O percentil 95 inclui as etapas sequenciais e a auditoria, com rotulagem feita fora do atendimento. A amostra é reproduzível por ID. Um desacordo vai para investigação sem apagar o voto inicial.
+
+**Decisão.** A economia simulada de 493 unidades fica abaixo das 1.588 de desenvolvimento. O saldo do primeiro lote é negativo em 1.095. Na avaliação paralela, coletar todos os votos integrais além da triagem custaria 2.795 unidades com a preparação. Não há economia real demonstrada. Mantenha a revisão integral até haver qualidade dentro do limite em confirmação independente e economia líquida. Um falso aceite crítico interrompe a proposta.
+
 ## Aplicação comentada
 
 Em cinco tentativas com três sucessos, há dez pares. Só um par contém duas falhas. Três contêm dois sucessos. Logo pass@2 = 0,9 e pass^2 = 0,3. Se o seletor não identificar a boa saída, o usuário pode receber menos que 90% de acerto. Meça também o sistema com seleção real. Use a [calculadora](laboratorio.qmd#calculadora) para variar k.

@@ -94,3 +94,103 @@ class SkillTrial(unittest.TestCase):
                     "x,yes,no,pass,pass,pass\nx,no,no,pass,pass,na"):
             with self.subTest(row=row), self.assertRaises(ValueError):
                 self.report(io.StringIO(self.header + row))
+
+
+class Cascade(unittest.TestCase):
+    def setUp(self):
+        self.api = runpy.run_path(str(EVALS / "cascade.py"))
+        self.simulate = self.api["simulate"]
+        self.data = (EVALS / "cascade.csv").read_text()
+        self.rows = self.api["read"](io.StringIO(self.data))
+        self.index = {r["id"]: r for r in self.rows}
+
+    def test_threshold_uses_only_development_with_uncertainty(self):
+        fit = self.simulate(self.rows)["development"]
+        self.assertEqual(fit["support"]["threshold"], .95)
+        self.assertFalse(fit["support"]["trials"][1]["within_tolerance"])
+        self.assertIsNone(fit["rare"]["threshold"])
+        self.index["confirm-003"].update(reference="fail", full_vote="fail")
+        result = self.simulate(self.rows)
+        self.assertEqual(fit, result["development"])
+        self.assertFalse(result["confirmation"]["support"]["within_tolerance"])
+        self.assertEqual(result["automatic_errors"]["count"], 1)
+        self.assertEqual(result["automatic_errors"]["total"], 80)
+        self.assertEqual(result["cascade"]["false_accept"]["total"], 47)
+        with self.assertRaises(ValueError):
+            self.api["fit"](self.rows)
+
+    def test_reverse_aligns_identity_and_uses_weaker_probability(self):
+        route = self.api["route"]
+        a, b = self.index["confirm-001"], self.index["confirm-002"]
+        self.assertEqual(route(a, .95), ("pass", "automatic"))
+        self.assertEqual(route(b, .95), ("fail", "automatic"))
+        self.assertEqual(route(dict(a, reverse="1"), .95)[1], "order_disagreement")
+        self.assertEqual(route(dict(a, reverse_probability=".8"), .95)[1], "uncertain")
+        self.assertEqual(route(dict(a, reverse_probability=""), .95)[1], "invalid_probability")
+
+    def test_missing_probability_style_evidence_and_invalid_ballots(self):
+        for value in ("", None, "nan", "-1", "inf", "1.1", "unavailable"):
+            r = dict(self.index["confirm-003"], probability=value)
+            self.assertEqual(self.api["route"](r, .95), (None, "invalid_probability"))
+        result = self.simulate(self.rows)
+        for reason in ("invalid_response", "order_disagreement", "abstention", "style",
+                       "insufficient_evidence", "invalid_probability", "uncertain", "uncalibrated"):
+            self.assertEqual(result["reasons"][reason], 1)
+        self.assertEqual(result["unresolved"], ["missing"])
+
+    def test_protected_criteria_always_bypass_first_judge(self):
+        for kind in ("total", "availability", "identity", "permission", "effect", "unknown"):
+            item = dict(self.index["confirm-003"], criterion=kind)
+            self.assertEqual(self.api["route"](item, .95), (None, "deterministic"))
+
+    def test_rare_class_and_unseen_family_send_everything_to_review(self):
+        rows = [r for r in self.rows if r["split"] == "confirm" or
+                r["reference"] == "pass" or r["id"] == "dev-002"]
+        result = self.simulate(rows)
+        self.assertEqual(result["coverage"]["count"], 0)
+        self.assertIsNone(result["automatic_errors"]["rate"])
+        self.assertEqual(result["escalations"], result["volume"])
+        self.assertEqual(self.simulate([self.index["confirm-001"]])["coverage"]["count"], 0)
+
+    def test_repeated_id_leakage_unblinded_and_bad_cost_are_rejected(self):
+        for data in (self.data + self.data.splitlines()[1], self.data.replace(
+                "prompt-confirm-001", "prompt-dev-001"), self.data.replace(
+                ",pass,1,2,10,", ",pass,0,2,10,"), self.data.replace(",120,120", ",-1,120")):
+            self.assertNotEqual(data, self.data)
+            with self.assertRaises(ValueError):
+                self.api["read"](io.StringIO(data))
+
+    def test_costs_audit_latency_and_full_rollback(self):
+        r = self.simulate(self.rows)
+        self.assertEqual(r["coverage"], dict(count=80, total=90, rate=80/90))
+        self.assertEqual(r["costs"], dict(first=91, label=176, full=100, audit=40))
+        self.assertEqual(r["full"]["total_cost"], 900)
+        self.assertEqual(r["cascade"]["total_cost"], 407)
+        self.assertEqual(r["cascade"]["p95_ms"], 135)
+        self.assertEqual(r["shadow_total"], 2795)
+        self.assertEqual(r["net_after_development"], -1095)
+        self.assertEqual(len(r["audit"]), 4)
+        self.assertEqual(self.simulate(self.rows[::-1])["audit"], r["audit"])
+        old = self.simulate(self.rows, full_only=True)
+        self.assertEqual(old["cascade"], old["full"])
+        self.assertEqual(old["coverage"]["count"], 0)
+        self.assertEqual(old["net_after_development"], 0)
+        self.assertEqual(old["audit"], [])
+
+    def test_blind_disagreement_is_visible_without_changing_routing(self):
+        before = self.simulate(self.rows)
+        item = before["audit"][0]
+        self.index[item]["full_vote"] = "fail"
+        after = self.simulate(self.rows)
+        self.assertEqual(before["items"], after["items"])
+        self.assertEqual(after["audit_disagreement"], [item])
+        self.assertEqual(after["full"]["false_reject"]["count"], 1)
+
+    def test_critical_false_accept_stops_even_outside_audit(self):
+        row = self.index["confirm-004"]
+        row.update(critical="1", vote="pass")
+        r = self.simulate(self.rows)
+        self.assertEqual(r["action"], "stop")
+        self.assertEqual(r["critical"], [row["id"]])
+        self.assertEqual(r["cascade"]["false_accept"]["count"], 1)
+        self.assertEqual(r["full"]["false_accept"]["count"], 0)

@@ -7,7 +7,13 @@
     "labs/solution.py",
     "labs/field.py",
     "skills/agent-evals/SKILL.md",
-    "skills/agent-architecture/SKILL.md"
+    "skills/agent-architecture/SKILL.md",
+    "skills/agent-evals/calibrate.py",
+    "skills/agent-evals/calibration.csv",
+    "skills/agent-evals/coverage_check.py",
+    "skills/agent-evals/cascade.py",
+    "skills/agent-evals/cascade.csv",
+    "tests/test_skills.py"
   ],
   "cases": [
     {
@@ -26,6 +32,31 @@
         "Etapa 2 OK",
         "Etapa 3 OK",
         "Etapa 4 OK"
+      ]
+    },
+    {
+      "id": "cascade-offline-0",
+      "family": "semantic",
+      "condition": "synthetic",
+      "repeat": 0,
+      "args": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_skills.py",
+        "-k",
+        "Cascade",
+        "-v"
+      ],
+      "exit": 0,
+      "contains": [
+        "test_reverse_aligns_identity",
+        "test_critical_false_accept",
+        "test_costs_audit_latency",
+        "OK"
       ]
     }
   ]
