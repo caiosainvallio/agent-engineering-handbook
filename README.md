@@ -1,5 +1,7 @@
 # Agent Engineering Handbook
 
+[Verificações do lote](VERIFICACAO.md) · [Avaliação de campo](book/campo.qmd) · [Triagem](book/juizes.qmd)
+
 Livro em português brasileiro e duas skills portáveis para projetar, avaliar e operar agentes. Síntese independente das Lectures 1–15 do [Stanford CS329Z](https://cs329z.stanford.edu/) e dos encontros com Andrew Ng e com os criadores do Terminal-Bench. Sem vínculo editorial com Stanford.
 
 [Livro publicado](https://caiosainvallio.github.io/agent-engineering-handbook/) · [Mapa temático desta revisão](book/temas.qmd) · [Correspondência com as aulas](book/mapa.qmd) · [Skills](skills/README.md)

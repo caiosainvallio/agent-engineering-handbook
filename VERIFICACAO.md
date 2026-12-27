@@ -1,5 +1,13 @@
 # Registro de verificações
 
+## Lote 09 · Revisões em avaliação
+
+Na [triagem A2](book/juizes.qmd), a simulação automatizou 80 de 90 decisões na confirmação e aumentou o p95 de 120 para 135 ms. O custo de desenvolvimento ainda supera a economia. Manter a revisão integral.
+
+Na [comparação A3](book/campo.qmd), a base acertou 8/10 sondas e a revisão acertou 7/10. A perda de v2 reteve a candidata antes da confirmação. Para reproduzir os controles, siga o [laboratório](labs/README.md). O pacote de exercícios contém o protocolo e os testes sintéticos. A família reservada e as respostas individuais do ensaio ficam de fora.
+
+Antes de integrar, confira a combinação desta revisão com a vigente do outro livro e o par final no Vallio. Uma regressão em qualquer ordem de atualização retém o lote. Verifique os downloads locais contra o conteúdo do livro e registre os dois commits. Após revisão humana, use o [fluxo manual](.github/workflows/book.yml) com versão inédita e confira os hashes publicados. Para corrigir uma edição, preserve as tags anteriores e publique outra versão.
+
 ## A1.2 · Ensaio limitado no servidor
 
 | Modelo | Série | Estrito /38 | Adaptado /38 | Funcional /34 | Rota /10 | Cortes | Críticas / testáveis |
