@@ -55,11 +55,14 @@ def extra_archives():
     lab = ROOT / "labs"
     exercises = [
         lab / name
-        for name in ("README.md", "starter.py", "solution.py", "check.py", "field.py")
+        for name in ("README.md", "starter.py", "solution.py", "check.py", "field.py", "usage.py", "local_field.py", "local_review.py")
     ]
     exercises.extend(
         f for f in (lab / "evidence").glob("*") if f.suffix in (".json", ".jsonl")
     )
+    # Field comparisons use the exact helpers from the two matched skill packages.
+    exercises.extend(file for skill in ("agent-architecture", "agent-evals")
+                     for file in members(ROOT / "skills" / skill).values())
     return {
         name: {str(f.relative_to(ROOT)): f for f in members}
         for name, members in (("investiga.zip", files), ("laboratorios.zip", exercises))

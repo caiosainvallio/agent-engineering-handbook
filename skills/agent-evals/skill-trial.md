@@ -36,3 +36,19 @@ Read the denominators. A null discovery fraction means no observable attempts. O
 In the example, two of three observable eligible cases load, with one unknown. Normal use trades a gain on cutoff for a loss on revision. Explicit direction rescues resume. The critical control rules out promotion under a no-disclosure requirement. Investigate that effect before optimizing routing. Keep the eval after retiring a skill to detect future regressions.
 
 Supply `--cases planned.txt` with an independent list of IDs, one per line, for an exact [coverage check](coverage_check.py). Missing, extra or duplicate IDs then stop the command. Without it the output explicitly marks coverage unchecked. Even a matched list checks only identities. Use the [release protocol](release.md) for a decision.
+
+## Follow a skill across revisions
+
+Use one plan per package revision. Keep the learning cost (including discarded edits)
+separate from execution and review. Report the first affected decision, a reference
+to the rule, and an independent observation of the resulting code or test. Opening a
+file establishes exposure only. Classify a failed task as missing relevant material,
+available but unused, used with failure remaining, or unknown. Record an unrelated
+activation on a negative control even when the resulting edit is correct.
+Missing telemetry cannot establish non-use.
+
+The handbook's field lab includes a protocol 2 adapter for these observations.
+Use trial.py for matched conditions and gate.py for two predeclared revisions with
+the same conditions. Keep the confirmation family separate from development.
+A descriptive replay of historical labels cannot establish release eligibility.
+See [Agent Plasticity, sections 2 and 3](https://arxiv.org/abs/2610.08902v1).

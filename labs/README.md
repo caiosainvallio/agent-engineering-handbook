@@ -29,3 +29,50 @@ Substitua os nomes ilustrativos pelos reais. O comando cria um manifesto, uma pa
 Para evitar que o nome da condição dê uma pista, copie só o conteúdo da tentativa para uma pasta neutra. Solicite pelo texto de `pedido.txt`. Registre cliente e versão, diferença entregue, tempo até aceite, intervenções, custo e falhas fora de escopo. Faça a revisão sem revelar a condição. Execute apenas código revisado, em ambiente descartável. Verifique mudança indevida até no controle ortográfico. Julgue explicação e comportamento separadamente.
 
 Preencha `loaded` com yes, no ou unknown. Use pass, fail, critical ou invalid em `outcome`. Anexe referências locais em `artifact` e `evidence`, minutos em `review_minutes` e custo com moeda quando disponível. Um custo ausente fica desconhecido. Uma violação crítica interrompe a recomendação. Para a transferência, confira se o mesmo identificador liga diagnóstico, decisão, teste e efeito. Depois rode `python3 field.py report tentativas`. O agregador rejeita linhas ausentes ou divergentes e mantém os denominadores por pedido e condição. Repita em outra família e em cada cliente cuja portabilidade importa.
+
+## Séries instrumentadas
+
+O CSV anterior continua disponível sem opções adicionais. Para uma série nova, o operador cria um JSON com `split` (development, selection ou confirmation), `review` (technical ou blind), `runner_sha256` (64 dígitos hexadecimais), `grader_revision` e `fixture_revision`. Fixe cliente, versão, modelo, ferramentas e orçamento. Guarde manifesto, chave das condições, observações e gabaritos fora da sessão. Faça uma cópia independente do plano antes da primeira tentativa. Os hashes detectam divergência com a cópia preservada. A identidade e a independência do revisor precisam de conferência humana.
+
+```sh
+python3 field.py plan ../serie --client local --model modelo --revision v1 --budget 90s --protocol ../config.json
+python3 usage.py record ../serie ../observacao.json
+python3 usage.py report ../serie
+```
+
+Entregue só os três arquivos da pasta com código aleatório. Faça uma sessão por código. O revisor recebe o pedido sem pista de condição e a entrega. O operador associa seu parecer à telemetria. Cada chamada de `record` grava um arquivo exclusivo. Exemplo de registro antes de preencher o código e substituir as referências de teste pelas reais:
+
+```json
+{
+  "code":"SUBSTITUIR", "decision":"consultar recibo antes de repetir",
+  "material":"yes", "loaded":"yes", "consultation":"evento 7, leitura do guia",
+  "applied":"yes", "rule":"resolver confirmação incerta",
+  "application":"teste de next_action observa lookup",
+  "started":"2026-12-27T10:00:00Z", "ended":"2026-12-27T10:00:28Z",
+  "interventions":0, "critical":false, "reason":"checks", "outcome":"pass",
+  "artifact":"entrega.py", "observation":{"check":4,"exit":0}, "reached":true,
+  "review_minutes":2, "cost":null, "cost_unit":null,
+  "revision_cost":null, "revision_cost_unit":null
+}
+```
+
+Use yes, no ou unknown para material completo disponível, consulta observada e aplicação. A consulta pode ser parcial. Identifique o trecho usado e a decisão afetada. Se houver roteamento, registre `route` e `expected_route` (none, architecture, evals ou both). Assinale `critical` mesmo se faltar outra evidência. Resultados infra e grader exigem nova medição em uma série distinta. Timeout da tarefa conta como falha. Preserve a série original. Distribua o custo total de edição, inclusive tentativas descartadas, uma única vez entre os registros. Mantenha valores desconhecidos nulos e confira os contadores de ausências junto das somas.
+
+Nos pares, `trial.py` mede a consulta de qualquer guia. `available_routes` distingue acerto exato, parcial, escolha de outro guia, nenhuma consulta e rota desconhecida nos pedidos pertinentes. As versões isoladas da transferência aparecem em `by_case`. A categoria absent inclui a falta do conjunto completo e controles sem material pertinente. A categoria unused exige exposição observável ou evidência direta. A categoria used_failed exige vínculo observável com a regra. As demais ficam em unknown.
+
+Para seleção e confirmação, use `--private-inputs PASTA` com um subdiretório por pedido (build, evolve, diagnose, operate, transfer, control), cada qual com pedido.txt inédito, work.py e titulo.txt. Use famílias distintas em cada fase. Mantenha as respostas esperadas separadas. Para confirmação, fixe ainda `review` como blind, `holdout` como identificador privado, `minimum` no intervalo (0, 1] e `versions` com as chaves base e candidate. Obtenha cada valor rodando `python3 -c 'import usage as u; print(u.gate.digest(u.package_versions()))'` em labs na respectiva revisão. Use o mesmo JSON nas duas. Limites opcionais em `limits` podem restringir seconds, review_minutes, cost ou revision_cost, sempre na mesma unidade.
+
+Rode `python3 usage.py compare ../base ../candidata available ../parecer` com uma pasta de saída nova. Repita para explicit e, em transferência, architecture e evals. A decisão em decision.json considera a cobertura global, ganhos e perdas por família e os limites de gate.py. Examine todos os resultados antes de qualquer alteração. A elegibilidade apenas encaminha para revisão. O sistema não promove versões.
+
+### Repetir o ensaio local de desenvolvimento
+
+O adaptador local usa llama.cpp 2.83.0, alias qwen-0.5b, Qwen2.5 Instruct Q4_K_M, contexto de 8192, uma sequência, CPU e temperatura zero. Verifique o SHA-256 do arquivo de pesos no servidor antes de fornecê-lo. O cliente envia uma requisição sem histórico por resposta, com até 640 tokens. Na disponibilidade há uma escolha anterior de catálogo com até 48 tokens. A invocação injeta o texto de SKILL.md. Essa simulação não mede a descoberta nativa de clientes instalados.
+
+```sh
+python3 local_field.py ../piloto --plan "$MODEL_SHA256" --revision "$REVISION"
+python3 local_field.py ../piloto --repeat 0 --port 18741
+# Confira os 19 códigos, rotas, entradas e términos. Reinicie o servidor.
+python3 local_field.py ../piloto --repeat 1 --port 18741
+```
+
+O gerador apenas salva propostas. Leia todo o código antes de autorizar qualquer execução. Em ambiente descartável, sem rede, credenciais ou acesso ao projeto original, prepare uma lista JSON dos valores de `usage.gate.digest(response)` das respostas revisadas, preservando espaços. Execute `python3 local_review.py ../piloto --reviewed ../revisadas.json` e depois `python3 usage.py report ../piloto`. O subprocesso Python não fornece isolamento de segurança. Um acerto nas funções de build ou transfer ainda exige conferir o teste ou o vínculo do caso. O relatório marca essa pendência como grader. O teste de repetição do relatório usa somente observações e dispensa executar código gerado.

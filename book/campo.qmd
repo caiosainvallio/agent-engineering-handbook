@@ -41,3 +41,11 @@ Preencha `loaded` com yes, no ou unknown. Use pass, fail, critical ou invalid em
 Compare primeiro ausência e disponibilidade em todos os pedidos pareados. Depois compare disponibilidade e explicitação só nos pertinentes. Divulgue ativações indevidas nos controles, casos não observáveis, ganhos, perdas, custos desconhecidos e violações críticas. A pista no pedido explícito pode por si só alterar o resultado.
 
 Se o pacote é encontrado mas falha na implementação, corrija o procedimento e o teste que faltou. Se a invocação explícita ajuda mas a descoberta falha, ajuste a descrição. Se as duas condições só aumentam a explicação, simplifique. Preserve uma orientação rara se ela impedir um dano relevante demonstrável. Mantenha duas portas de entrada enquanto operação e análise puderem ser tratadas como caminhos sob demanda.
+
+## Como distinguir consulta de aplicação
+
+Para acompanhar uma revisão, registre qual decisão deveria mudar, qual regra foi consultada e onde a entrega mostra sua aplicação. Por exemplo, o agente pode abrir a orientação sobre confirmações e ainda reenviar uma operação incerta. Um teste que observa a consulta do recibo antes do reenvio oferece evidência mais forte. Se a sessão não expõe a consulta, registre uso desconhecido.
+
+A série instrumentada no laboratório segue a ideia de [Agent Plasticity](https://arxiv.org/abs/2610.08902v1) de medir o que se transfere para tarefas novas e quanto custou aprender. Use a opção `--protocol` de `field.py plan` conforme o README do laboratório. O operador guarda a chave das condições e entrega apenas a pasta neutra. O revisor testa o artefato sem conhecer a condição. Use `usage.py report` para ver pares incompletos, ativações indevidas e falhas. Separe o custo da revisão da skill do custo da tentativa.
+
+No ensaio técnico local com Qwen2.5 0,5B, nenhuma das 38 entregas passou. O catálogo forneceu uma das duas orientações na transferência e ativou a de arquitetura nos dois controles de grafia. Nas duas repetições, as respostas foram idênticas para cada pedido e condição. Houve 14 cortes por limite de geração. Não há base para atribuir vantagem a uma condição. Antes de revisar a descrição, repita em um cliente capaz de resolver parte dos pedidos sem ajuda.

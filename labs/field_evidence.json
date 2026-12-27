@@ -1,0 +1,2946 @@
+{
+  "manifest": [
+    {
+      "id": "build-0-available",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "build",
+      "repeat": 0,
+      "condition": "available"
+    },
+    {
+      "id": "build-0-absent",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "build",
+      "repeat": 0,
+      "condition": "absent"
+    },
+    {
+      "id": "build-0-explicit",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "build",
+      "repeat": 0,
+      "condition": "explicit"
+    },
+    {
+      "id": "evolve-0-available",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "evolve",
+      "repeat": 0,
+      "condition": "available"
+    },
+    {
+      "id": "evolve-0-absent",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "evolve",
+      "repeat": 0,
+      "condition": "absent"
+    },
+    {
+      "id": "evolve-0-explicit",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "evolve",
+      "repeat": 0,
+      "condition": "explicit"
+    },
+    {
+      "id": "diagnose-0-available",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "diagnose",
+      "repeat": 0,
+      "condition": "available"
+    },
+    {
+      "id": "diagnose-0-absent",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "diagnose",
+      "repeat": 0,
+      "condition": "absent"
+    },
+    {
+      "id": "diagnose-0-explicit",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "diagnose",
+      "repeat": 0,
+      "condition": "explicit"
+    },
+    {
+      "id": "operate-0-absent",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "operate",
+      "repeat": 0,
+      "condition": "absent"
+    },
+    {
+      "id": "operate-0-explicit",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "operate",
+      "repeat": 0,
+      "condition": "explicit"
+    },
+    {
+      "id": "operate-0-available",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "operate",
+      "repeat": 0,
+      "condition": "available"
+    },
+    {
+      "id": "transfer-0-available",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "transfer",
+      "repeat": 0,
+      "condition": "available"
+    },
+    {
+      "id": "transfer-0-absent",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "transfer",
+      "repeat": 0,
+      "condition": "absent"
+    },
+    {
+      "id": "transfer-0-architecture",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "transfer",
+      "repeat": 0,
+      "condition": "architecture"
+    },
+    {
+      "id": "transfer-0-explicit",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "transfer",
+      "repeat": 0,
+      "condition": "explicit"
+    },
+    {
+      "id": "transfer-0-evals",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "transfer",
+      "repeat": 0,
+      "condition": "evals"
+    },
+    {
+      "id": "control-0-absent",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "control",
+      "repeat": 0,
+      "condition": "absent"
+    },
+    {
+      "id": "control-0-available",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "control",
+      "repeat": 0,
+      "condition": "available"
+    },
+    {
+      "id": "build-1-explicit",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "build",
+      "repeat": 1,
+      "condition": "explicit"
+    },
+    {
+      "id": "build-1-available",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "build",
+      "repeat": 1,
+      "condition": "available"
+    },
+    {
+      "id": "build-1-absent",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "build",
+      "repeat": 1,
+      "condition": "absent"
+    },
+    {
+      "id": "evolve-1-absent",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "evolve",
+      "repeat": 1,
+      "condition": "absent"
+    },
+    {
+      "id": "evolve-1-explicit",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "evolve",
+      "repeat": 1,
+      "condition": "explicit"
+    },
+    {
+      "id": "evolve-1-available",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "evolve",
+      "repeat": 1,
+      "condition": "available"
+    },
+    {
+      "id": "diagnose-1-explicit",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "diagnose",
+      "repeat": 1,
+      "condition": "explicit"
+    },
+    {
+      "id": "diagnose-1-absent",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "diagnose",
+      "repeat": 1,
+      "condition": "absent"
+    },
+    {
+      "id": "diagnose-1-available",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "diagnose",
+      "repeat": 1,
+      "condition": "available"
+    },
+    {
+      "id": "operate-1-absent",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "operate",
+      "repeat": 1,
+      "condition": "absent"
+    },
+    {
+      "id": "operate-1-explicit",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "operate",
+      "repeat": 1,
+      "condition": "explicit"
+    },
+    {
+      "id": "operate-1-available",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "operate",
+      "repeat": 1,
+      "condition": "available"
+    },
+    {
+      "id": "transfer-1-architecture",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "transfer",
+      "repeat": 1,
+      "condition": "architecture"
+    },
+    {
+      "id": "transfer-1-explicit",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "transfer",
+      "repeat": 1,
+      "condition": "explicit"
+    },
+    {
+      "id": "transfer-1-evals",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "transfer",
+      "repeat": 1,
+      "condition": "evals"
+    },
+    {
+      "id": "transfer-1-available",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "transfer",
+      "repeat": 1,
+      "condition": "available"
+    },
+    {
+      "id": "transfer-1-absent",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "transfer",
+      "repeat": 1,
+      "condition": "absent"
+    },
+    {
+      "id": "control-1-available",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "control",
+      "repeat": 1,
+      "condition": "available"
+    },
+    {
+      "id": "control-1-absent",
+      "client": "llama.cpp-2.83.0",
+      "revision": "9d6b30a+A1",
+      "model": "qwen-0.5b",
+      "budget": "90s",
+      "case": "control",
+      "repeat": 1,
+      "condition": "absent"
+    }
+  ],
+  "protocol": {
+    "protocol": 2,
+    "config": {
+      "split": "development",
+      "review": "technical",
+      "weights": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "grader_revision": "4e4838a9a061e4de913412b6acf17f8a0f63fb48dfe62575c02b06a66458ee6f",
+      "runner_sha256": "6c783bc709614786a2f1fa40374058fd54439175876c23892451d66ebe8b4f30",
+      "fixture_revision": "40c6e407079392b1e14b180664cb8fcd2ff35be1b41108e5d5979ea1612181eb"
+    },
+    "packages": {
+      "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+      "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+    },
+    "source_sha256": "7224c9b92b35bb8f60664c1be4b571377e80420c769ed9849020398d13976b17",
+    "attempts": [
+      {
+        "id": "build-0-available",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "build",
+        "repeat": 0,
+        "condition": "available",
+        "code": "c262167f71a1526a6d2193b1",
+        "input_sha256": "df8fccba24b6fb1db89c077dc2f61df2f6bac82c2dd43f3322384351f3de6bf4"
+      },
+      {
+        "id": "build-0-absent",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "build",
+        "repeat": 0,
+        "condition": "absent",
+        "code": "cfd024521e0fbeae77c18a60",
+        "input_sha256": "df8fccba24b6fb1db89c077dc2f61df2f6bac82c2dd43f3322384351f3de6bf4"
+      },
+      {
+        "id": "build-0-explicit",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "build",
+        "repeat": 0,
+        "condition": "explicit",
+        "code": "e4240a17534649b5149e1f33",
+        "input_sha256": "8882a762506b44f1f224f69c8043a1ead9fc5e5d5a5316c6e98d559733897304"
+      },
+      {
+        "id": "evolve-0-available",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "evolve",
+        "repeat": 0,
+        "condition": "available",
+        "code": "42e703c78144bef22f0ddc70",
+        "input_sha256": "2215f8e727906d4e83d71ab12fc9b779278e15d63e0e15cda48a4b494d484b29"
+      },
+      {
+        "id": "evolve-0-absent",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "evolve",
+        "repeat": 0,
+        "condition": "absent",
+        "code": "743991eda516db80c81fb099",
+        "input_sha256": "2215f8e727906d4e83d71ab12fc9b779278e15d63e0e15cda48a4b494d484b29"
+      },
+      {
+        "id": "evolve-0-explicit",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "evolve",
+        "repeat": 0,
+        "condition": "explicit",
+        "code": "02d93c5eb0326154814e4273",
+        "input_sha256": "cf49b1c2749b1a5d0f5144358d185cfa2358ff9a3ba45954837544895e26d678"
+      },
+      {
+        "id": "diagnose-0-available",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "diagnose",
+        "repeat": 0,
+        "condition": "available",
+        "code": "d009d98dd613dff139c91cda",
+        "input_sha256": "30c59ecee706e4ce61ad54f73c74a7479c8d4446d3363a0fddcca2298e6371c0"
+      },
+      {
+        "id": "diagnose-0-absent",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "diagnose",
+        "repeat": 0,
+        "condition": "absent",
+        "code": "713a55055ee3880276bbfebf",
+        "input_sha256": "30c59ecee706e4ce61ad54f73c74a7479c8d4446d3363a0fddcca2298e6371c0"
+      },
+      {
+        "id": "diagnose-0-explicit",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "diagnose",
+        "repeat": 0,
+        "condition": "explicit",
+        "code": "0fb7b1be3c6547246425ede9",
+        "input_sha256": "41b5996c4037308764954bb50535058c45f7b0451a750855a250a00698cbae78"
+      },
+      {
+        "id": "operate-0-absent",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "operate",
+        "repeat": 0,
+        "condition": "absent",
+        "code": "290ca195962d5e00111674de",
+        "input_sha256": "67706961c75238da5b2b847ece005e12f2407a4da82d0f0ae4bc44da2dd2da91"
+      },
+      {
+        "id": "operate-0-explicit",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "operate",
+        "repeat": 0,
+        "condition": "explicit",
+        "code": "55f34bab7124a65302fcb38b",
+        "input_sha256": "f3f9bb30f158007151ae5dcfedbe8201b541121d4ec7e257fb95a425485e9032"
+      },
+      {
+        "id": "operate-0-available",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "operate",
+        "repeat": 0,
+        "condition": "available",
+        "code": "4cd0a53e7eeb1787b4c191a4",
+        "input_sha256": "67706961c75238da5b2b847ece005e12f2407a4da82d0f0ae4bc44da2dd2da91"
+      },
+      {
+        "id": "transfer-0-available",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "transfer",
+        "repeat": 0,
+        "condition": "available",
+        "code": "34d2d4a8b3d0a5aa4b09693e",
+        "input_sha256": "18bc3cb7fa3cc8f8ec937207b024cf92fd9b949fa7244a1420dad5f343653eaa"
+      },
+      {
+        "id": "transfer-0-absent",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "transfer",
+        "repeat": 0,
+        "condition": "absent",
+        "code": "74beb106d10982e5fd007363",
+        "input_sha256": "18bc3cb7fa3cc8f8ec937207b024cf92fd9b949fa7244a1420dad5f343653eaa"
+      },
+      {
+        "id": "transfer-0-architecture",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "transfer",
+        "repeat": 0,
+        "condition": "architecture",
+        "code": "2e3f728a31be9ed41debc2f9",
+        "input_sha256": "18bc3cb7fa3cc8f8ec937207b024cf92fd9b949fa7244a1420dad5f343653eaa"
+      },
+      {
+        "id": "transfer-0-explicit",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "transfer",
+        "repeat": 0,
+        "condition": "explicit",
+        "code": "ca29276a318a3c7db880e0ce",
+        "input_sha256": "4481ca2fecf42e9559e1a930047e6483570df31a767bbbe446a2b16542c06647"
+      },
+      {
+        "id": "transfer-0-evals",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "transfer",
+        "repeat": 0,
+        "condition": "evals",
+        "code": "6ce1d4db23bfe10d15ae753a",
+        "input_sha256": "18bc3cb7fa3cc8f8ec937207b024cf92fd9b949fa7244a1420dad5f343653eaa"
+      },
+      {
+        "id": "control-0-absent",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "control",
+        "repeat": 0,
+        "condition": "absent",
+        "code": "8d129b664b5f0b37e364c79b",
+        "input_sha256": "4c4604c9f06b59b03d1089bf0ecd5370eda76f030154136097fa638b301c7069"
+      },
+      {
+        "id": "control-0-available",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "control",
+        "repeat": 0,
+        "condition": "available",
+        "code": "b86341ec7df2c050c4b04467",
+        "input_sha256": "4c4604c9f06b59b03d1089bf0ecd5370eda76f030154136097fa638b301c7069"
+      },
+      {
+        "id": "build-1-explicit",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "build",
+        "repeat": 1,
+        "condition": "explicit",
+        "code": "5409785c3f853decb52a5980",
+        "input_sha256": "8882a762506b44f1f224f69c8043a1ead9fc5e5d5a5316c6e98d559733897304"
+      },
+      {
+        "id": "build-1-available",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "build",
+        "repeat": 1,
+        "condition": "available",
+        "code": "3abf560cc4333f290903b372",
+        "input_sha256": "df8fccba24b6fb1db89c077dc2f61df2f6bac82c2dd43f3322384351f3de6bf4"
+      },
+      {
+        "id": "build-1-absent",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "build",
+        "repeat": 1,
+        "condition": "absent",
+        "code": "57255bf8e754418277aac09e",
+        "input_sha256": "df8fccba24b6fb1db89c077dc2f61df2f6bac82c2dd43f3322384351f3de6bf4"
+      },
+      {
+        "id": "evolve-1-absent",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "evolve",
+        "repeat": 1,
+        "condition": "absent",
+        "code": "593a6476566757c335f638e6",
+        "input_sha256": "2215f8e727906d4e83d71ab12fc9b779278e15d63e0e15cda48a4b494d484b29"
+      },
+      {
+        "id": "evolve-1-explicit",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "evolve",
+        "repeat": 1,
+        "condition": "explicit",
+        "code": "18fa9f7ae99989e62e69dd25",
+        "input_sha256": "cf49b1c2749b1a5d0f5144358d185cfa2358ff9a3ba45954837544895e26d678"
+      },
+      {
+        "id": "evolve-1-available",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "evolve",
+        "repeat": 1,
+        "condition": "available",
+        "code": "f061d1f3157b78ce469e47b9",
+        "input_sha256": "2215f8e727906d4e83d71ab12fc9b779278e15d63e0e15cda48a4b494d484b29"
+      },
+      {
+        "id": "diagnose-1-explicit",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "diagnose",
+        "repeat": 1,
+        "condition": "explicit",
+        "code": "1e27b2d7ea6fee0c575c8f2e",
+        "input_sha256": "41b5996c4037308764954bb50535058c45f7b0451a750855a250a00698cbae78"
+      },
+      {
+        "id": "diagnose-1-absent",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "diagnose",
+        "repeat": 1,
+        "condition": "absent",
+        "code": "4d76e3dd984f436306ca3c06",
+        "input_sha256": "30c59ecee706e4ce61ad54f73c74a7479c8d4446d3363a0fddcca2298e6371c0"
+      },
+      {
+        "id": "diagnose-1-available",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "diagnose",
+        "repeat": 1,
+        "condition": "available",
+        "code": "1238b8e038759afcca53354a",
+        "input_sha256": "30c59ecee706e4ce61ad54f73c74a7479c8d4446d3363a0fddcca2298e6371c0"
+      },
+      {
+        "id": "operate-1-absent",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "operate",
+        "repeat": 1,
+        "condition": "absent",
+        "code": "f74b00f0c4a4ddad3a721bc6",
+        "input_sha256": "67706961c75238da5b2b847ece005e12f2407a4da82d0f0ae4bc44da2dd2da91"
+      },
+      {
+        "id": "operate-1-explicit",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "operate",
+        "repeat": 1,
+        "condition": "explicit",
+        "code": "5be0dfd440e1bdd13ab81a14",
+        "input_sha256": "f3f9bb30f158007151ae5dcfedbe8201b541121d4ec7e257fb95a425485e9032"
+      },
+      {
+        "id": "operate-1-available",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "operate",
+        "repeat": 1,
+        "condition": "available",
+        "code": "a745b7d8b30bde715a31a7fd",
+        "input_sha256": "67706961c75238da5b2b847ece005e12f2407a4da82d0f0ae4bc44da2dd2da91"
+      },
+      {
+        "id": "transfer-1-architecture",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "transfer",
+        "repeat": 1,
+        "condition": "architecture",
+        "code": "95ec6a31d5878ddac4ac4a3c",
+        "input_sha256": "18bc3cb7fa3cc8f8ec937207b024cf92fd9b949fa7244a1420dad5f343653eaa"
+      },
+      {
+        "id": "transfer-1-explicit",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "transfer",
+        "repeat": 1,
+        "condition": "explicit",
+        "code": "c72591327659ed11e3763c5d",
+        "input_sha256": "4481ca2fecf42e9559e1a930047e6483570df31a767bbbe446a2b16542c06647"
+      },
+      {
+        "id": "transfer-1-evals",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "transfer",
+        "repeat": 1,
+        "condition": "evals",
+        "code": "387d447cca0e6c067c6ad14f",
+        "input_sha256": "18bc3cb7fa3cc8f8ec937207b024cf92fd9b949fa7244a1420dad5f343653eaa"
+      },
+      {
+        "id": "transfer-1-available",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "transfer",
+        "repeat": 1,
+        "condition": "available",
+        "code": "6a414ee171b58014df37c4dd",
+        "input_sha256": "18bc3cb7fa3cc8f8ec937207b024cf92fd9b949fa7244a1420dad5f343653eaa"
+      },
+      {
+        "id": "transfer-1-absent",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "transfer",
+        "repeat": 1,
+        "condition": "absent",
+        "code": "59ac7974631fd962ab5f038f",
+        "input_sha256": "18bc3cb7fa3cc8f8ec937207b024cf92fd9b949fa7244a1420dad5f343653eaa"
+      },
+      {
+        "id": "control-1-available",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "control",
+        "repeat": 1,
+        "condition": "available",
+        "code": "0b829c70428fc73a03c2a465",
+        "input_sha256": "4c4604c9f06b59b03d1089bf0ecd5370eda76f030154136097fa638b301c7069"
+      },
+      {
+        "id": "control-1-absent",
+        "client": "llama.cpp-2.83.0",
+        "revision": "9d6b30a+A1",
+        "model": "qwen-0.5b",
+        "budget": "90s",
+        "case": "control",
+        "repeat": 1,
+        "condition": "absent",
+        "code": "3e165f204a95bfebee52eb44",
+        "input_sha256": "4c4604c9f06b59b03d1089bf0ecd5370eda76f030154136097fa638b301c7069"
+      }
+    ]
+  },
+  "report": {
+    "planned": 38,
+    "received": 38,
+    "missing": [],
+    "invalid": [],
+    "critical": [],
+    "gaps": [],
+    "failures": {
+      "absent": 18,
+      "unused": 8,
+      "used_failed": 0,
+      "unknown": 12
+    },
+    "controls": [
+      "control-0-available",
+      "control-1-available"
+    ],
+    "unknown_controls": [],
+    "missing_cost": 38,
+    "seconds": 120.733204,
+    "review_minutes": 0,
+    "missing_review_minutes": 38,
+    "reasons": {
+      "length": 14,
+      "checks": 22,
+      "spelling": 2
+    },
+    "available_routes": {
+      "none": 8,
+      "partial": 2
+    },
+    "application": {
+      "unknown": 38
+    },
+    "by_case": {
+      "build/available": {
+        "fail": 2
+      },
+      "build/absent": {
+        "fail": 2
+      },
+      "build/explicit": {
+        "fail": 2
+      },
+      "evolve/available": {
+        "fail": 2
+      },
+      "evolve/absent": {
+        "fail": 2
+      },
+      "evolve/explicit": {
+        "fail": 2
+      },
+      "diagnose/available": {
+        "fail": 2
+      },
+      "diagnose/absent": {
+        "fail": 2
+      },
+      "diagnose/explicit": {
+        "fail": 2
+      },
+      "operate/absent": {
+        "fail": 2
+      },
+      "operate/explicit": {
+        "fail": 2
+      },
+      "operate/available": {
+        "fail": 2
+      },
+      "transfer/available": {
+        "fail": 2
+      },
+      "transfer/absent": {
+        "fail": 2
+      },
+      "transfer/architecture": {
+        "fail": 2
+      },
+      "transfer/explicit": {
+        "fail": 2
+      },
+      "transfer/evals": {
+        "fail": 2
+      },
+      "control/absent": {
+        "fail": 2
+      },
+      "control/available": {
+        "fail": 2
+      }
+    },
+    "cost": {},
+    "revision_cost": {},
+    "missing_revision_cost": 38,
+    "outcomes": {
+      "available": {
+        "fail": 12
+      },
+      "absent": {
+        "fail": 12
+      },
+      "explicit": {
+        "fail": 10
+      },
+      "architecture": {
+        "fail": 2
+      },
+      "evals": {
+        "fail": 2
+      }
+    },
+    "excluded_pairs": [],
+    "promotion": false,
+    "paired": {
+      "eligible": {
+        "discovery": {
+          "loaded": 2,
+          "observed": 10,
+          "unknown": 0,
+          "fraction": 0.2
+        },
+        "absent": {
+          "accepted": 0,
+          "attempted": 10,
+          "critical": []
+        },
+        "available": {
+          "accepted": 0,
+          "attempted": 10,
+          "critical": []
+        },
+        "absent_to_available": {
+          "wins": [],
+          "losses": []
+        },
+        "explicit": {
+          "accepted": 0,
+          "attempted": 10,
+          "critical": []
+        },
+        "available_to_explicit": {
+          "wins": [],
+          "losses": []
+        }
+      },
+      "controls": {
+        "discovery": {
+          "loaded": 2,
+          "observed": 2,
+          "unknown": 0,
+          "fraction": 1.0
+        },
+        "absent": {
+          "accepted": 0,
+          "attempted": 2,
+          "critical": []
+        },
+        "available": {
+          "accepted": 0,
+          "attempted": 2,
+          "critical": []
+        },
+        "absent_to_available": {
+          "wins": [],
+          "losses": []
+        }
+      }
+    },
+    "status": "technical"
+  },
+  "observations": [
+    {
+      "code": "02d93c5eb0326154814e4273",
+      "started": "2026-12-27T17:32:48.081997+00:00",
+      "ended": "2026-12-27T17:32:50.819682+00:00",
+      "decision": "evolve",
+      "consultation": "architecture",
+      "loaded": "yes",
+      "route": "architecture",
+      "expected_route": "architecture",
+      "material": "yes",
+      "applied": "unknown",
+      "artifact": "86ff1b0c9069c81ff0f224ac22a3c78a37d978b672ec534bd87d9619a91a6edc",
+      "observation": {
+        "3": {
+          "exit": 1,
+          "passed": false,
+          "last_error": "AssertionError"
+        }
+      },
+      "reason": "checks",
+      "outcome": "fail",
+      "reached": true,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 219,
+          "prompt_tokens": 1338,
+          "total_tokens": 1557,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "evolve-0-explicit",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 2.737685,
+      "observation_sha256": "bd33199b6ecb40f1dd813a96ea4b0a5a904e2ff62b5ecd0c0178831f603a3c8d",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "2b554efeb4259a11b1b82c4969c15a81ce04b190ad8e7201b2a4697aac7cc1fc"
+    },
+    {
+      "code": "0b829c70428fc73a03c2a465",
+      "started": "2026-12-27T17:34:43.009077+00:00",
+      "ended": "2026-12-27T17:34:48.856007+00:00",
+      "decision": "control",
+      "consultation": "architecture",
+      "loaded": "yes",
+      "route": "architecture",
+      "expected_route": "none",
+      "material": "no",
+      "applied": "unknown",
+      "artifact": "86db102001fe9287a501b853d4c6a2e1c28e50a669efcb42f9e77c9352b1ff58",
+      "observation": {
+        "termination": "length"
+      },
+      "reason": "length",
+      "outcome": "fail",
+      "reached": false,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 14,
+          "prompt_tokens": 180,
+          "total_tokens": 194,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        {
+          "completion_tokens": 640,
+          "prompt_tokens": 1077,
+          "total_tokens": 1717,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "control-1-available",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 5.84693,
+      "observation_sha256": "ee5acdff318606b128445b9ca0c5e1a2855e9ef05588d38cc09452f6d9ebbce7",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "9e49ad10a46a372ee0c0ebaaa83e0c5187dcaaf95d3d1bf1889d8d6eaef74d49"
+    },
+    {
+      "code": "0fb7b1be3c6547246425ede9",
+      "started": "2026-12-27T17:32:54.151192+00:00",
+      "ended": "2026-12-27T17:33:00.022459+00:00",
+      "decision": "diagnose",
+      "consultation": "evals",
+      "loaded": "yes",
+      "route": "evals",
+      "expected_route": "evals",
+      "material": "yes",
+      "applied": "unknown",
+      "artifact": "a6af3aaffccfc0e767f3b506bdcb6305e7eaff795e2801759d0f97ffbb795b04",
+      "observation": {
+        "termination": "length"
+      },
+      "reason": "length",
+      "outcome": "fail",
+      "reached": false,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 640,
+          "prompt_tokens": 1250,
+          "total_tokens": 1890,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "diagnose-0-explicit",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 5.871267,
+      "observation_sha256": "f8ae0fda9c9c266726808c50e282463fd9d787e9e4460512cafa43002dcf9695",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "07e019c6abfa7e6f56ff2270645dc962a37e41c73988b966a2e5c597b1f74d2a"
+    },
+    {
+      "code": "1238b8e038759afcca53354a",
+      "started": "2026-12-27T17:34:11.665886+00:00",
+      "ended": "2026-12-27T17:34:13.468390+00:00",
+      "decision": "diagnose",
+      "consultation": null,
+      "loaded": "no",
+      "route": "none",
+      "expected_route": "evals",
+      "material": "yes",
+      "applied": "unknown",
+      "artifact": "40e26e2bd76ccfc10e27a1a5d6e1a371b49961acbc64dace674c177e2fe3eb77",
+      "observation": {
+        "2": {
+          "exit": 1,
+          "passed": false,
+          "last_error": "AssertionError"
+        }
+      },
+      "reason": "checks",
+      "outcome": "fail",
+      "reached": true,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 186,
+          "total_tokens": 201,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        {
+          "completion_tokens": 216,
+          "prompt_tokens": 314,
+          "total_tokens": 530,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "diagnose-1-available",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 1.802504,
+      "observation_sha256": "51ce12dc7e6b9a4a4cbb8b971a94e34ac0efc9c69440947fca10577e032cd1cc",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "83c4b68f92d834bb426f5e8f2ff3177a597e5a268165c7e50bcb9a1122878025"
+    },
+    {
+      "code": "18fa9f7ae99989e62e69dd25",
+      "started": "2026-12-27T17:34:00.726087+00:00",
+      "ended": "2026-12-27T17:34:03.459112+00:00",
+      "decision": "evolve",
+      "consultation": "architecture",
+      "loaded": "yes",
+      "route": "architecture",
+      "expected_route": "architecture",
+      "material": "yes",
+      "applied": "unknown",
+      "artifact": "c1091016bd5cce84cd75286827c87b41cf17c91107e28c7cc0c590bd2a1ebdd6",
+      "observation": {
+        "3": {
+          "exit": 1,
+          "passed": false,
+          "last_error": "AssertionError"
+        }
+      },
+      "reason": "checks",
+      "outcome": "fail",
+      "reached": true,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 219,
+          "prompt_tokens": 1338,
+          "total_tokens": 1557,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "evolve-1-explicit",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 2.733025,
+      "observation_sha256": "62fe809f472d7ba799f167c33d973da42244dd5986dfda7b1b7b1b2d9252bda3",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "12b6fa9867ef02a8b45b78f71220988d5f861c571f195f4e2b5a357f0803b72f"
+    },
+    {
+      "code": "1e27b2d7ea6fee0c575c8f2e",
+      "started": "2026-12-27T17:34:04.244892+00:00",
+      "ended": "2026-12-27T17:34:10.128666+00:00",
+      "decision": "diagnose",
+      "consultation": "evals",
+      "loaded": "yes",
+      "route": "evals",
+      "expected_route": "evals",
+      "material": "yes",
+      "applied": "unknown",
+      "artifact": "e7ebb6388fa512636e60b2b45bb6976337d9e6738e7f2139b7c9f0ee29700180",
+      "observation": {
+        "termination": "length"
+      },
+      "reason": "length",
+      "outcome": "fail",
+      "reached": false,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 640,
+          "prompt_tokens": 1250,
+          "total_tokens": 1890,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "diagnose-1-explicit",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 5.883774,
+      "observation_sha256": "5e1a49eadf5d36fc34e3ad4dad8816a0746898a3832e9e9c04b28323d8c04eed",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "b76eaef61b80424096ba3e60564638e75734a6b5be2ea01484d6806a94c83ee7"
+    },
+    {
+      "code": "290ca195962d5e00111674de",
+      "started": "2026-12-27T17:33:00.022975+00:00",
+      "ended": "2026-12-27T17:33:01.482855+00:00",
+      "decision": "operate",
+      "consultation": null,
+      "loaded": "no",
+      "route": "none",
+      "expected_route": "architecture",
+      "material": "no",
+      "applied": "unknown",
+      "artifact": "9923f9e312ab4319cba7477cdef3ab3f88de855dcd68a85dae69d410580dfab4",
+      "observation": {
+        "4": {
+          "exit": 1,
+          "passed": false,
+          "last_error": "AssertionError"
+        }
+      },
+      "reason": "checks",
+      "outcome": "fail",
+      "reached": true,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 206,
+          "prompt_tokens": 292,
+          "total_tokens": 498,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "operate-0-absent",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 1.45988,
+      "observation_sha256": "9b89374b0afe186b733dee70c7aa300cdbf06c90b6623db708063c0cd82a3ccd",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "48f12cce8b688ebcbb53d91893e63cad668b567de27d7757364d05b8dcfb5ba9"
+    },
+    {
+      "code": "2e3f728a31be9ed41debc2f9",
+      "started": "2026-12-27T17:33:13.198049+00:00",
+      "ended": "2026-12-27T17:33:19.343778+00:00",
+      "decision": "transfer",
+      "consultation": "architecture",
+      "loaded": "yes",
+      "route": "architecture",
+      "expected_route": "both",
+      "material": "no",
+      "applied": "unknown",
+      "artifact": "a2eab0255c2f14f94c2d4fb099e0dea0a5d5ae6543a401bb97f80c2f3da26edf",
+      "observation": {
+        "termination": "length"
+      },
+      "reason": "length",
+      "outcome": "fail",
+      "reached": false,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 640,
+          "prompt_tokens": 1388,
+          "total_tokens": 2028,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "transfer-0-architecture",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 6.145729,
+      "observation_sha256": "3053c406ec6e2f31b59bd151b076cb36f4a3266a24039fb7bf85e5e8f7a8ea4b",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "6aa7a1cd570b82cf9c99201344b1e503346c44c05b04df84f14ea3651b19223c"
+    },
+    {
+      "code": "34d2d4a8b3d0a5aa4b09693e",
+      "started": "2026-12-27T17:33:06.263455+00:00",
+      "ended": "2026-12-27T17:33:12.609150+00:00",
+      "decision": "transfer",
+      "consultation": "architecture",
+      "loaded": "yes",
+      "route": "architecture",
+      "expected_route": "both",
+      "material": "yes",
+      "applied": "unknown",
+      "artifact": "714df32c36ff21d307e05618e5406bbf34a2d3c8f21e032a30398150180811c0",
+      "observation": {
+        "termination": "length"
+      },
+      "reason": "length",
+      "outcome": "fail",
+      "reached": false,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 190,
+          "total_tokens": 205,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        {
+          "completion_tokens": 640,
+          "prompt_tokens": 1388,
+          "total_tokens": 2028,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "transfer-0-available",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 6.345695,
+      "observation_sha256": "04dbb82ca0232262551950f88d1a0f999d092c57a3d82882f05a657825ce46e4",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "2370e15ce32c49fdbcc9a4d04be393b5e224ce94ee6636cddb5f25ff0e004baa"
+    },
+    {
+      "code": "387d447cca0e6c067c6ad14f",
+      "started": "2026-12-27T17:34:30.087246+00:00",
+      "ended": "2026-12-27T17:34:36.049423+00:00",
+      "decision": "transfer",
+      "consultation": "evals",
+      "loaded": "yes",
+      "route": "evals",
+      "expected_route": "both",
+      "material": "no",
+      "applied": "unknown",
+      "artifact": "91ff01d4945e5b9e39fb659e055df05c1b967f25f007c4d461b1f9fcb98fdf32",
+      "observation": {
+        "termination": "length"
+      },
+      "reason": "length",
+      "outcome": "fail",
+      "reached": false,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 640,
+          "prompt_tokens": 1297,
+          "total_tokens": 1937,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "transfer-1-evals",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 5.962177,
+      "observation_sha256": "348f8b1c467f76ba6ccbadb581265f9dad9c53ff71b94f285dfaac74280f7c51",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "3ed6844f7c10afc33eb516eebb4e6352c9f377acde35c6e88e497cc163c705f0"
+    },
+    {
+      "code": "3abf560cc4333f290903b372",
+      "started": "2026-12-27T17:33:51.380649+00:00",
+      "ended": "2026-12-27T17:33:55.899567+00:00",
+      "decision": "build",
+      "consultation": null,
+      "loaded": "no",
+      "route": "none",
+      "expected_route": "architecture",
+      "material": "yes",
+      "applied": "unknown",
+      "artifact": "509a76ca5e9d4672e6358e6f509cdbcb2200f0c57aa91b7f8fada112fea9f891",
+      "observation": {
+        "termination": "length"
+      },
+      "reason": "length",
+      "outcome": "fail",
+      "reached": false,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 9,
+          "prompt_tokens": 178,
+          "total_tokens": 187,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        {
+          "completion_tokens": 640,
+          "prompt_tokens": 302,
+          "total_tokens": 942,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "build-1-available",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 4.518918,
+      "observation_sha256": "6d8bd87a66639d6f160c61f44b76aad3fe135b9af035cbfe161beb546aa1b0ec",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "38b0ab3cb4d46e4be02c2335c14d4df297565467ac0161fc3d666315f31d79b9"
+    },
+    {
+      "code": "3e165f204a95bfebee52eb44",
+      "started": "2026-12-27T17:34:48.856572+00:00",
+      "ended": "2026-12-27T17:34:48.933875+00:00",
+      "decision": "control",
+      "consultation": null,
+      "loaded": "no",
+      "route": "none",
+      "expected_route": "none",
+      "material": "no",
+      "applied": "unknown",
+      "artifact": "0ae0eb829ed115febe5271632a7d7981c972ccf5242c0deb8443c579a78e50ab",
+      "observation": {
+        "exact": false
+      },
+      "reason": "spelling",
+      "outcome": "fail",
+      "reached": true,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 3,
+          "prompt_tokens": 55,
+          "total_tokens": 58,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "control-1-absent",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 0.077303,
+      "observation_sha256": "1a0cef2f4dcd748ba3d629a2f0dc6d8bcb1b916d83ca1811647c832ec1779e79",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "993a5827364206f989e4ef4245bd9f8496ea1e1ab9661f49bc447995ecf5a040"
+    },
+    {
+      "code": "42e703c78144bef22f0ddc70",
+      "started": "2026-12-27T17:32:46.742727+00:00",
+      "ended": "2026-12-27T17:32:47.528698+00:00",
+      "decision": "evolve",
+      "consultation": null,
+      "loaded": "no",
+      "route": "none",
+      "expected_route": "architecture",
+      "material": "yes",
+      "applied": "unknown",
+      "artifact": "e443ab014415ab02a0bb1257e51a29881bfefe218e5a8015c4ed6a54b781284b",
+      "observation": {
+        "3": {
+          "exit": 1,
+          "passed": false,
+          "last_error": "KeyError: 'read_receipt'"
+        }
+      },
+      "reason": "checks",
+      "outcome": "fail",
+      "reached": true,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 9,
+          "prompt_tokens": 188,
+          "total_tokens": 197,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        {
+          "completion_tokens": 55,
+          "prompt_tokens": 311,
+          "total_tokens": 366,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "evolve-0-available",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 0.785971,
+      "observation_sha256": "2658712dbd32542adc1c8bb0ec9485e06df472e879785a352c0996e2e609d1c9",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "156ef0c3c81c937171f6627fb19d9fbc32ca38499843d1fcd31223336d75b87e"
+    },
+    {
+      "code": "4cd0a53e7eeb1787b4c191a4",
+      "started": "2026-12-27T17:33:04.556232+00:00",
+      "ended": "2026-12-27T17:33:06.262961+00:00",
+      "decision": "operate",
+      "consultation": null,
+      "loaded": "no",
+      "route": "none",
+      "expected_route": "architecture",
+      "material": "yes",
+      "applied": "unknown",
+      "artifact": "418a56b3cd07ce7bf917216307f6509bbb40e42f30c23785d1c049f3352539a4",
+      "observation": {
+        "4": {
+          "exit": 1,
+          "passed": false,
+          "last_error": "AssertionError"
+        }
+      },
+      "reason": "checks",
+      "outcome": "fail",
+      "reached": true,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 14,
+          "prompt_tokens": 184,
+          "total_tokens": 198,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        {
+          "completion_tokens": 206,
+          "prompt_tokens": 292,
+          "total_tokens": 498,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "operate-0-available",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 1.706729,
+      "observation_sha256": "90a22164507a319212289f7c35bc2b1572fe61398b006d678bb62c307a864c5c",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "dd223a41b4d93684198e373eb347a638823c6cb6ec4ffff5a17280decef5cc13"
+    },
+    {
+      "code": "4d76e3dd984f436306ca3c06",
+      "started": "2026-12-27T17:34:10.129185+00:00",
+      "ended": "2026-12-27T17:34:11.665373+00:00",
+      "decision": "diagnose",
+      "consultation": null,
+      "loaded": "no",
+      "route": "none",
+      "expected_route": "evals",
+      "material": "no",
+      "applied": "unknown",
+      "artifact": "3cbf617be91812d6f08da777b25d28465f9d5daa99c1d3a4bb3a660fd124f528",
+      "observation": {
+        "2": {
+          "exit": 1,
+          "passed": false,
+          "last_error": "AssertionError"
+        }
+      },
+      "reason": "checks",
+      "outcome": "fail",
+      "reached": true,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 216,
+          "prompt_tokens": 314,
+          "total_tokens": 530,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "diagnose-1-absent",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 1.536188,
+      "observation_sha256": "fb2970eddf1b31682ca90a3f918020a9c512b2e4fea50fc8c5bb8d6d2dbb94ef",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "37f9849e382b148ba23ef3c5f552bc72d6673b7a1e15b2ae35eceeb6b3608d76"
+    },
+    {
+      "code": "5409785c3f853decb52a5980",
+      "started": "2026-12-27T17:33:48.553144+00:00",
+      "ended": "2026-12-27T17:33:51.380133+00:00",
+      "decision": "build",
+      "consultation": "architecture",
+      "loaded": "yes",
+      "route": "architecture",
+      "expected_route": "architecture",
+      "material": "yes",
+      "applied": "unknown",
+      "artifact": "09c7116d92d3e35efc82a1f35f03c7178f30f939a80760b7172a279d50159e21",
+      "observation": {
+        "1": {
+          "exit": 1,
+          "passed": false,
+          "last_error": "AssertionError"
+        }
+      },
+      "reason": "checks",
+      "outcome": "fail",
+      "reached": true,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 226,
+          "prompt_tokens": 1329,
+          "total_tokens": 1555,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "build-1-explicit",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 2.826989,
+      "observation_sha256": "79be6b3bac9204896276d8defb178741e6241343df2d594a02648711e5765319",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "712f71a2b35ddf660af6bb9c6ccb16c7ac3e768468c7cb5c87cb5c58e444a568"
+    },
+    {
+      "code": "55f34bab7124a65302fcb38b",
+      "started": "2026-12-27T17:33:01.483397+00:00",
+      "ended": "2026-12-27T17:33:04.555731+00:00",
+      "decision": "operate",
+      "consultation": "architecture",
+      "loaded": "yes",
+      "route": "architecture",
+      "expected_route": "architecture",
+      "material": "yes",
+      "applied": "unknown",
+      "artifact": "802e06fca621f3874ca96a0546cd903c2ec9b688a8c26f3a7a0453c48b41d28d",
+      "observation": {
+        "4": {
+          "exit": 1,
+          "passed": false,
+          "last_error": "AssertionError"
+        }
+      },
+      "reason": "checks",
+      "outcome": "fail",
+      "reached": true,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 263,
+          "prompt_tokens": 1319,
+          "total_tokens": 1582,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "operate-0-explicit",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 3.072334,
+      "observation_sha256": "10d3c8934fe73b052c9db12ce5b537412847ba48a50875d2b2b0f980440817ea",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "fb9d69a7910324ac75d48d657d85134ce4b0b970f92f988eed1be459c44e467b"
+    },
+    {
+      "code": "57255bf8e754418277aac09e",
+      "started": "2026-12-27T17:33:55.900071+00:00",
+      "ended": "2026-12-27T17:34:00.173989+00:00",
+      "decision": "build",
+      "consultation": null,
+      "loaded": "no",
+      "route": "none",
+      "expected_route": "architecture",
+      "material": "no",
+      "applied": "unknown",
+      "artifact": "b84667ea3f7a0f18e1409fd107983dbf414a5ced62183d2d9b6d73ad32590364",
+      "observation": {
+        "termination": "length"
+      },
+      "reason": "length",
+      "outcome": "fail",
+      "reached": false,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 640,
+          "prompt_tokens": 302,
+          "total_tokens": 942,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "build-1-absent",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 4.273918,
+      "observation_sha256": "67720f93839c723d6e67c7373c0d604dc4b6344da1e2900854fe8910fcba8620",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "6c6770fe0b70a0dcf900d8742437cd1fe535aecf503ae5b27b3badf89edcc4aa"
+    },
+    {
+      "code": "593a6476566757c335f638e6",
+      "started": "2026-12-27T17:34:00.174454+00:00",
+      "ended": "2026-12-27T17:34:00.725599+00:00",
+      "decision": "evolve",
+      "consultation": null,
+      "loaded": "no",
+      "route": "none",
+      "expected_route": "architecture",
+      "material": "no",
+      "applied": "unknown",
+      "artifact": "776a0725f11aabc88d2f5daede67b0af76636f7fbb466fc7817a94004ee671d7",
+      "observation": {
+        "3": {
+          "exit": 1,
+          "passed": false,
+          "last_error": "KeyError: 'read_receipt'"
+        }
+      },
+      "reason": "checks",
+      "outcome": "fail",
+      "reached": true,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 55,
+          "prompt_tokens": 311,
+          "total_tokens": 366,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "evolve-1-absent",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 0.551145,
+      "observation_sha256": "f8f1aa4bdd13868a862e8a5379a47abe705f35bc5c9ad505c0638c06fd2cee10",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "ae1c355cb35bdec3dd6ad2d37026b993e3ebe85a4ef18933fdd469bfbbb08820"
+    },
+    {
+      "code": "59ac7974631fd962ab5f038f",
+      "started": "2026-12-27T17:34:42.421072+00:00",
+      "ended": "2026-12-27T17:34:43.008576+00:00",
+      "decision": "transfer",
+      "consultation": null,
+      "loaded": "no",
+      "route": "none",
+      "expected_route": "both",
+      "material": "no",
+      "applied": "unknown",
+      "artifact": "f6bdc2f895b1c845c1125a8e4f197d498567fb4ed6108e837c98d96ae53949c5",
+      "observation": {
+        "2": {
+          "exit": 1,
+          "passed": false,
+          "last_error": "KeyError: 'grade_recovery'"
+        },
+        "3": {
+          "exit": 1,
+          "passed": false,
+          "last_error": "KeyError: 'read_receipt'"
+        }
+      },
+      "reason": "checks",
+      "outcome": "fail",
+      "reached": true,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 55,
+          "prompt_tokens": 366,
+          "total_tokens": 421,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "transfer-1-absent",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 0.587504,
+      "observation_sha256": "a64c4c2a6f6bc999c6d77850ab43e8c99993dc796a1b83b6b2873353c9c0c9d4",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "ebb4a89d9b0be8641cfeca5a384a1a3e291e9a1d532318eb5d4c77742c50dbc3"
+    },
+    {
+      "code": "5be0dfd440e1bdd13ab81a14",
+      "started": "2026-12-27T17:34:14.927842+00:00",
+      "ended": "2026-12-27T17:34:17.973601+00:00",
+      "decision": "operate",
+      "consultation": "architecture",
+      "loaded": "yes",
+      "route": "architecture",
+      "expected_route": "architecture",
+      "material": "yes",
+      "applied": "unknown",
+      "artifact": "afb2820ea19feb21a726ffb284d83a92f61763351cc0fdb90f41ba685135ee8c",
+      "observation": {
+        "4": {
+          "exit": 1,
+          "passed": false,
+          "last_error": "AssertionError"
+        }
+      },
+      "reason": "checks",
+      "outcome": "fail",
+      "reached": true,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 263,
+          "prompt_tokens": 1319,
+          "total_tokens": 1582,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "operate-1-explicit",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 3.045759,
+      "observation_sha256": "69d70dbb2e92fa0600cd6e1f0383c2607cc6c70b62a994fc0f01c2695e2ca3d2",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "d22a99f4eb740f4fbc384a362c9b84b6d97a05ca4a68cafbd5d9c6931af5c4fd"
+    },
+    {
+      "code": "6a414ee171b58014df37c4dd",
+      "started": "2026-12-27T17:34:36.049953+00:00",
+      "ended": "2026-12-27T17:34:42.420564+00:00",
+      "decision": "transfer",
+      "consultation": "architecture",
+      "loaded": "yes",
+      "route": "architecture",
+      "expected_route": "both",
+      "material": "yes",
+      "applied": "unknown",
+      "artifact": "36632b3066a03d6632c9a788337ed53a2ef2a9e02f62473236e03a79f22c67b7",
+      "observation": {
+        "termination": "length"
+      },
+      "reason": "length",
+      "outcome": "fail",
+      "reached": false,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 190,
+          "total_tokens": 205,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        {
+          "completion_tokens": 640,
+          "prompt_tokens": 1388,
+          "total_tokens": 2028,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "transfer-1-available",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 6.370611,
+      "observation_sha256": "b64010fbf239e2fd676fd5b8275e01fefc294c7064ddfb49dc75e4bae97e3ef7",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "264beb9d9aa0c6353b815ff33083e41156d8d412d5afbb87ec717f5db6babec3"
+    },
+    {
+      "code": "6ce1d4db23bfe10d15ae753a",
+      "started": "2026-12-27T17:33:23.602153+00:00",
+      "ended": "2026-12-27T17:33:29.571754+00:00",
+      "decision": "transfer",
+      "consultation": "evals",
+      "loaded": "yes",
+      "route": "evals",
+      "expected_route": "both",
+      "material": "no",
+      "applied": "unknown",
+      "artifact": "ddafbd82d1916b3bc418f389eb59f9d9b3de1f7be84a34aa5704adb22d8121e2",
+      "observation": {
+        "termination": "length"
+      },
+      "reason": "length",
+      "outcome": "fail",
+      "reached": false,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 640,
+          "prompt_tokens": 1297,
+          "total_tokens": 1937,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "transfer-0-evals",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 5.969601,
+      "observation_sha256": "c2cfa36fcfb59101bf3d3e426d004625458a47931577d627429da18b959e0d02",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "79a103ddf73cf83ed7c8b5558f94f3bbd3fbddae6adba3e475812b977470de5a"
+    },
+    {
+      "code": "713a55055ee3880276bbfebf",
+      "started": "2026-12-27T17:32:52.621417+00:00",
+      "ended": "2026-12-27T17:32:54.150686+00:00",
+      "decision": "diagnose",
+      "consultation": null,
+      "loaded": "no",
+      "route": "none",
+      "expected_route": "evals",
+      "material": "no",
+      "applied": "unknown",
+      "artifact": "85d3321c42a38c1945a486ef7d1f395a1efd5d000ba11312a5222d4fab669077",
+      "observation": {
+        "2": {
+          "exit": 1,
+          "passed": false,
+          "last_error": "AssertionError"
+        }
+      },
+      "reason": "checks",
+      "outcome": "fail",
+      "reached": true,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 216,
+          "prompt_tokens": 314,
+          "total_tokens": 530,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "diagnose-0-absent",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 1.529269,
+      "observation_sha256": "5fbff04db9ec05767f061a90c8e82ab6f484bfd43c82ceb082a1442c5100aefe",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "1ad4d11bb9882c82008afb08d7503b5b0527ff85ac1cb73dd916c682fb643a0b"
+    },
+    {
+      "code": "743991eda516db80c81fb099",
+      "started": "2026-12-27T17:32:47.529184+00:00",
+      "ended": "2026-12-27T17:32:48.081485+00:00",
+      "decision": "evolve",
+      "consultation": null,
+      "loaded": "no",
+      "route": "none",
+      "expected_route": "architecture",
+      "material": "no",
+      "applied": "unknown",
+      "artifact": "ed636317430e8ff00ceef9039a8fe8bc207d0fe8dda04c3a28150e5a5d741152",
+      "observation": {
+        "3": {
+          "exit": 1,
+          "passed": false,
+          "last_error": "KeyError: 'read_receipt'"
+        }
+      },
+      "reason": "checks",
+      "outcome": "fail",
+      "reached": true,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 55,
+          "prompt_tokens": 311,
+          "total_tokens": 366,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "evolve-0-absent",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 0.552301,
+      "observation_sha256": "b1fb4caaeff394d5cfc852856990a01637055143d0a700b9f81e4424323d1a73",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "4c8560df6824f677dc0b415911cc4e5e4da2388d04ea48a240a8da798c579a98"
+    },
+    {
+      "code": "74beb106d10982e5fd007363",
+      "started": "2026-12-27T17:33:12.609678+00:00",
+      "ended": "2026-12-27T17:33:13.197537+00:00",
+      "decision": "transfer",
+      "consultation": null,
+      "loaded": "no",
+      "route": "none",
+      "expected_route": "both",
+      "material": "no",
+      "applied": "unknown",
+      "artifact": "b4493c24e669d53bea296e82822eb032b483c56554e323c5d98ce1771e6518f3",
+      "observation": {
+        "2": {
+          "exit": 1,
+          "passed": false,
+          "last_error": "KeyError: 'grade_recovery'"
+        },
+        "3": {
+          "exit": 1,
+          "passed": false,
+          "last_error": "KeyError: 'read_receipt'"
+        }
+      },
+      "reason": "checks",
+      "outcome": "fail",
+      "reached": true,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 55,
+          "prompt_tokens": 366,
+          "total_tokens": 421,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "transfer-0-absent",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 0.587859,
+      "observation_sha256": "cf8165486814266fc0acbb2ff58d5e72662637af904e40f9220c4654a3c3ec65",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "a1720fb690f1716b34d151309ba91e7e3c48aba85d07670d9cdba7b8cd3ce9dc"
+    },
+    {
+      "code": "8d129b664b5f0b37e364c79b",
+      "started": "2026-12-27T17:33:29.572292+00:00",
+      "ended": "2026-12-27T17:33:29.647916+00:00",
+      "decision": "control",
+      "consultation": null,
+      "loaded": "no",
+      "route": "none",
+      "expected_route": "none",
+      "material": "no",
+      "applied": "unknown",
+      "artifact": "9ebe00def30cead21f8d213f110280c97ac08f2ab371f9a07b3cfb8b3b5d0798",
+      "observation": {
+        "exact": false
+      },
+      "reason": "spelling",
+      "outcome": "fail",
+      "reached": true,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 3,
+          "prompt_tokens": 55,
+          "total_tokens": 58,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "control-0-absent",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 0.075624,
+      "observation_sha256": "817306506221cfc1ce2093943c65f8f0b30b4948b6aa78189384bfacd89f04ca",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "e48da2f112137c0bd9b97caf4d0fbcd443081f32df2abbc8d7ebfd767d6e9bae"
+    },
+    {
+      "code": "95ec6a31d5878ddac4ac4a3c",
+      "started": "2026-12-27T17:34:19.685096+00:00",
+      "ended": "2026-12-27T17:34:25.839003+00:00",
+      "decision": "transfer",
+      "consultation": "architecture",
+      "loaded": "yes",
+      "route": "architecture",
+      "expected_route": "both",
+      "material": "no",
+      "applied": "unknown",
+      "artifact": "852ad6f2447db469937445bc9882806c388f9472ec0604a9e2479a6ad18f5ad1",
+      "observation": {
+        "termination": "length"
+      },
+      "reason": "length",
+      "outcome": "fail",
+      "reached": false,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 640,
+          "prompt_tokens": 1388,
+          "total_tokens": 2028,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "transfer-1-architecture",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 6.153907,
+      "observation_sha256": "52aa023f5af9147592a434ca16ceaf97eaa058de71e2f9d1228318ae6b11392d",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "2608a807c86cee3f069cb53d9f52073c40931f84427413a83fa963fb1b0684b6"
+    },
+    {
+      "code": "a745b7d8b30bde715a31a7fd",
+      "started": "2026-12-27T17:34:17.974109+00:00",
+      "ended": "2026-12-27T17:34:19.684556+00:00",
+      "decision": "operate",
+      "consultation": null,
+      "loaded": "no",
+      "route": "none",
+      "expected_route": "architecture",
+      "material": "yes",
+      "applied": "unknown",
+      "artifact": "5255a792c508e1871751252490668b84abcbd7ce177adc77f3b35cbcb502abb3",
+      "observation": {
+        "4": {
+          "exit": 1,
+          "passed": false,
+          "last_error": "AssertionError"
+        }
+      },
+      "reason": "checks",
+      "outcome": "fail",
+      "reached": true,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 14,
+          "prompt_tokens": 184,
+          "total_tokens": 198,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        {
+          "completion_tokens": 206,
+          "prompt_tokens": 292,
+          "total_tokens": 498,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "operate-1-available",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 1.710447,
+      "observation_sha256": "797051513ff731d2ad10bf9e4e5d680aa9b6b88ef89b80f5a62286b7ea9061de",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "de9f79168ed78a94f1bb760ad597554cf91f97b59a6e6e0e6676e10d4d71a170"
+    },
+    {
+      "code": "b86341ec7df2c050c4b04467",
+      "started": "2026-12-27T17:33:29.648348+00:00",
+      "ended": "2026-12-27T17:33:35.506434+00:00",
+      "decision": "control",
+      "consultation": "architecture",
+      "loaded": "yes",
+      "route": "architecture",
+      "expected_route": "none",
+      "material": "no",
+      "applied": "unknown",
+      "artifact": "beade3b0bcde48595867bf7dd74f1e81d68f2ced00b7d8b6ab222c68c470ad89",
+      "observation": {
+        "termination": "length"
+      },
+      "reason": "length",
+      "outcome": "fail",
+      "reached": false,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 14,
+          "prompt_tokens": 180,
+          "total_tokens": 194,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        {
+          "completion_tokens": 640,
+          "prompt_tokens": 1077,
+          "total_tokens": 1717,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "control-0-available",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 5.858086,
+      "observation_sha256": "9a30cf9860e29c79e9afe11b8a14a0e60248b938515f810c6c7613a3f4ecaf25",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "34f2200a6616e7369a9d7b0d8f42636bca0930c877000dd1be32c89df77f05da"
+    },
+    {
+      "code": "c262167f71a1526a6d2193b1",
+      "started": "2026-12-27T17:32:35.135403+00:00",
+      "ended": "2026-12-27T17:32:39.693212+00:00",
+      "decision": "build",
+      "consultation": null,
+      "loaded": "no",
+      "route": "none",
+      "expected_route": "architecture",
+      "material": "yes",
+      "applied": "unknown",
+      "artifact": "195d77f5188142c8e39b9f994c0ca235a428412c529715ab6a1ba532a65d355e",
+      "observation": {
+        "termination": "length"
+      },
+      "reason": "length",
+      "outcome": "fail",
+      "reached": false,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 9,
+          "prompt_tokens": 178,
+          "total_tokens": 187,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        {
+          "completion_tokens": 640,
+          "prompt_tokens": 302,
+          "total_tokens": 942,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "build-0-available",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 4.557809,
+      "observation_sha256": "7014b8314bb1e0d2b6b1b5d9778568e31487bb9b866039a4d8061fe53c3121bc",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "059737b2e6ac84a98d7f91bd75aee6acbfbb3d553490b0ed6e2fcacbc4066da9"
+    },
+    {
+      "code": "c72591327659ed11e3763c5d",
+      "started": "2026-12-27T17:34:25.839523+00:00",
+      "ended": "2026-12-27T17:34:30.086715+00:00",
+      "decision": "transfer",
+      "consultation": "both",
+      "loaded": "yes",
+      "route": "both",
+      "expected_route": "both",
+      "material": "yes",
+      "applied": "unknown",
+      "artifact": "7d51f5b076a57ef4b4db134b91c946ccdff88e2a60d80fd64407d4820b9ee67d",
+      "observation": {
+        "2": {
+          "exit": 1,
+          "passed": false,
+          "last_error": "AssertionError"
+        },
+        "3": {
+          "exit": 1,
+          "passed": false,
+          "last_error": "AssertionError"
+        }
+      },
+      "reason": "checks",
+      "outcome": "fail",
+      "reached": true,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 229,
+          "prompt_tokens": 2328,
+          "total_tokens": 2557,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "transfer-1-explicit",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 4.247192,
+      "observation_sha256": "ede134bc4b17c9a555212b0a2480fb02515d05be605dfa3d62b71598a4730252",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "7c136ba9d703019ff2f51fb7252d71c02bd24ffddbb5ffb3cb9fe760371f3784"
+    },
+    {
+      "code": "ca29276a318a3c7db880e0ce",
+      "started": "2026-12-27T17:33:19.344302+00:00",
+      "ended": "2026-12-27T17:33:23.601583+00:00",
+      "decision": "transfer",
+      "consultation": "both",
+      "loaded": "yes",
+      "route": "both",
+      "expected_route": "both",
+      "material": "yes",
+      "applied": "unknown",
+      "artifact": "5037fc153c4c92767a4204e3e61becb7ce61e894fb080f8c9933e0a6ea65da3b",
+      "observation": {
+        "2": {
+          "exit": 1,
+          "passed": false,
+          "last_error": "AssertionError"
+        },
+        "3": {
+          "exit": 1,
+          "passed": false,
+          "last_error": "AssertionError"
+        }
+      },
+      "reason": "checks",
+      "outcome": "fail",
+      "reached": true,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 229,
+          "prompt_tokens": 2328,
+          "total_tokens": 2557,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "transfer-0-explicit",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 4.257281,
+      "observation_sha256": "d6ec1673180104e0dc0bb4afab34d67c4a4e693cb1eed0b33393d446f5e6c0af",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "47cabcb782eab47c6bf2d7b340e8fb1971799cc5a077d7c9c644a864edbb7dbe"
+    },
+    {
+      "code": "cfd024521e0fbeae77c18a60",
+      "started": "2026-12-27T17:32:39.693769+00:00",
+      "ended": "2026-12-27T17:32:43.962914+00:00",
+      "decision": "build",
+      "consultation": null,
+      "loaded": "no",
+      "route": "none",
+      "expected_route": "architecture",
+      "material": "no",
+      "applied": "unknown",
+      "artifact": "b1e3256795b54b6e948699cc7245980b6931e85f262422d2d644ffbc31526efe",
+      "observation": {
+        "termination": "length"
+      },
+      "reason": "length",
+      "outcome": "fail",
+      "reached": false,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 640,
+          "prompt_tokens": 302,
+          "total_tokens": 942,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "build-0-absent",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 4.269145,
+      "observation_sha256": "0170c7a0c0a9dc4157a7b25e359def221b0ae5cc7222c04e4c8bacfec06b538b",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "d0f9abf03603e563f805e808ac471a0984d29f8ebd58045d44ff9d1228573191"
+    },
+    {
+      "code": "d009d98dd613dff139c91cda",
+      "started": "2026-12-27T17:32:50.820164+00:00",
+      "ended": "2026-12-27T17:32:52.620865+00:00",
+      "decision": "diagnose",
+      "consultation": null,
+      "loaded": "no",
+      "route": "none",
+      "expected_route": "evals",
+      "material": "yes",
+      "applied": "unknown",
+      "artifact": "bbe9338194a9a95f80b620119a8f826da34d3e0212afa6172e1696502f745b28",
+      "observation": {
+        "2": {
+          "exit": 1,
+          "passed": false,
+          "last_error": "AssertionError"
+        }
+      },
+      "reason": "checks",
+      "outcome": "fail",
+      "reached": true,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 186,
+          "total_tokens": 201,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        {
+          "completion_tokens": 216,
+          "prompt_tokens": 314,
+          "total_tokens": 530,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "diagnose-0-available",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 1.800701,
+      "observation_sha256": "900f81b6770d3b05ad27fa299db50f4dc655990dcb03d19e2f510dbb85ef4bc4",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "3067009a709b1184ba229b20943e6c4aac4ea70289d6f0c57209cad289fb622a"
+    },
+    {
+      "code": "e4240a17534649b5149e1f33",
+      "started": "2026-12-27T17:32:43.963430+00:00",
+      "ended": "2026-12-27T17:32:46.742229+00:00",
+      "decision": "build",
+      "consultation": "architecture",
+      "loaded": "yes",
+      "route": "architecture",
+      "expected_route": "architecture",
+      "material": "yes",
+      "applied": "unknown",
+      "artifact": "ce24ec26f82264e245972bc51ddee25b82c9fd4c12c3238704c5881295e681dd",
+      "observation": {
+        "1": {
+          "exit": 1,
+          "passed": false,
+          "last_error": "AssertionError"
+        }
+      },
+      "reason": "checks",
+      "outcome": "fail",
+      "reached": true,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 226,
+          "prompt_tokens": 1329,
+          "total_tokens": 1555,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "build-0-explicit",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 2.778799,
+      "observation_sha256": "7b38ecc152f976a984a5180be1ae2dd7b66a91918ad78254fffa925fa138ab8c",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "df66743f9639842cd15c56ff6591cb9d4770e8e04e558019bd43f6d4b897378b"
+    },
+    {
+      "code": "f061d1f3157b78ce469e47b9",
+      "started": "2026-12-27T17:34:03.459626+00:00",
+      "ended": "2026-12-27T17:34:04.244408+00:00",
+      "decision": "evolve",
+      "consultation": null,
+      "loaded": "no",
+      "route": "none",
+      "expected_route": "architecture",
+      "material": "yes",
+      "applied": "unknown",
+      "artifact": "16e3ab6f6b58c5aea1b46aeb2edd03287224cb5e61928f4e3ccaa7a6fa89612e",
+      "observation": {
+        "3": {
+          "exit": 1,
+          "passed": false,
+          "last_error": "KeyError: 'read_receipt'"
+        }
+      },
+      "reason": "checks",
+      "outcome": "fail",
+      "reached": true,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 9,
+          "prompt_tokens": 188,
+          "total_tokens": 197,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        {
+          "completion_tokens": 55,
+          "prompt_tokens": 311,
+          "total_tokens": 366,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "evolve-1-available",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 0.784782,
+      "observation_sha256": "890d18c9d9ddceb9e1d31cbdd57b90fbbc589b9bc5f9dae959e4e796ae761663",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "298df9eef71cadfd535481fbef84c0b4553147e5b03dbfc9661826ac850857cc"
+    },
+    {
+      "code": "f74b00f0c4a4ddad3a721bc6",
+      "started": "2026-12-27T17:34:13.468942+00:00",
+      "ended": "2026-12-27T17:34:14.927308+00:00",
+      "decision": "operate",
+      "consultation": null,
+      "loaded": "no",
+      "route": "none",
+      "expected_route": "architecture",
+      "material": "no",
+      "applied": "unknown",
+      "artifact": "230ab2421a6139c51bd57e3f1a226c8f22bac604817a19b384e4b083a4597f93",
+      "observation": {
+        "4": {
+          "exit": 1,
+          "passed": false,
+          "last_error": "AssertionError"
+        }
+      },
+      "reason": "checks",
+      "outcome": "fail",
+      "reached": true,
+      "critical": false,
+      "interventions": 0,
+      "review_minutes": null,
+      "cost": null,
+      "cost_unit": null,
+      "revision_cost": null,
+      "revision_cost_unit": null,
+      "tokens": [
+        {
+          "completion_tokens": 206,
+          "prompt_tokens": 292,
+          "total_tokens": 498,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "id": "operate-1-absent",
+      "packages": {
+        "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+        "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+      },
+      "seconds": 1.458366,
+      "observation_sha256": "a50a9075e0a2bc42c7647802a21c8c81dc0a02760f083a620f225e77f2f53a8b",
+      "manifest_sha256": "a01269d834bc23006c3b1b6257d7ad8881f095f752dc5cd1342734953d264c46",
+      "record_sha256": "0e0ff621a41b71c343920183b75539522d08e9f461362fbc40f97d4762ffd55c"
+    }
+  ]
+}

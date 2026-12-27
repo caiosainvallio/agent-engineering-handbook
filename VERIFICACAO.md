@@ -1,5 +1,13 @@
 # Registro de verificações
 
+## Campo com entregas de código · 27 de dezembro de 2026
+
+O [registro de campo](labs/field_evidence.json) conserva manifesto, protocolo 2, 38 observações e relatório. A [suíte de campo](tests/test_field_usage.py) recompõe os pares, testa os controles positivo e negativo, o CSV anterior, as lacunas e a comparação de revisões. O piloto de escolhas em labs/evidence permanece separado.
+
+Qwen2.5 0,5B Instruct Q4_K_M local, duas séries de 19 sessões sem histórico, 50 chamadas e 46.368 tokens. A soma dos tempos de geração foi 120,73 s. Custos monetários e tempo de revisão desconhecidos. Foram 0/12 sem guia, 0/12 com catálogo, 0/10 com invocação e 0/2 com cada guia isolado. Houve 22 reprovações nos testes de função, 14 cortes e dois erros de grafia. As 19 respostas da segunda rodada repetiram as respectivas respostas da primeira.
+
+Nos dez pedidos pertinentes com catálogo, oito não receberam guia e dois receberam apenas parte do conjunto necessário. Os dois controles com catálogo receberam o guia de arquitetura. A aplicação de uma regra ficou desconhecida. A classificação registra 18 falhas sem material completo ou sem guia pertinente, oito com guia disponível sem consulta, zero com aplicação comprovada e 12 de uso desconhecido. A avaliação técnica não tem confirmação cega. Conservar as descrições e repetir em um cliente com desempenho básico mensurável.
+
 ## Contexto em arquivos e retomada
 
 O [ensaio A/B/C](book/arquiteturas.qmd#icm) usa os nove cenários de Editais. Execute `python3 -m editais.workspace` em `reference` para o controle por regras. Os três desenhos passaram em 9/9, sem inferência. Na [coleta local com Qwen](reference/evidence/workspace.json), cada desenho passou em 8/9 e produziu quatro rascunhos. O caso sem campus ficou em revisão em todos os desenhos, sem pedir esclarecimento. A, B e C consumiram respectivamente 9, 17 e 18 chamadas ao modelo. O código 1 do ensaio local sinalizou a perda. A recomendação é manter a regra atual.

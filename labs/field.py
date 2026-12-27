@@ -1,7 +1,11 @@
 """Prepare independent client trials and summarize reviewed artifacts. No client is launched."""
 
 from pathlib import Path
-import csv, json, random, argparse, math
+import argparse
+import csv
+import json
+import math
+import random
 
 TASKS = {
     "build": (
@@ -29,9 +33,27 @@ TASKS = {
 FIELDS = "id client revision model budget case repeat condition loaded artifact outcome review_minutes cost currency evidence".split()
 
 
-def plan(folder, client, revision, model, budget, repeat):
+def plan(
+    folder, client, revision, model, budget, repeat, protocol=None, private_inputs=None
+):
     if repeat < 1:
         raise ValueError("repeat")
+    if protocol and protocol["split"] in ("selection", "confirmation"):
+        if private_inputs is None:
+            raise ValueError("private inputs required")
+    elif private_inputs is not None:
+        raise ValueError("private inputs only for selection or confirmation")
+    inputs = {}
+    if private_inputs is not None:
+        for case, (_, default) in TASKS.items():
+            source = private_inputs / case
+            inputs[case] = {
+                n: (source / n).read_text(encoding="utf8")
+                for n in ("pedido.txt", "work.py", "titulo.txt")
+            }
+            request = inputs[case]["pedido.txt"].strip()
+            if not request or request == default:
+                raise ValueError("replace public request: " + case)
     folder.mkdir(parents=True)
     rows = []
     rng = random.Random(19)
@@ -58,10 +80,17 @@ def plan(folder, client, revision, model, budget, repeat):
                 rows.append(row)
                 task = folder / key
                 task.mkdir()
-                (task / "work.py").write_bytes(
-                    Path(__file__).with_name("starter.py").read_bytes()
-                )
-                (task / "titulo.txt").write_text("relatorio\n")
+                if case in inputs:
+                    prompt = inputs[case]["pedido.txt"].strip()
+                    for filename in ("work.py", "titulo.txt"):
+                        (task / filename).write_text(
+                            inputs[case][filename], encoding="utf8"
+                        )
+                else:
+                    (task / "work.py").write_bytes(
+                        Path(__file__).with_name("starter.py").read_bytes()
+                    )
+                    (task / "titulo.txt").write_text("relatorio\n")
                 direction = {
                     "both": "agent-architecture e agent-evals",
                     "evals": "agent-evals",
@@ -77,6 +106,12 @@ def plan(folder, client, revision, model, budget, repeat):
         w = csv.DictWriter(f, fieldnames=FIELDS)
         w.writeheader()
         w.writerows(rows)
+    if protocol is not None:
+        if __package__:
+            from . import usage
+        else:
+            import usage
+        usage.freeze(folder, protocol)
 
 
 def report(folder):
@@ -140,6 +175,12 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("action", choices=["plan", "report"])
     p.add_argument("folder", type=Path)
+    p.add_argument(
+        "--protocol",
+        type=Path,
+        help="freeze a new instrumented series with this JSON configuration",
+    )
+    p.add_argument("--private-inputs", type=Path)
     p.add_argument("--client")
     p.add_argument("--revision")
     p.add_argument("--model")
@@ -149,6 +190,22 @@ if __name__ == "__main__":
     if a.action == "plan":
         if not all([a.client, a.revision, a.model, a.budget]):
             p.error("fixe cliente, revisão, modelo e orçamento")
-        plan(a.folder, a.client, a.revision, a.model, a.budget, a.repeat)
+        plan(
+            a.folder,
+            a.client,
+            a.revision,
+            a.model,
+            a.budget,
+            a.repeat,
+            json.loads(a.protocol.read_text()) if a.protocol else None,
+            a.private_inputs,
+        )
     else:
-        print(json.dumps(report(a.folder), indent=2))
+        if (a.folder / "protocol.json").exists():
+            import usage
+
+            result = usage.describe(a.folder)
+            print(json.dumps(result, indent=2))
+            raise SystemExit(int(result["status"] in ("hold", "incomplete")))
+        else:
+            print(json.dumps(report(a.folder), indent=2))
