@@ -154,3 +154,19 @@ python3 bounded.py collect "$SERIE" --repeat 1 --port "$PORT"
 A revisão usa as mesmas precauções e listas de hashes e vínculos descritas em A1.1. Execute apenas código inspecionado em um ambiente descartável. Para registrar as observações, rode `python3 bounded_review.py "$SERIE" --reviewed "$REVISADAS" --links "$VINCULOS"`. Sem essas opções, `python3 bounded_review.py "$SERIE"` confere o relatório sem executar as respostas.
 
 O campo `strict` preserva o aceite original. O campo `adapted` permite retirar uma única cerca Markdown que envolva toda a resposta e definições extras independentes. O adaptador mantém o texto das funções pedidas e testa a entrega reduzida novamente. Recusa blocos ambíguos, referências diretas a funções removidas e instruções soltas no módulo. Uma previsão crítica da entrega bruta continua crítica. Compare também as posições com código avaliável nas duas versões. Quando um corte desaparece, o teste pode revelar um erro antes invisível.
+
+## A3 · Revisões controladas
+
+Na raiz do laboratório extraído, rode `python3 -B -m unittest discover -s tests -p test_revisions.py -v`. O exemplo executável em `tests/test_revisions.py` cobre preparação, descarte, transferência e confirmação sem modelo ou instalação.
+
+1. O operador importa `revisions` a partir de `labs` e chama `prepare(folder, skills, proposals, config, selection, confirmation, grader)`. Use caminhos `Path`, pasta nova e o diretório que contém as duas skills. Só o operador vê o plano, avaliador, limites, gabaritos e registros. Guarde o resumo retornado fora da pasta. Os resumos detectam mudanças. O isolamento depende das permissões do operador.
+2. Cada proposta contém `text` integral de agent-architecture/SKILL.md, `hypothesis`, `hours` e `cost` incremental na mesma moeda. Use `None` para desconhecidos. Fixe `client`, `model`, `weights`, `permissions`, `limits` (output_tokens e seconds) e `diagnosis`. Use `ignored` para mudar só a descrição ou `used_failed` para mudar só o procedimento. A ordem das propostas desempata a seleção.
+3. Cada arquivo privado é uma lista JSON com id, origin, family, prompt e kind. Separe famílias, origens, pedidos e identificadores. Inclua `receipt` nas duas fases e `package` na seleção. Valide v1, v2, vínculo e tipos com `grade_receipt` sobre funções já revisadas. Reserve novos identificadores e esquema desconhecido. Para `grade_package`, compare integração, arquivo autorizado, reempacotamento e resultado divergente. Não force ativação. Entregue só a cópia aplicável e o pedido público ao executor.
+4. Confira `verify` antes da coleta. O avaliador independente registra uma linha por caso e versão segundo `Revisions.rows` do teste, com evidência observada, duração, tokens e minutos de revisão. Conserve os originais fora do executor. Use `evaluate` ou a CLI abaixo. Só avance quando a decisão for `confirm_once`. Guarde o digest da seleção separadamente.
+
+```sh
+python3 labs/revisions.py ciclo selection selecao.json linhas.json avaliador.py "$PIN"
+python3 labs/revisions.py ciclo confirmation reserva.json finais.json avaliador.py "$PIN" --selection-pin "$SELECAO"
+```
+
+Compare a base comum com até duas cópias. Exija cobertura integral, ganho no alvo e todos os casos da candidata aprovados. Inspecione também as sondas individuais. Qualquer perda impede liberação. Preserve ciclos rejeitados. Use um diretório privado estável para as reservas e seus marcadores .used. Após qualquer exposição da reserva, troque toda a família. A confirmação técnica mantém a revisão humana e a liberação do lote pendentes.

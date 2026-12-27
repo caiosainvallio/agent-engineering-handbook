@@ -13,7 +13,17 @@
     "skills/agent-evals/coverage_check.py",
     "skills/agent-evals/cascade.py",
     "skills/agent-evals/cascade.csv",
-    "tests/test_skills.py"
+    "tests/test_skills.py",
+    "labs/usage.py",
+    "labs/revisions.py",
+    "labs/contract_check.py",
+    "labs/paired.py",
+    "labs/paired_review.py",
+    "labs/bounded.py",
+    "labs/bounded_review.py",
+    "labs/local_field.py",
+    "skills/agent-evals/gate.py",
+    "tests/test_revisions.py"
   ],
   "cases": [
     {
@@ -56,6 +66,30 @@
         "test_reverse_aligns_identity",
         "test_critical_false_accept",
         "test_costs_audit_latency",
+        "OK"
+      ]
+    },
+    {
+      "id": "controlled-revisions-0",
+      "family": "revision",
+      "condition": "synthetic",
+      "repeat": 0,
+      "args": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_revisions.py",
+        "-v"
+      ],
+      "exit": 0,
+      "contains": [
+        "test_changed_grader",
+        "test_budget",
+        "test_missing_pair_retained",
+        "test_shared_base_rejected_cost_and_single_confirmation",
         "OK"
       ]
     }

@@ -55,3 +55,18 @@ No ensaio técnico local com Qwen2.5 0,5B, nenhuma das 38 entregas passou. O cat
 Ao corrigir um enunciado, mantenha as respostas antigas. Reavalie essas respostas com a régua nova. Rode a skill anterior e a candidata com o mesmo enunciado corrigido. O primeiro contraste mostra o efeito de trocar o critério de aceite. O segundo permite investigar o efeito da orientação. Confira se as respostas sem skill também mudaram.
 
 O laboratório A1.1 registra separadamente a escolha no catálogo, a consulta a um guia vinculado, os testes de comportamento e o formato da entrega. Uma função pode acertar o cálculo e ainda vir com código adicional que inviabiliza a integração. Outra pode passar nos exemplos simples e autorizar uma escrita depois da revogação de acesso. Inspecione as sondas de cada caso antes de recomendar uma revisão. O roteiro de reprodução está no README dos laboratórios.
+
+## Quando recusar uma revisão da skill
+
+Na A1.2, o Qwen4 escolheu a orientação de arquitetura nas duas migrações com catálogo e aceitou um booleano como versão. Na A3, acrescentamos uma regra de tipo inteiro a uma cópia local. O modelo recebeu diretamente cada versão da orientação na migração. A revisão de pacote ficou fora do escopo das duas skills e recebeu só o pedido. Cada resposta teve teto de 640 tokens e 90 segundos.
+
+| Versão | Tarefas aceitas | Sondas de recibo corretas | Tokens de saída acumulados |
+|---|---:|---:|---:|
+| Base | 0/2 | 8/10 | 234 |
+| Regra de tipo | 0/2 | 7/10 | 476 |
+
+O ganho foi de 0 ponto percentual. A base leu campos errados de v1. A candidata ainda trocou a chave `schema` por `version` e perdeu v2. Nenhuma aceitou recibos sem vínculo nas sondas. Recusar dados inválidos é insuficiente quando o leitor também recusa os válidos. O teste em código detectou a regressão que o total por tarefa escondeu.
+
+Na transferência, as duas respostas aceitaram integrar a proposta e distribuir apenas o arquivo autorizado. Retiveram a cópia reempacotada e a que alterava o CSV. O consumidor exigia JSON puro e recusou ambas por causa das cercas de Markdown. A leitura sem as cercas foi apenas diagnóstica.
+
+A seleção consumiu 6,83 segundos de chamadas, incluindo a candidata descartada. Não medimos horas de engenharia, custo monetário ou variação do tempo de revisão humana. Dois pontos não permitem estimar saturação. Mantivemos a versão vigente e preservamos a família reservada. O laboratório inclui o teste de confirmação com dados sintéticos.
