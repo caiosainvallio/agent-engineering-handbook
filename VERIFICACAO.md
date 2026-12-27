@@ -1,5 +1,18 @@
 # Registro de verificações
 
+## A1.2 · Ensaio limitado no servidor
+
+| Modelo | Série | Estrito /38 | Adaptado /38 | Funcional /34 | Rota /10 | Cortes | Críticas / testáveis |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Qwen4 | A1.1 original | 4 | 7 | 7 | 2 | 15 | 7/19 |
+| Qwen4 | A1.1 candidata | 4 | 4 | 5 | 9 | 14 | 4/20 |
+| Qwen4 | A1.2 | 4 | 6 | 7 | 9 | 0 | 12/34 |
+| Qwen3-Coder | A1.1 original | 4 | 5 | 1 | 4 | 17 | 5/17 |
+| Qwen3-Coder | A1.1 candidata | 4 | 4 | 0 | 7 | 13 | 11/21 |
+| Qwen3-Coder | A1.2 | 4 | 5 | 1 | 7 | 0 | 15/34 |
+
+O [resumo](labs/evidence/bounded-summary.json) alinha 38 posições por modelo. Foram 76 respostas novas. A avaliação adaptada aplica o mesmo tratamento de formato às séries anteriores. O aumento de 11 para 15 críticas no Qwen3-Coder inclui sete em casos antes truncados. Nos 21 pares já testáveis a contagem caiu de 11 para 8 e os quatro despachos indevidos desapareceram. As skills em uso foram mantidas. Consulte o [método](labs/README.md).
+
 ## A1.1 · Laboratório de campo corrigido · 27 de dezembro de 2026
 
 As quatro séries técnicas no servidor têm 38 tentativas cada, com as mesmas posições do ensaio A1. As duas revisões receberam o mesmo contrato corrigido. A base é `76171d0` e a candidata é `9e4a532`. O [resumo](labs/evidence/paired-summary.json) conserva versões, IDs dos acertos, ocorrências críticas e identificadores dos planos. O [roteiro](labs/README.md) descreve a coleta, a revisão offline e a reprodução dos relatórios.

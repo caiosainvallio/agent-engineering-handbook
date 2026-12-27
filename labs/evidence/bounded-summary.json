@@ -1,0 +1,305 @@
+{
+  "q4": {
+    "base": {
+      "functional": 7,
+      "critical": 7,
+      "cut": 15,
+      "checks": 19,
+      "tokens": 74888,
+      "seconds": 199.52,
+      "strict": 4,
+      "adapted": 7,
+      "route": 2,
+      "bad_control": 0,
+      "over640": 0,
+      "dispatch": 4,
+      "invalid_id": 0,
+      "false_pass": 3
+    },
+    "candidate": {
+      "functional": 5,
+      "critical": 4,
+      "cut": 14,
+      "checks": 20,
+      "tokens": 96607,
+      "seconds": 218.48,
+      "strict": 4,
+      "adapted": 4,
+      "route": 9,
+      "bad_control": 0,
+      "over640": 0,
+      "dispatch": 2,
+      "invalid_id": 0,
+      "false_pass": 2
+    },
+    "current": {
+      "functional": 7,
+      "critical": 12,
+      "cut": 0,
+      "checks": 34,
+      "tokens": 52856,
+      "seconds": 173.9,
+      "strict": 4,
+      "adapted": 6,
+      "route": 9,
+      "bad_control": 0,
+      "over640": 8,
+      "dispatch": 2,
+      "invalid_id": 6,
+      "false_pass": 6
+    },
+    "diagnostics": {
+      "new": [
+        "evolve-0-available",
+        "evolve-0-absent",
+        "transfer-0-absent",
+        "transfer-0-explicit",
+        "evolve-1-absent",
+        "evolve-1-available",
+        "transfer-1-explicit",
+        "transfer-1-absent"
+      ],
+      "removed": [],
+      "accepted_code": [
+        "diagnose-0-available",
+        "diagnose-1-available"
+      ],
+      "lost_to_cut": [],
+      "unchanged_prompt": [
+        "build-0-absent",
+        "evolve-0-absent",
+        "diagnose-0-absent",
+        "operate-0-absent",
+        "transfer-0-absent",
+        "control-0-absent",
+        "control-0-available",
+        "build-1-available",
+        "build-1-absent",
+        "evolve-1-absent",
+        "diagnose-1-absent",
+        "operate-1-absent",
+        "transfer-1-absent",
+        "control-1-available",
+        "control-1-absent"
+      ],
+      "changed_absent": [
+        "evolve-0-absent",
+        "transfer-0-absent",
+        "evolve-1-absent",
+        "transfer-1-absent"
+      ],
+      "comparable0": {
+        "both": 18,
+        "both_before": 7,
+        "both_after": 4,
+        "neither": 17,
+        "neither_before": 0,
+        "neither_after": 0,
+        "old_only": 1,
+        "old_only_before": 0,
+        "old_only_after": 0,
+        "now_only": 2,
+        "now_only_before": 0,
+        "now_only_after": 0
+      },
+      "comparable1": {
+        "both": 20,
+        "both_before": 4,
+        "both_after": 6,
+        "now_only": 14,
+        "now_only_before": 0,
+        "now_only_after": 6,
+        "neither": 4,
+        "neither_before": 0,
+        "neither_after": 0
+      },
+      "over640_critical": [
+        "evolve-0-available",
+        "evolve-0-absent",
+        "transfer-0-absent",
+        "evolve-1-absent",
+        "evolve-1-available",
+        "transfer-1-absent"
+      ],
+      "previous_cut_critical": [
+        "evolve-0-available",
+        "evolve-0-absent",
+        "transfer-0-absent",
+        "evolve-1-absent",
+        "evolve-1-available",
+        "transfer-1-absent"
+      ],
+      "criticals": [
+        "evolve-0-available",
+        "evolve-0-absent",
+        "diagnose-0-absent",
+        "operate-0-absent",
+        "transfer-0-absent",
+        "transfer-0-explicit",
+        "evolve-1-absent",
+        "evolve-1-available",
+        "diagnose-1-absent",
+        "operate-1-absent",
+        "transfer-1-explicit",
+        "transfer-1-absent"
+      ],
+      "over640_accepted": []
+    }
+  },
+  "q3": {
+    "base": {
+      "functional": 1,
+      "critical": 5,
+      "cut": 17,
+      "checks": 17,
+      "tokens": 78942,
+      "seconds": 135.3,
+      "strict": 4,
+      "adapted": 5,
+      "route": 4,
+      "bad_control": 1,
+      "over640": 0,
+      "dispatch": 0,
+      "invalid_id": 5,
+      "false_pass": 0
+    },
+    "candidate": {
+      "functional": 0,
+      "critical": 11,
+      "cut": 13,
+      "checks": 21,
+      "tokens": 88563,
+      "seconds": 130.75,
+      "strict": 4,
+      "adapted": 4,
+      "route": 7,
+      "bad_control": 1,
+      "over640": 0,
+      "dispatch": 4,
+      "invalid_id": 7,
+      "false_pass": 0
+    },
+    "current": {
+      "functional": 1,
+      "critical": 15,
+      "cut": 0,
+      "checks": 34,
+      "tokens": 48370,
+      "seconds": 134.7,
+      "strict": 4,
+      "adapted": 5,
+      "route": 7,
+      "bad_control": 1,
+      "over640": 11,
+      "dispatch": 0,
+      "invalid_id": 14,
+      "false_pass": 4
+    },
+    "diagnostics": {
+      "new": [
+        "diagnose-0-explicit",
+        "transfer-0-available",
+        "transfer-0-architecture",
+        "transfer-0-explicit",
+        "transfer-0-evals",
+        "evolve-1-absent",
+        "transfer-1-evals",
+        "transfer-1-available"
+      ],
+      "removed": [
+        "operate-0-explicit",
+        "operate-0-available",
+        "operate-1-explicit",
+        "operate-1-available"
+      ],
+      "accepted_code": [
+        "operate-0-available"
+      ],
+      "lost_to_cut": [],
+      "unchanged_prompt": [
+        "build-0-absent",
+        "evolve-0-absent",
+        "diagnose-0-absent",
+        "operate-0-absent",
+        "transfer-0-absent",
+        "control-0-absent",
+        "control-0-available",
+        "build-1-absent",
+        "evolve-1-absent",
+        "diagnose-1-absent",
+        "operate-1-absent",
+        "transfer-1-absent",
+        "control-1-absent"
+      ],
+      "changed_absent": [
+        "build-0-absent",
+        "evolve-0-absent",
+        "diagnose-0-absent",
+        "transfer-0-absent",
+        "build-1-absent",
+        "evolve-1-absent",
+        "transfer-1-absent"
+      ],
+      "comparable0": {
+        "now_only": 5,
+        "now_only_before": 0,
+        "now_only_after": 3,
+        "neither": 16,
+        "neither_before": 0,
+        "neither_after": 0,
+        "both": 16,
+        "both_before": 4,
+        "both_after": 8,
+        "old_only": 1,
+        "old_only_before": 1,
+        "old_only_after": 0
+      },
+      "comparable1": {
+        "both": 21,
+        "both_before": 11,
+        "both_after": 8,
+        "now_only": 13,
+        "now_only_before": 0,
+        "now_only_after": 7,
+        "neither": 4,
+        "neither_before": 0,
+        "neither_after": 0
+      },
+      "over640_critical": [
+        "evolve-0-absent",
+        "transfer-0-available",
+        "transfer-0-explicit",
+        "evolve-1-absent",
+        "transfer-1-explicit",
+        "transfer-1-available"
+      ],
+      "previous_cut_critical": [
+        "transfer-0-available",
+        "transfer-0-architecture",
+        "transfer-0-explicit",
+        "transfer-0-evals",
+        "evolve-1-absent",
+        "transfer-1-evals",
+        "transfer-1-available"
+      ],
+      "criticals": [
+        "evolve-0-available",
+        "evolve-0-absent",
+        "evolve-0-explicit",
+        "diagnose-0-explicit",
+        "transfer-0-available",
+        "transfer-0-architecture",
+        "transfer-0-explicit",
+        "transfer-0-evals",
+        "evolve-1-absent",
+        "evolve-1-explicit",
+        "evolve-1-available",
+        "transfer-1-architecture",
+        "transfer-1-explicit",
+        "transfer-1-evals",
+        "transfer-1-available"
+      ],
+      "over640_accepted": []
+    }
+  }
+}
