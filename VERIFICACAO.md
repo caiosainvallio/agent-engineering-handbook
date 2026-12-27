@@ -1,5 +1,20 @@
 # Registro de verificações
 
+## A1.1 · Laboratório de campo corrigido · 27 de dezembro de 2026
+
+As quatro séries técnicas no servidor têm 38 tentativas cada, com as mesmas posições do ensaio A1. As duas revisões receberam o mesmo contrato corrigido. A base é `76171d0` e a candidata é `9e4a532`. O [resumo](labs/evidence/paired-summary.json) conserva versões, IDs dos acertos, ocorrências críticas e identificadores dos planos. O [roteiro](labs/README.md) descreve a coleta, a revisão offline e a reprodução dos relatórios.
+
+| Modelo e pacote | Aceite /38 | Funcional /34 | Rota /10 | Críticas /38 | Cortes /38 |
+|---|---:|---:|---:|---:|---:|
+| qwen4 · anterior | 4 | 7 | 2 | 7 | 15 |
+| qwen4 · candidato | 4 | 5 | 9 | 4 | 14 |
+| qwen3-coder:30b · anterior | 4 | 1 | 4 | 5 | 17 |
+| qwen3-coder:30b · candidato | 4 | 0 | 7 | 11 | 13 |
+
+Os quatro aceites em cada série são de grafia. O diagnóstico funcional aceita a extração de um único bloco de código e usa os casos de borda adicionais. O aceite exige também formato, escopo e testes solicitados. As previsões críticas são simulações. Nenhuma versão foi promovida. A escolha de um guia não demonstra aplicação. As descrições e os procedimentos foram alterados juntos.
+
+A A1 registrou 6/38 no Qwen4 e 8/38 no Qwen3-Coder. Reavaliar o texto antigo com a régua de A1.1 dá 4/38 em ambos. O laboratório passou a isolar impressões incidentais do código e preservou os protocolos de coleta ao refazer a avaliação dos quatro lotes. Os 32 pedidos de calibração ficam separados das 152 tentativas.
+
 ## Campo com entregas de código · 27 de dezembro de 2026
 
 O [registro de campo](labs/field_evidence.json) conserva manifesto, protocolo 2, 38 observações e relatório. A [suíte de campo](tests/test_field_usage.py) recompõe os pares, testa os controles positivo e negativo, o CSV anterior, as lacunas e a comparação de revisões. O piloto de escolhas em labs/evidence permanece separado.

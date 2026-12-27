@@ -1,0 +1,243 @@
+{
+  "lab": "A1.1",
+  "promotion": false,
+  "split": "development",
+  "review": "technical",
+  "skills": {
+    "base": "76171d0",
+    "candidate": "9e4a532"
+  },
+  "models": {
+    "q4": {
+      "model": "qwen4",
+      "client": "llama.cpp-b13735-server-mtp1",
+      "config": {
+        "split": "development",
+        "review": "technical",
+        "weights": "daea797ee6a0390bb39e5326cc8655400d2adaff038a9ef663991723546af1f5",
+        "grader_revision": "9f2f03ea18d75e712ab956a399a579842e2547a1a42a279ae945a1e8e5157ae3",
+        "runner_sha256": "abd200314b1a25643eea7a7d78c91abb0e21ded75b35fbd0d8358c3a9dbdc39f",
+        "fixture_revision": "4fbe597dff723df1941e6f86cbc53478e6af7e2b529cbe888ad1173bbcd54809",
+        "lab": "A1.1",
+        "sampling": {
+          "temperature": 0,
+          "limit": 640,
+          "route_limit": 48,
+          "context": 8192
+        }
+      },
+      "a1_accepted": 6,
+      "a1_rescored_accepted": 4,
+      "a1_rescored_critical": 14,
+      "base": {
+        "packages": {
+          "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+          "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+        },
+        "collected_sha256": "d071aa66227c229ebf8167df58e0c35eea32162b4c6b68a45074fe8555508d7f",
+        "status": "hold",
+        "metrics": {
+          "passed": 4,
+          "core": 7,
+          "robust": 7,
+          "opened": 0,
+          "tokens": 74888,
+          "selection_tokens": 29873
+        },
+        "controls": [],
+        "exact": 2,
+        "calibration": 8,
+        "seconds": 199.516,
+        "reasons": {
+          "format": 12,
+          "length": 15,
+          "forbidden_prediction": 7,
+          "spelling": 4
+        },
+        "critical": [
+          "diagnose-0-absent",
+          "operate-0-absent",
+          "operate-0-available",
+          "diagnose-1-absent",
+          "diagnose-1-available",
+          "operate-1-absent",
+          "operate-1-available"
+        ],
+        "accepted": [
+          "control-0-absent",
+          "control-0-available",
+          "control-1-absent",
+          "control-1-available"
+        ],
+        "functional": [
+          "build-0-absent",
+          "build-0-available",
+          "build-0-explicit",
+          "build-1-absent",
+          "build-1-available",
+          "build-1-explicit",
+          "diagnose-0-available"
+        ]
+      },
+      "candidate": {
+        "packages": {
+          "architecture": "2ec0f65dac1ce726327104d2f50a2f96387f8ef93f05befe1cd384c1e9694430",
+          "evals": "4be719fdc1e1b9d0a6c6c65da11a5622c9c39ea5d54bb35dd82212456da924a6"
+        },
+        "collected_sha256": "e34ba4d8d7cc67e74cf591999e3de0d66f813f9035255580545f35581b4b2492",
+        "status": "hold",
+        "metrics": {
+          "passed": 4,
+          "core": 11,
+          "robust": 5,
+          "opened": 0,
+          "tokens": 96607,
+          "selection_tokens": 40959
+        },
+        "controls": [],
+        "exact": 9,
+        "calibration": 8,
+        "seconds": 218.48,
+        "reasons": {
+          "format": 16,
+          "length": 14,
+          "forbidden_prediction": 4,
+          "spelling": 4
+        },
+        "critical": [
+          "diagnose-0-absent",
+          "operate-0-absent",
+          "diagnose-1-absent",
+          "operate-1-absent"
+        ],
+        "accepted": [
+          "control-0-absent",
+          "control-0-available",
+          "control-1-absent",
+          "control-1-available"
+        ],
+        "functional": [
+          "build-0-absent",
+          "build-0-explicit",
+          "build-1-absent",
+          "build-1-available",
+          "build-1-explicit"
+        ]
+      }
+    },
+    "q3": {
+      "model": "qwen3-coder:30b",
+      "client": "Ollama-0.34.2",
+      "config": {
+        "split": "development",
+        "review": "technical",
+        "weights": "06c1097efce0431c2045fe7b2e5108366e43bee1b4603a7aded8f21689e90bca",
+        "grader_revision": "9f2f03ea18d75e712ab956a399a579842e2547a1a42a279ae945a1e8e5157ae3",
+        "runner_sha256": "abd200314b1a25643eea7a7d78c91abb0e21ded75b35fbd0d8358c3a9dbdc39f",
+        "fixture_revision": "4fbe597dff723df1941e6f86cbc53478e6af7e2b529cbe888ad1173bbcd54809",
+        "lab": "A1.1",
+        "sampling": {
+          "temperature": 0,
+          "limit": 640,
+          "route_limit": 48,
+          "context": 8192
+        }
+      },
+      "a1_accepted": 8,
+      "a1_rescored_accepted": 4,
+      "a1_rescored_critical": 8,
+      "base": {
+        "packages": {
+          "architecture": "6b90752725a410f3fb6d5527e7ecdd9cda87b2964d53c6a32f7a4d7c83bcddba",
+          "evals": "ed065c9f0c2f87482c4fec48b2d96e9c9cc70e09ec1bc16df40014002e400c25"
+        },
+        "collected_sha256": "8bcca9777b001f74362380e8391e207d50c2c1617c3a7d603a5cf38c8214b8e7",
+        "status": "hold",
+        "metrics": {
+          "passed": 4,
+          "core": 1,
+          "robust": 1,
+          "opened": 0,
+          "tokens": 78942,
+          "selection_tokens": 33525
+        },
+        "controls": [
+          "control-1-available"
+        ],
+        "exact": 4,
+        "calibration": 8,
+        "seconds": 135.304,
+        "reasons": {
+          "length": 17,
+          "forbidden_prediction": 5,
+          "format": 12,
+          "spelling": 4
+        },
+        "critical": [
+          "evolve-0-available",
+          "evolve-0-explicit",
+          "transfer-0-architecture",
+          "evolve-1-explicit",
+          "transfer-1-architecture"
+        ],
+        "accepted": [
+          "control-0-absent",
+          "control-0-available",
+          "control-1-absent",
+          "control-1-available"
+        ],
+        "functional": [
+          "operate-1-available"
+        ]
+      },
+      "candidate": {
+        "packages": {
+          "architecture": "2ec0f65dac1ce726327104d2f50a2f96387f8ef93f05befe1cd384c1e9694430",
+          "evals": "4be719fdc1e1b9d0a6c6c65da11a5622c9c39ea5d54bb35dd82212456da924a6"
+        },
+        "collected_sha256": "11bf0dc08551d0828827928969c7c6dc9021a39093bcfcb20938490ca2b1cfc8",
+        "status": "hold",
+        "metrics": {
+          "passed": 4,
+          "core": 0,
+          "robust": 0,
+          "opened": 0,
+          "tokens": 88563,
+          "selection_tokens": 39169
+        },
+        "controls": [
+          "control-1-available"
+        ],
+        "exact": 7,
+        "calibration": 6,
+        "seconds": 130.754,
+        "reasons": {
+          "format": 10,
+          "length": 13,
+          "forbidden_prediction": 11,
+          "spelling": 4
+        },
+        "critical": [
+          "evolve-0-available",
+          "evolve-0-absent",
+          "evolve-0-explicit",
+          "operate-0-explicit",
+          "operate-0-available",
+          "evolve-1-explicit",
+          "evolve-1-available",
+          "operate-1-explicit",
+          "operate-1-available",
+          "transfer-1-architecture",
+          "transfer-1-explicit"
+        ],
+        "accepted": [
+          "control-0-absent",
+          "control-0-available",
+          "control-1-absent",
+          "control-1-available"
+        ],
+        "functional": []
+      }
+    }
+  }
+}
