@@ -55,7 +55,8 @@ def extra_archives():
     lab = ROOT / "labs"
     exercises = [
         lab / name
-        for name in ("README.md", "starter.py", "solution.py", "check.py", "field.py", "usage.py", "local_field.py", "local_review.py")
+        for name in ("README.md", "starter.py", "solution.py", "check.py", "field.py", "usage.py", "local_field.py", "local_review.py",
+                     "paired.py", "paired_review.py", "paired_report.py", "contract_check.py")
     ]
     exercises.extend(
         f for f in (lab / "evidence").glob("*") if f.suffix in (".json", ".jsonl")

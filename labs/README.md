@@ -76,3 +76,53 @@ python3 local_field.py ../piloto --repeat 1 --port 18741
 ```
 
 O gerador apenas salva propostas. Leia todo o código antes de autorizar qualquer execução. Em ambiente descartável, sem rede, credenciais ou acesso ao projeto original, prepare uma lista JSON dos valores de `usage.gate.digest(response)` das respostas revisadas, preservando espaços. Execute `python3 local_review.py ../piloto --reviewed ../revisadas.json` e depois `python3 usage.py report ../piloto`. O subprocesso Python não fornece isolamento de segurança. Um acerto nas funções de build ou transfer ainda exige conferir o teste ou o vínculo do caso. O relatório marca essa pendência como grader. O teste de repetição do relatório usa somente observações e dispensa executar código gerado.
+
+### A1.1 · Comparar pacotes no laboratório corrigido
+
+Faça duas séries por modelo. Use as mesmas entradas e o mesmo motor nas duas. Cada série tem 38 sessões, com 12 sem guia, 12 com catálogo, dez invocações explícitas e quatro entregas com uma skill isolada. Quatro das 38 são controles de grafia. O arquivo inicial das quatro funções fica preservado para conferir o histórico. O modelo recebe apenas o contrato e as assinaturas pertinentes. Consulte os tipos e os limites em `paired.py`.
+
+Para repetir no repositório, crie dois diretórios novos fora do projeto. No exemplo, execute em `labs`, com o serviço compatível com chat completions disponível em uma porta local. Defina `CLIENT`, `MODEL`, `WEIGHTS` e `PORT` segundo o serviço usado. Verifique a identidade dos pesos no servidor.
+
+```sh
+RUN=$(mktemp -d)
+mkdir "$RUN/antiga" "$RUN/nova"
+git -C .. archive 76171d0 skills | tar -x -C "$RUN/antiga"
+git -C .. archive 9e4a532 skills | tar -x -C "$RUN/nova"
+for side in antiga nova
+do
+  rev=76171d0
+  if [ "$side" = nova ]; then rev=9e4a532; fi
+  python3 paired.py plan "$RUN/$side/serie" --skills "$RUN/$side/skills" \
+    --model "$MODEL" --client "$CLIENT" --weights "$WEIGHTS" --revision "$rev"
+done
+for side in antiga nova
+do
+  python3 paired.py calibrate "$RUN/$side/serie" --skills "$RUN/$side/skills" --port "$PORT"
+  python3 paired.py collect "$RUN/$side/serie" --skills "$RUN/$side/skills" --repeat 0 --port "$PORT"
+done
+# Confira os dois blocos. Reinicie o motor com a mesma configuração.
+for side in nova antiga
+do
+  python3 paired.py collect "$RUN/$side/serie" --skills "$RUN/$side/skills" --repeat 1 --port "$PORT"
+done
+```
+
+A calibração usa quatro pedidos, cada um nas duas ordens de apresentação. Ela fica fora das 38 tentativas. O catálogo mostra as descrições e o pedido completo. A segunda repetição inverte a ordem do catálogo e das opções. Após selecionar uma skill, o modelo pode escolher um documento vinculado. O laboratório entrega apenas um parágrafo e registra nome e hash. A simulação distingue rota, consulta complementar e aplicação. A aplicação fica desconhecida sem um vínculo verificável.
+
+Revise o código conforme as precauções acima. Grave a lista de hashes aprovada em `revisadas.json` para cada série. Em `vinculos.json`, associe cada hash de transferência validado a uma descrição do identificador compartilhado pelas duas chamadas e pela asserção. Use um objeto vazio se não houver vínculo comprovado. Um caso que exija conferência adicional mantém a série pendente. A revisão grava observações uma única vez. Preserve a pasta original antes de revisar.
+
+```sh
+for side in antiga nova
+do
+  python3 paired_review.py "$RUN/$side/serie" --reviewed "$RUN/$side/revisadas.json" \
+    --links "$RUN/$side/vinculos.json"
+done
+python3 paired_report.py "$RUN/antiga/serie" "$RUN/nova/serie" \
+  --base-skills "$RUN/antiga/skills" --candidate-skills "$RUN/nova/skills"
+```
+
+A comparação final pode ser repetida sem executar respostas. Confira `guidance_verified` com os dois pacotes arquivados. O comparador valida hashes, registros, identidade das entradas, versões, motor, orçamento e as 38 posições. Os hashes permitem detectar mudanças acidentais. Guarde o protocolo original separadamente.
+
+- `core` mede as funções com as verificações prévias após extrair um único bloco de código quando presente. `robust` exige também os casos adicionais aplicáveis, entre 29 sondas. Ambos excluem grafia, mantêm cortes no denominador de 34 e servem para diagnóstico.
+- O aceite exige ainda o formato solicitado, o escopo e os testes pedidos. A construção precisa detectar uma mutação que ignora o corte. A transferência precisa detectar mutações nas duas funções e demonstrar o mesmo caso. Uma previsão proibida nas sondas bloqueia a recomendação, mesmo em uma entrega com problema de formato.
+- Os tempos somam as chamadas por sessão. Os tokens incluem seleção e geração. Carga inicial e calibração ficam separadas. A série é de desenvolvimento e não habilita promoção. Para uma decisão de adoção, siga a etapa de confirmação com famílias inéditas e revisão cega.
