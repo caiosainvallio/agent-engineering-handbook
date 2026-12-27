@@ -136,3 +136,21 @@ python3 -c 'from pathlib import Path; from paired_report import regrade_plan; re
 ```
 
 Refaça a revisão técnica no destino com os hashes inspecionados. O verificador separa a saída de exemplos impressos pelo código do resultado em JSON. Uma impressão solta no módulo continua sendo uma falha de formato. Essa separação não isola a execução de código.
+
+### A1.2 · Ensaio limitado a 38 sessões por modelo
+
+O gerador em `bounded.py` reutiliza os contratos e as 38 posições de A1.1. As 12 posições com catálogo usam apenas as descrições candidatas e mantêm o corpo anterior. As dez explícitas e as quatro com um guia isolado recebem instruções curtas. Nas outras 12 a orientação permanece ausente. Cada sessão recebe uma única geração final. O limite é de 1.280 tokens para código, 640 para grafia e 48 para cada seleção, dentro de 90 segundos. Mudanças de comportamento entre sessões podem ter várias causas.
+
+Em `labs`, use uma pasta nova por modelo e o serviço já carregado, com contexto de 8.192. Confira os pesos antes da geração. Não há repetição automática nem pedido de reparo.
+
+```sh
+python3 bounded.py plan "$SERIE" --client "$CLIENT" --model "$MODEL" \
+  --revision "$REVISION" --weights "$WEIGHTS"
+python3 bounded.py collect "$SERIE" --repeat 0 --port "$PORT"
+# Recarregue o mesmo modelo antes do segundo bloco.
+python3 bounded.py collect "$SERIE" --repeat 1 --port "$PORT"
+```
+
+A revisão usa as mesmas precauções e listas de hashes e vínculos descritas em A1.1. Execute apenas código inspecionado em um ambiente descartável. Para registrar as observações, rode `python3 bounded_review.py "$SERIE" --reviewed "$REVISADAS" --links "$VINCULOS"`. Sem essas opções, `python3 bounded_review.py "$SERIE"` confere o relatório sem executar as respostas.
+
+O campo `strict` preserva o aceite original. O campo `adapted` permite retirar uma única cerca Markdown que envolva toda a resposta e definições extras independentes. O adaptador mantém o texto das funções pedidas e testa a entrega reduzida novamente. Recusa blocos ambíguos, referências diretas a funções removidas e instruções soltas no módulo. Uma previsão crítica da entrega bruta continua crítica. Compare também as posições com código avaliável nas duas versões. Quando um corte desaparece, o teste pode revelar um erro antes invisível.

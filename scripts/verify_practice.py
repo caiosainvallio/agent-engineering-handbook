@@ -252,7 +252,10 @@ def main():
         run(lab, [sys.executable, "paired.py", "plan", "sample-paired",
                   "--client", "offline", "--weights", "b" * 64,
                   "--model", "synthetic", "--revision", "smoke"])
-        for script in ("paired_review.py", "paired_report.py"):
+        run(lab, [sys.executable, "bounded.py", "plan", "sample-bounded",
+                  "--client", "offline", "--weights", "c" * 64,
+                  "--model", "synthetic", "--revision", "smoke"])
+        for script in ("paired_review.py", "paired_report.py", "bounded_review.py"):
             run(lab, [sys.executable, script, "--help"])
         report = json.loads(run(lab, [sys.executable, "usage.py", "report", "sample-series"], 1))
         require(len(report["missing"]) == 38 and report["paired"] is None,
