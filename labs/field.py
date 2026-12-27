@@ -34,7 +34,15 @@ FIELDS = "id client revision model budget case repeat condition loaded artifact 
 
 
 def plan(
-    folder, client, revision, model, budget, repeat, protocol=None, private_inputs=None
+    folder,
+    client,
+    revision,
+    model,
+    budget,
+    repeat,
+    protocol=None,
+    private_inputs=None,
+    skill_root=None,
 ):
     if repeat < 1:
         raise ValueError("repeat")
@@ -111,7 +119,7 @@ def plan(
             from . import usage
         else:
             import usage
-        usage.freeze(folder, protocol)
+        usage.freeze(folder, protocol, skill_root)
 
 
 def report(folder):

@@ -50,8 +50,8 @@ def number(value):
     return type(value) in (int, float) and math.isfinite(value) and value >= 0
 
 
-def package_versions():
-    root = SKILL_ROOT
+def package_versions(root=None):
+    root = root or SKILL_ROOT
     return {
         name: gate.digest(
             {
@@ -64,7 +64,7 @@ def package_versions():
     }
 
 
-def freeze(folder, config):
+def freeze(folder, config, skill_root=None):
     """Bind a new field plan before the first attempt. Never import historical labels."""
     rows = gate.read(folder / "manifest.json")
     require(rows and len({r["id"] for r in rows}) == len(rows), "plan coverage")
@@ -77,6 +77,7 @@ def freeze(folder, config):
     )
     require(config["split"] in ("development", "selection", "confirmation"), "split")
     require(config["review"] in ("technical", "blind"), "review")
+    versions = package_versions(skill_root) if skill_root else package_versions()
     if config["split"] == "confirmation":
         require(
             config["review"] == "blind" and text(config.get("holdout")),
@@ -86,15 +87,14 @@ def freeze(folder, config):
             number(config.get("minimum")) and 0 < config["minimum"] <= 1,
             "invalid acceptance floor",
         )
-        versions = config.get("versions")
+        declared = config.get("versions")
         require(
-            isinstance(versions, dict)
-            and set(versions) == {"base", "candidate"}
-            and len(set(versions.values())) == 2
-            and gate.digest(package_versions()) in versions.values(),
+            isinstance(declared, dict)
+            and set(declared) == {"base", "candidate"}
+            and len(set(declared.values())) == 2
+            and gate.digest(versions) in config["versions"].values(),
             "predeclare versions",
         )
-    versions = package_versions()
     attempts = []
     for row in rows:
         d = folder / row["id"]
